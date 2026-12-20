@@ -678,10 +678,12 @@ main {
 .themes__title {
   margin: 0 0 8px;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 7vw, 1.9rem);
-  letter-spacing: .06em;
+  font-size: clamp(1.42rem, 6.6vw, 1.9rem);
+  line-height: 1.35;
+  letter-spacing: .05em;
   color: #fbf5e6;
   text-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+  text-wrap: balance;
 }
 .themes__sub {
   margin: 0 auto;

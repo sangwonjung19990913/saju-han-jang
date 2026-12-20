@@ -629,14 +629,16 @@
     });
   }
 
-  function updateLady(t, dt) {
+  function updateLady(t, dt, scrollNorm) {
     var L = world.lady;
     if (!L) return;
     var appear = reduceMotion ? 1 : Math.min(1, Math.max(0, (t - 0.2) / 1.25));
     var ease = 1 - Math.pow(1 - appear, 3);
     var bob = reduceMotion ? 0 : Math.sin(t * 1.7) * 0.035;
     L.root.position.set(L.basePos.x, L.basePos.y - (1 - ease) * 2.6 + bob, L.basePos.z);
-    L.root.visible = L.visible && (reduceMotion || appear > 0.001);
+    // 히어로를 지나 스크롤하면(카드·두루마리 뒤로 비치지 않게) 잠시 숨긴다
+    var scrolledAway = scrollNorm !== undefined && scrollNorm > 0.22;
+    L.root.visible = L.visible && !scrolledAway && (reduceMotion || appear > 0.001);
 
     if (reduceMotion) {
       L.body.rotation.set(0, 0, 0);
@@ -781,7 +783,7 @@
     world.time = t;
     var mb = world.moonBase;
     var bob = Math.sin(t * 0.42) * 0.12;
-    updateLady(t, dt);
+    updateLady(t, dt, scrollNorm);
 
     if (world.moon) world.moon.rotation.y = t * 0.03;
     if (world.moon) world.moon.position.y = mb[1] + bob * 0.5;
