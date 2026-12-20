@@ -1302,8 +1302,8 @@
     g.textAlign = 'right';
     g.fillStyle = 'rgba(245,238,220,0.82)';
     g.font = '600 21px ' + FONT_SANS;
-    var host = location.host + location.pathname.replace(/\/[^/]*$/, '/');
-    host = host.replace(/\/$/, '');
+    // 카드에는 항상 공식 주소를 적는다 (미리보기 주소에서 저장해도 같은 주소)
+    var host = 'sangwonjung19990913.github.io/saju-han-jang';
     g.fillText(fitText(g, host, 560), 1020, 1302);
 
     g.textAlign = 'center';
