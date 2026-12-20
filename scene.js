@@ -361,10 +361,9 @@
   function buildHanoks() {
     var latticeTex = makeLatticeTexture();
     var glowTex = makeGlowTexture();
+    // 앞쪽 한옥 한 채만 둔다 (멀리 있는 지붕은 산 능선에 걸려 떠 보여서 뺐다)
     world.hanok = makeHanok(latticeTex, glowTex, 0.5);
     scene.add(world.hanok);
-    world.pavilion = makeHanok(latticeTex, glowTex, 0.34);
-    scene.add(world.pavilion);
   }
 
   function buildPetals() {
@@ -439,6 +438,7 @@
       world.pavilion.position.set(pavPos[0], pavPos[1], pavPos[2]);
       world.pavilion.scale.setScalar(pavScale);
     }
+    void pavPos; void pavScale;
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile || isTouch ? 1.5 : 2));
     renderer.setSize(W, H, false);

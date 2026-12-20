@@ -432,7 +432,7 @@
     var sumText = '가장 넉넉한 기운은 ' + elListLabel(res.strong) + ' ' + res.maxN + '개, 가장 적은 기운은 ' + elListLabel(res.weak) + ' ' + res.minN + '개예요. ' + STRONG_FLAVOR[res.strong[0]];
     var missText;
     if (res.missing.length) {
-      missText = '아직 없는 기운은 ' + elJosa(res.missing, '은') + ' ' + res.missing.map(function (el) { return MISSING_TIP[el]; }).join(' ');
+      missText = '아직 비어 있는 기운은 ' + elListLabel(res.missing) + '. ' + res.missing.map(function (el) { return MISSING_TIP[el]; }).join(' ');
     } else {
       missText = '다섯 기운이 모두 들어 있어요. 어느 하나 치지 않은 고른 사주예요.';
     }
@@ -1005,8 +1005,10 @@
       if (btn) btn.disabled = false;
       if (!blob) { toast('카드를 만들지 못했어요. 다시 한 번 눌러주세요.'); return; }
       var file = null;
+      var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
       try { file = new File([blob], filename, { type: 'image/png' }); } catch (e) { file = null; }
-      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      // 모바일(터치 기기)에서는 공유 시트를 먼저, 데스크톱은 바로 내려받기
+      if (file && touch && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
         navigator.share({
           files: [file],
           title: '사주 한 장 — ' + state.theme.name,
