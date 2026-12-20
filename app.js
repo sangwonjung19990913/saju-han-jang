@@ -109,6 +109,159 @@
   }
 
   /* ============================================================
+     풍악(고전 음악) BGM + 짧은 연출음
+     * 기본은 꺼짐. 우하단 "풍악 켜기" 버튼(첫 탭)으로 부드럽게 페이드인
+     * 상태는 localStorage에 저장. 오디오가 없거나 실패해도 조용히 넘어간다
+     ============================================================ */
+  var Bgm = (function () {
+    var audio = null, ctx = null, srcNode = null, gainNode = null;
+    var on = true, started = false, fadeTimer = 0, unlockBound = false;
+    try { if (localStorage.getItem('saju-bgm') === '0') on = false; } catch (e) {}
+    var BASE_VOL = 0.5;
+
+    function ensureEl() {
+      if (audio) return audio;
+      audio = new Audio('audio/pungnyu.mp3');
+      audio.loop = true;
+      audio.preload = 'none';
+      audio.setAttribute('playsinline', '');
+      return audio;
+    }
+    function ensureCtx() {
+      if (ctx) return true;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try {
+        ctx = new AC();
+        srcNode = ctx.createMediaElementSource(ensureEl());
+        gainNode = ctx.createGain();
+        gainNode.gain.value = 0;
+        srcNode.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        return true;
+      } catch (e) { ctx = null; gainNode = null; return false; }
+    }
+    function ramp(target, ms, done) {
+      if (gainNode && ctx) {
+        var t0 = ctx.currentTime, v0 = gainNode.gain.value;
+        try {
+          gainNode.gain.cancelScheduledValues(t0);
+          gainNode.gain.setValueAtTime(v0, t0);
+          gainNode.gain.linearRampToValueAtTime(target, t0 + ms / 1000);
+        } catch (e) {}
+      }
+      clearTimeout(fadeTimer);
+      if (done) fadeTimer = setTimeout(done, ms + 40);
+    }
+    function unbindUnlock() {
+      unlockBound = false;
+      document.removeEventListener('pointerdown', unlock, true);
+      document.removeEventListener('keydown', unlock, true);
+      document.removeEventListener('touchstart', unlock, true);
+      window.removeEventListener('scroll', unlock);
+      window.removeEventListener('wheel', unlock);
+    }
+    function unlock() {
+      unbindUnlock();
+      if (on) play();
+    }
+    function bindUnlock() {
+      if (unlockBound) return;
+      unlockBound = true;
+      document.addEventListener('pointerdown', unlock, true);
+      document.addEventListener('keydown', unlock, true);
+      document.addEventListener('touchstart', unlock, true);
+      window.addEventListener('scroll', unlock, { passive: true });
+      window.addEventListener('wheel', unlock, { passive: true });
+    }
+    function play() {
+      ensureEl();
+      ensureCtx();
+      if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      var p;
+      try { p = audio.play(); } catch (e) { bindUnlock(); return; }
+      var after = function () {
+        started = true;
+        ramp(BASE_VOL, 1600);
+        syncBtn();
+      };
+      if (p && typeof p.then === 'function') {
+        p.then(after).catch(function () {
+          started = false;
+          syncBtn();
+          if (on) bindUnlock();   // 자동재생이 막히면 첫 탭·스크롤·키 입력에서 바로 시작
+        });
+      } else {
+        after();
+      }
+    }
+    function setOn(v, silent) {
+      on = !!v;
+      try { localStorage.setItem('saju-bgm', on ? '1' : '0'); } catch (e) {}
+      if (on) {
+        unbindUnlock();
+        play();
+      } else {
+        started = false;
+        if (gainNode && ctx) ramp(0, 500, function () { try { if (audio) audio.pause(); } catch (e) {} });
+        else if (audio) { try { audio.pause(); } catch (e) {} }
+      }
+      syncBtn();
+      if (!silent) toast(on ? '풍악을 켰어요. 잔잔히 흘러요.' : '풍악을 껐어요.');
+    }
+    function pluck(notes) {
+      // 풍악이 켜져 있을 때만: 가야금 느낌의 짧은 뜯는 소리
+      if (!on || !ctx || !started) return;
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      var t = ctx.currentTime;
+      (notes || [523.25, 659.25]).forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        var at = t + i * 0.1;
+        o.frequency.setValueAtTime(f, at);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.085, at + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(at);
+        o.stop(at + 0.65);
+      });
+    }
+    function syncBtn() {
+      var btn = document.getElementById('bgm-btn');
+      if (!btn) return;
+      btn.classList.toggle('is-on', on);
+      btn.classList.toggle('is-waiting', on && !started);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? '풍악 끄기' : '풍악 켜기');
+      var lb = btn.querySelector('.bgm-btn__label');
+      if (lb) lb.textContent = on ? '풍악 끄기' : '풍악 켜기';
+      var hint = btn.querySelector('.bgm-btn__hint');
+      if (hint) hint.hidden = !(on && !started);
+    }
+    function init() {
+      var btn = document.getElementById('bgm-btn');
+      syncBtn();
+      if (btn) btn.addEventListener('click', function () { setOn(!on); });
+      // 기본 켜짐: 바로 재생을 시도하고, 자동재생이 막히면 첫 제스처(탭·스크롤·키)에서 시작
+      if (on) play();
+      // 화면 밖으로 나갔다 오면(visibility) 상태만 맞춰 둔다
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && on && started && audio && audio.paused) play();
+      });
+    }
+    function isOn() { return on; }
+    return { init: init, setOn: setOn, pluck: pluck, isOn: isOn, syncBtn: syncBtn };
+  })();
+
+  function markTalk(text) {
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    var V = window.SajuVoice || (window.SajuVoice = { level: 0, speaking: false, muted: false, talkUntil: 0 });
+    V.talkUntil = now + Math.max(1100, String(text || '').length * 42 + 500);
+  }
+
+  /* ============================================================
      사주 계산 (lunar-javascript)
      ============================================================ */
   function validateInput(o) {
@@ -639,10 +792,17 @@
 
     var CHAT_ASK = {
       start: '오늘의 운세를 한번 보시겠소?',
-      name: '성함이 어찌 되시오? 밝히지 않으셔도 좋소.',
+      name: '성함이 어찌 되시오? 이름은 밝혀야 하오.',
       birth: '태어난 날을 알려주시오.',
       hour: '몇 시에 태어났는지 알면 더 정확하게 알 수 있소. 모르거든 모른다고 하시오.',
       reveal: '좋소. 여덟 글자를 펼쳐 보이겠소.'
+    };
+    var CHAT_CHIME = {
+      start: [523.25, 659.25],
+      name: [587.33, 659.25],
+      birth: [523.25, 783.99],
+      hour: [659.25, 783.99],
+      reveal: [523.25, 659.25, 783.99]
     };
 
     function clearChatTimers() {
@@ -655,7 +815,7 @@
         try { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
       }, 70);
     }
-    function appendMsg(role, text, typing) {
+    function appendMsg(role, text, typing, chimeKey) {
       if (!chatLog) return;
       var wrap = document.createElement('div');
       wrap.className = 'msg msg--' + role;
@@ -672,6 +832,10 @@
       bubble.appendChild(p);
       wrap.appendChild(bubble);
       chatLog.appendChild(wrap);
+      if (role === 'bot') {
+        markTalk(text);
+        if (chimeKey && CHAT_CHIME[chimeKey]) Bgm.pluck(CHAT_CHIME[chimeKey]);
+      }
       if (role === 'bot' && typing && !reduceMotion()) {
         p.className = 'typing';
         p.textContent = '';
@@ -715,6 +879,7 @@
       var qs = buildQuery(theme.id, o);
       try { history.pushState(null, '', location.pathname + '?' + qs); } catch (e) {}
       showResult(res, theme, o, true);
+      Bgm.pluck([392, 523.25, 659.25, 783.99]);
       return true;
     }
 
@@ -723,34 +888,34 @@
       if (action === 'start') {
         clearChatTimers();
         appendMsg('user', '보겠소', false);
-        appendMsg('bot', CHAT_ASK.name, true);
+        appendMsg('bot', CHAT_ASK.name, true, 'name');
         showStep(1);
         return;
       }
       if (action === 'prev') {
-        if (chat.step === 3) { appendMsg('bot', CHAT_ASK.birth, true); showStep(2); }
-        else if (chat.step === 2) { appendMsg('bot', CHAT_ASK.name, true); showStep(1); }
+        if (chat.step === 3) { appendMsg('bot', CHAT_ASK.birth, true, 'birth'); showStep(2); }
+        else if (chat.step === 2) { appendMsg('bot', CHAT_ASK.name, true, 'name'); showStep(1); }
         return;
       }
       if (action === 'skip' && chat.step === 1) {
-        $('name').value = '';
-        var gNone = document.querySelector('input[name="gender"][value="none"]');
-        if (gNone) gNone.checked = true;
-        appendMsg('user', '밝히지 않겠소', false);
-        appendMsg('bot', CHAT_ASK.birth, true);
-        showStep(2);
+        showFormError('이름을 밝혀야 사주를 펼쳐 보이겠소.');
         return;
       }
       if (chat.step === 1) {
         var name = ($('name').value || '').trim().slice(0, 16);
+        if (!name) {
+          showFormError('이름을 밝혀야 사주를 펼쳐 보이겠소.');
+          var nEl = $('name');
+          if (nEl) { try { nEl.focus(); } catch (e) {} }
+          return;
+        }
         var gEl = document.querySelector('input[name="gender"]:checked');
         var g = gEl ? gEl.value : 'none';
         var gTxt = g === 'm' ? '남' : g === 'f' ? '여' : '';
-        var parts = [];
-        if (name) parts.push(name);
+        var parts = [name];
         if (gTxt) parts.push(gTxt);
-        appendMsg('user', parts.length ? parts.join(' · ') : '밝히지 않겠소', false);
-        appendMsg('bot', CHAT_ASK.birth, true);
+        appendMsg('user', parts.join(' · '), false);
+        appendMsg('bot', CHAT_ASK.birth, true, 'birth');
         showStep(2);
         return;
       }
@@ -761,7 +926,7 @@
         if (err2) { showFormError(err2); return; }
         showFormError('');
         appendMsg('user', birthText(o2), false);
-        appendMsg('bot', CHAT_ASK.hour, true);
+        appendMsg('bot', CHAT_ASK.hour, true, 'hour');
         showStep(3);
         return;
       }
@@ -772,7 +937,7 @@
         if (err3) { showFormError(err3); return; }
         showFormError('');
         appendMsg('user', hourText(o3.hour), false);
-        appendMsg('bot', CHAT_ASK.reveal, true);
+        appendMsg('bot', CHAT_ASK.reveal, true, 'reveal');
         var delay = reduceMotion() ? 0 : 520;
         setTimeout(function () { doComputeAndShow(o3); }, delay);
       }
@@ -787,7 +952,7 @@
       steps.forEach(function (s, k) { s.hidden = k !== 0; });
       if (!chat.started) {
         chat.started = true;
-        appendMsg('bot', CHAT_ASK.start, true);
+        appendMsg('bot', CHAT_ASK.start, true, 'start');
       }
     }
 
@@ -1231,6 +1396,7 @@
   function initMascot() {
     var bubble = $('mascot-bubble');
     if (!bubble) return;
+    var goBtn = $('mascot-go');
     var textEl = $('mascot-text');
     var lines = [
       '오늘의 운세를 한번 보시겠소?',
@@ -1241,6 +1407,8 @@
     var idx = 0, timer = null;
     var reduce = reduceMotion();
     function typeLine(line, done) {
+      markTalk(line);
+      Bgm.pluck([523.25, 659.25]);
       if (reduce) { textEl.textContent = line; timer = setTimeout(done, 4200); return; }
       var i = 0;
       textEl.textContent = '';
@@ -1260,10 +1428,7 @@
       var target = $('themes');
       if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
-    bubble.addEventListener('click', go);
-    bubble.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
-    });
+    if (goBtn) goBtn.addEventListener('click', go);
     if (reduce) {
       textEl.textContent = lines[0];
     } else {
@@ -1281,6 +1446,7 @@
     initHome();
     initSaju();
     initMascot();
+    Bgm.init();
     initScrim();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

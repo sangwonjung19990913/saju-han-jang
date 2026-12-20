@@ -595,6 +595,11 @@
     var nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), mat(0xf0c8ac, 0xe0b090, 0.35));
     nose.position.set(0, -0.03, 0.675);
     head.add(nose);
+    // 입: 웃는 입꼬리(토러스) + 립싱크용 벌리는 입(어두운 타원)
+    var mouthOpen = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), mat(0x5e1712, 0x3a0f0c, 0.25));
+    mouthOpen.scale.set(1, 0.2, 0.5);
+    mouthOpen.position.set(0, -0.125, 0.615);
+    head.add(mouthOpen);
     var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 6, 14, Math.PI), matMouth);
     mouth.rotation.z = Math.PI;
     mouth.position.set(0, -0.13, 0.635);
@@ -615,6 +620,7 @@
     world.lady = {
       root: root, body: body, head: head, armL: armL, armR: armR,
       danggi: danggi, goreum: goreum, fan: fan, eyeL: eyeL, eyeR: eyeR,
+      mouth: mouth, mouthOpen: mouthOpen, mouthCur: 0, wasTalking: false, lastSpeakEdge: -9,
       basePos: new THREE.Vector3(4.55, -3.3, 1.5), baseScale: 0.72,
       greetStart: -1, nextGreet: 2.4, blinkAt: -1, blinkT: -1, visible: true
     };
@@ -639,6 +645,8 @@
       L.armR.rotation.set(0, 0, 0.35);
       L.danggi.rotation.x = 0.12;
       L.goreum.rotation.x = 0;
+      if (L.mouthOpen) L.mouthOpen.scale.y = 0.2;
+      if (L.mouth) L.mouth.scale.setScalar(1);
       return;
     }
 
@@ -662,6 +670,24 @@
     L.eyeL.scale.y = eyeY;
     L.eyeR.scale.y = eyeY;
 
+    // 립싱크: 말은 말풍선(타이핑)으로만 하니, 타이핑 중에 입이 여닫히게
+    var VS = window.SajuVoice || { talkUntil: 0 };
+    var nowMs = (window.performance && performance.now) ? performance.now() : Date.now();
+    var talking = false, target = 0;
+    if (nowMs < (VS.talkUntil || 0)) { talking = true; target = 0.3 + 0.3 * Math.abs(Math.sin(t * 13)); }
+    L.mouthCur += ((talking ? target : 0) - L.mouthCur) * Math.min(1, dt * 16);
+    if (L.mouthOpen) L.mouthOpen.scale.y = 0.2 + L.mouthCur * 1.55;
+    if (L.mouth) L.mouth.scale.setScalar(1 - L.mouthCur * 0.3);
+    if (talking) L.fan.rotation.x = -0.15 + Math.sin(t * 3.1) * 0.09;
+    else L.fan.rotation.x = -0.15;
+    // 말을 시작할 때 살짝 고개 숙이며 손을 든다
+    if (talking && !L.wasTalking && (t - L.lastSpeakEdge) > 2.0) {
+      L.greetStart = t;
+      L.lastSpeakEdge = t;
+      if (L.nextGreet < t + 4) L.nextGreet = t + 7.5;
+    }
+    L.wasTalking = talking;
+
     // 주기적 손 흔들기 + 클릭 시 공수 인사
     if (L.greetStart < 0 && t > L.nextGreet) {
       L.greetStart = t;
@@ -677,7 +703,8 @@
     if (gt >= 3.6) L.greetStart = -1;
 
     L.body.rotation.x = bow * 0.28;
-    L.armR.rotation.z = 0.35 - bow * 0.55 + wave * (1.95 + Math.sin(t * 11) * 0.22);
+    var talkHand = (talking && wave === 0 && bow === 0) ? 0.28 + Math.sin(t * 3.4) * 0.1 : 0;
+    L.armR.rotation.z = 0.35 - bow * 0.55 + wave * (1.95 + Math.sin(t * 11) * 0.22) + talkHand;
     L.armL.rotation.z = -0.35 + bow * 0.55;
     L.armR.rotation.x = -bow * 0.85;
     L.armL.rotation.x = -bow * 0.85;
