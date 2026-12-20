@@ -1,0 +1,67 @@
+# 사주 한 장
+
+달 아래, 당신의 여덟 글자를 펼칩니다 — **무료 테마 사주 모음 사이트** (조선풍 3D 히어로 + 두루마리 결과 카드).
+
+- 라이브: https://sangwonjung19990913.github.io/saju-han-jang/
+- 홈: `index.html` — 3D 히어로 + 무료 테마 카드 6개 (건물주 · 코인 · 인연 · 퇴사 · 건강 · 파이어족)
+- 테마/결과: `saju.html?t=<테마id>` — 생년월일시 입력 → 네 기둥 · 오행 · 테마 전용 풀이 · 카드 이미지 저장
+- 정책: `terms.html` (이용약관) · `privacy.html` (개인정보처리방침)
+
+## 특징
+
+- **무료 · 로그인 없음 · 광고 없음 · 추적 없음.** 서버·데이터베이스·분석 도구가 없어요.
+- 모든 계산은 브라우저 안에서만 실행돼요. 입력값은 서버로 전송·저장되지 않고, 공유·새로고침을 위해 URL 물음표 뒤에만 붙어요.
+- 빌드 도구 없이 정적 HTML + CSS + vanilla JS.
+- 조선풍 3D 히어로: Three.js r160을 `vendor/three.min.js`로 로컬 번들(보름달 · 겹겹이 산 · 한옥 기와 처마 · 팔괘·오행 원반 · 꽃잎). WebGL을 못 쓰거나 `prefers-reduced-motion`이면 CSS/SVG 폴백·정지 화면.
+- 결과는 한지 두루마리가 펼쳐지는 전환으로 보여주고, 1080×1350 카드 이미지를 순수 canvas로 그려 저장/공유(Web Share API 지원 기기)해요.
+
+## 로컬에서 실행
+
+```bash
+# 저장소 루트에서
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000/ 열기
+```
+
+## 파일 구성
+
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 홈 (3D 히어로, 테마 카드 6개, 이용 방법) |
+| `saju.html` | 테마 페이지 + 입력 폼 + 두루마리 결과 |
+| `terms.html` / `privacy.html` | 이용약관 / 개인정보처리방침 |
+| `styles.css` | 전체 스타일 (쪽빛·한지·단청 팔레트, 반응형, 모션 최소화 대응) |
+| `themes.js` | 테마 6종 정의 + 일간(10종)×테마별 풀이 문장 + 테마별 '열쇠' 문장 규칙 |
+| `app.js` | 사주 계산(lunar-javascript) · 결과 렌더 · URL 공유 · 카드 이미지 canvas 렌더 |
+| `scene.js` | Three.js 조선풍 3D 씬 (절차적 텍스처, WebGL 폴백) |
+| `vendor/lunar.js` | [lunar-javascript](https://github.com/6tail/lunar-javascript) v1.7.9 (MIT) |
+| `vendor/three.min.js` | [three.js](https://threejs.org/) r160 (MIT, classic build) |
+
+## URL 쿼리
+
+`saju.html?t=<테마id>&b=YYYY-MM-DD&h=0..23&g=m|f&c=lunar&l=1&n=이름`
+
+| 키 | 뜻 |
+| --- | --- |
+| `t` | 테마 id: `building` · `coin` · `inyeon` · `quit` · `health` · `fire` |
+| `b` | 생년월일 (`c=lunar`면 음력 날짜) |
+| `h` | 태어난 시(0~23). 없으면 '시간 모름' → 시주 제외(6글자) |
+| `g` | 성별 `m`(남) / `f`(여). 없으면 선택 안 함 |
+| `c` | `lunar`면 음력, 아니면 양력 |
+| `l` | `1`이면 윤달 |
+| `n` | 이름(선택, 화면 표시용) |
+
+## 정확성 메모
+
+- 양력: `Solar.fromYmdHms(y, m, d, h, 0, 0).getLunar().getEightChar()`
+- 음력: `Lunar.fromYmdHms(y, leap ? -m : m, d, h, 0, 0).getEightChar()`
+- 시간을 모르면 정오(12:00) 기준으로 연·월·일주를 계산하고 시주를 비워요. 23시 이후(자시)나 절입 경계에서는 실제 시각에 따라 일주·월주가 달라질 수 있어요.
+- 띠는 연주의 지지(입춘 기준)를 따라요.
+
+## 크레딧 · 라이선스
+
+- 사주/음양력 계산: **lunar-javascript** v1.7.9 © 6tail, MIT — `vendor/lunar-LICENSE.txt`
+- 3D: **three.js** r160 © three.js authors, MIT — `vendor/three-LICENSE.txt`
+- 그 밖의 문구·디자인·코드: 「사주 한 장」
+
+이 사이트의 모든 풀이는 **오락·참고용**이며 의료·법률·투자 같은 중요한 결정의 근거가 아니에요.

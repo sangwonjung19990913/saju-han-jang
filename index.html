@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사주 한 장 — 달 아래, 여섯 가지 무료 사주</title>
+<meta name="description" content="달 아래, 당신의 여덟 글자를 펼칩니다. 건물주·코인·인연·퇴사·건강·파이어족 사주를 생년월일시로 무료로 한 장씩 읽어보세요. 로그인 없음, 광고 없음, 오락·참고용.">
+<meta name="theme-color" content="#0a1230">
+<meta property="og:title" content="사주 한 장 — 달 아래, 여섯 가지 무료 사주">
+<meta property="og:description" content="달 아래, 당신의 여덟 글자를 펼칩니다. 무료 사주 한 장.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#themes">무료 사주 테마로 건너뛰기</a>
+
+<nav class="topbar" aria-label="상단 메뉴">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
+  <a class="topbar__link" href="#themes">테마 전체</a>
+</nav>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="sky-fallback" aria-hidden="true">
+  <div class="sky-fallback__orb"><div class="sky-fallback__ring"></div><div class="sky-fallback__moon"></div></div>
+  <svg class="sky-fallback__mountains" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 260 C90 190 150 220 220 170 C290 120 330 165 400 120 C470 80 520 150 590 130 C660 110 730 180 800 150 L800 420 L0 420 Z" fill="#1d2c60" opacity=".85"/>
+    <path d="M0 310 C100 250 160 285 250 230 C330 180 390 250 470 210 C560 165 640 240 720 215 C760 205 785 220 800 215 L800 420 L0 420 Z" fill="#121c46"/>
+    <path d="M0 365 C120 320 210 355 320 315 C420 280 500 340 600 320 C690 305 760 340 800 330 L800 420 L0 420 Z" fill="#080e28"/>
+  </svg>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero__seal" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="사주 한 장 도장">
+      <rect x="2" y="2" width="60" height="60" rx="10" fill="#b93a2b"/>
+      <rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#f5eedc" stroke-width="1.6" opacity=".75"/>
+      <text x="32" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#f5eedc" font-family="'AppleMyungjo','Noto Serif KR','Nanum Myeongjo',serif">四柱</text>
+      <text x="32" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#f5eedc" font-family="'AppleMyungjo','Noto Serif KR','Nanum Myeongjo',serif">한장</text>
+    </svg>
+  </div>
+  <p class="hero__eyebrow">달 아래, 여덟 글자</p>
+  <h1 class="hero__title">사주 한 장</h1>
+  <p class="hero__lede">달 아래, 당신의 여덟 글자를 펼칩니다.<br>여섯 가지 테마로 내 팔자의 결을 한 장씩 읽어보세요.</p>
+  <a class="btn btn--gold hero__cta" href="#themes">테마 골라보기</a>
+  <p class="hero__hint">무료 · 로그인 없음 · 광고 없음</p>
+  <div class="hero__cue" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main">
+  <section class="themes" id="themes" aria-labelledby="themes-title">
+    <header class="themes__head">
+      <p class="themes__eyebrow">무료로 시작하는 나의 사주풀이</p>
+      <h2 class="themes__title" id="themes-title">오늘은 어떤 사주가 궁금한가요?</h2>
+      <p class="themes__sub">마음에 닿는 테마를 고르고, 태어난 날과 시각만 적으면 두루마리 한 장이 펼쳐져요.</p>
+    </header>
+    <div class="tgrid" id="theme-grid"><!-- 테마 카드 6개: app.js가 그려요 --></div>
+    <p class="tnote">모든 사주는 무료이고, 로그인도 광고도 없어요. 결과는 오락·참고용이에요.</p>
+    <noscript><p class="noscript">테마 카드를 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+  </section>
+
+  <section class="steps" aria-label="이용 방법">
+    <p class="step"><b>一</b><span><b>테마 고르기</b> — 궁금한 주제의 사주 한 장을 펼쳐요.</span></p>
+    <p class="step"><b>二</b><span><b>생년월일시 적기</b> — 양력·음력, 시간을 몰라도 괜찮아요.</span></p>
+    <p class="step"><b>三</b><span><b>두루마리 펼쳐보기</b> — 네 기둥과 오행, 테마 풀이를 한 장으로 읽고 카드 이미지로도 저장해요.</span></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__disclaimer">이 사주 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
+  <p class="site-footer__meta">광고·제휴 링크·추적 없음 · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/three.min.js" defer></script>
+<script src="themes.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
