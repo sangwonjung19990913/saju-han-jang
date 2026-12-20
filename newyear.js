@@ -800,8 +800,8 @@
     }
 
     var se = res.saeun;
-    var seText = '2027 세운 <b>' + se.gz + '</b>(' + GAN_KO[se.gan] + ZHI_KO[se.zhi] + ') — 천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') ' +
-      SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + '), 지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') ' +
+    var sePlain = '丁未(정미) — 천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') ' +
+      SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ') · 지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') ' +
       SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')';
 
     var ilganName = GAN_KO[res.dayGan] + res.dayEl + '(' + res.dayGan + WX_HANJA[res.dayEl] + ')';
@@ -852,7 +852,7 @@
         '</div>' +
         '<div class="rblock reveal" style="--i:9"><h4>지금의 관계 · ' + esc(rel.label) + '</h4><p>' + esc(REL_CTX[rel.id]) + '</p></div>' +
         '<div class="rblock reveal" style="--i:9"><h4>지금 하는 일 · ' + esc(jobLabel) + '</h4><p>' + esc(jobCtx) + '</p></div>' +
-        '<p class="ny-qa reveal" style="--i:9"><b>고른 질문</b> ' + esc(worry.label) + ' <span aria-hidden="true">·</span> <b>세운</b> ' + esc(seText.replace(/<[^>]+>/g, '')) + '</p>' +
+        '<p class="ny-qa reveal" style="--i:9"><b>고른 질문</b> ' + esc(worry.label) + ' <span aria-hidden="true">·</span> <b>세운</b> ' + esc(sePlain) + '</p>' +
 
         '<h3 class="sec-title reveal" style="--i:9">첫 세 달(1~3월) 무료 흐름<small>절기 기준</small></h3>' +
         '<p class="ny-note reveal" style="--i:9">2027년 1월부터 3월까지, 절기(節氣)로 나눈 달마다의 간지와 기회·주의를 풀어 두었소. 달의 간지는 그 달의 절기가 시작되는 때에 바뀌오.</p>' +
@@ -1192,8 +1192,8 @@
 
     g.textAlign = 'right';
     g.fillStyle = 'rgba(245,238,220,0.82)';
-    g.font = '600 21px ' + FONT_SANS;
-    g.fillText(fitText(g, SITE_HOST + '/newyear.html', 560), 1020, 1302);
+    g.font = '600 19px ' + FONT_SANS;
+    g.fillText(fitText(g, SITE_HOST + '/newyear.html', 790), 1020, 1302);
 
     g.textAlign = 'center';
     g.fillStyle = 'rgba(245,238,220,0.62)';

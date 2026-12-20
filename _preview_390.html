@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모바일 390 미리보기 (임시)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2a2a; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #050817; }
+</style>
+</head>
+<body>
+<iframe id="frame" title="390x844 preview"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var src = p.get('src') || 'newyear.html';
+  var hash = p.get('hash') || '';
+  document.getElementById('frame').src = src + (hash ? '#' + hash : '');
+</script>
+</body>
+</html>
