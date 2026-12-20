@@ -13,7 +13,10 @@
 - 모든 계산은 브라우저 안에서만 실행돼요. 입력값은 서버로 전송·저장되지 않고, 공유·새로고침을 위해 URL 물음표 뒤에만 붙어요.
 - 빌드 도구 없이 정적 HTML + CSS + vanilla JS.
 - 조선풍 3D 히어로: Three.js r160을 `vendor/three.min.js`로 로컬 번들(보름달 · 겹겹이 산 · 한옥 기와 처마 · 팔괘·오행 원반 · 꽃잎). WebGL을 못 쓰거나 `prefers-reduced-motion`이면 CSS/SVG 폴백·정지 화면.
-- 결과는 한지 두루마리가 펼쳐지는 전환으로 보여주고, 1080×1350 카드 이미지를 순수 canvas로 그려 저장/공유(Web Share API 지원 기기)해요.
+- **조선 아가씨 마스코트**: 절차적 low-poly 캐릭터(쪽머리·비녀·댕기·저고리·고름·치마·부채)가 홈 히어로 오른쪽에 등장해 말풍선으로 말을 걸고, 손 흔들기·공수 인사·눈 깜빡임을 해요. 말풍선은 조선 말투(하오체)로 타이핑되며, 클릭하면 테마 섹션으로 이동해요.
+- **테마 페이지 대화형 입력**: 말풍선이 “오늘의 운세를 한번 보시겠소?” → 성함·성별 → 태어난 날 → 시각 순으로 한 단계씩 묻고, 답한 내용이 채팅처럼 쌓여요. 이전/건너뛰기 가능, 자바스크립트가 없으면 일반 폼 그대로 동작해요.
+- 결과는 한지 두루마리가 펼쳐지는 전환으로 보여주고, 1080×1350 카드 이미지를 순수 canvas로 그려 저장/공유(Web Share API 지원 터치 기기, 그 외에는 다운로드)해요.
+- 정책 페이지: `terms.html`(이용약관) · `privacy.html`(개인정보처리방침), 모든 페이지 푸터에 링크.
 
 ## 로컬에서 실행
 
@@ -32,8 +35,8 @@ python3 -m http.server 8000
 | `terms.html` / `privacy.html` | 이용약관 / 개인정보처리방침 |
 | `styles.css` | 전체 스타일 (쪽빛·한지·단청 팔레트, 반응형, 모션 최소화 대응) |
 | `themes.js` | 테마 6종 정의 + 일간(10종)×테마별 풀이 문장 + 테마별 '열쇠' 문장 규칙 |
-| `app.js` | 사주 계산(lunar-javascript) · 결과 렌더 · URL 공유 · 카드 이미지 canvas 렌더 |
-| `scene.js` | Three.js 조선풍 3D 씬 (절차적 텍스처, WebGL 폴백) |
+| `app.js` | 사주 계산(lunar-javascript) · 결과 렌더 · 대화형 입력 · 말풍선 타이핑 · URL 공유 · 카드 이미지 canvas 렌더 |
+| `scene.js` | Three.js 조선풍 3D 씬 + 조선 아가씨 마스코트 (절차적 텍스처, WebGL 폴백) |
 | `vendor/lunar.js` | [lunar-javascript](https://github.com/6tail/lunar-javascript) v1.7.9 (MIT) |
 | `vendor/three.min.js` | [three.js](https://threejs.org/) r160 (MIT, classic build) |
 

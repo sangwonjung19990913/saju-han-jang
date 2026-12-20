@@ -729,7 +729,7 @@
         world.lady.visible = true;
         if (aspect < 0.8) { world.lady.basePos.set(2.2, -5.97, 1.5); world.lady.baseScale = 0.45; }
         else if (aspect < 1.25) { world.lady.basePos.set(3.0, -4.66, 1.5); world.lady.baseScale = 0.62; }
-        else { world.lady.basePos.set(4.55, -3.3, 1.5); world.lady.baseScale = 0.72; }
+        else { world.lady.basePos.set(4.78, -3.3, 1.5); world.lady.baseScale = 0.72; }
       } else if (aspect < 1.25) {
         world.lady.visible = false; // 테마 페이지의 좁은 화면에서는 폼을 가리지 않게 숨김
       } else {
