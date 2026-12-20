@@ -1669,7 +1669,7 @@ form.is-chat #btn-submit { display: none; }
   filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .5));
   animation-delay: .35s;
 }
-body.layout-mid .hero { --mascot-h: clamp(240px, 38vh, 360px); }
+body.layout-mid .hero { --mascot-h: clamp(230px, 36vh, 340px); padding-bottom: 300px; }
 body.layout-mid .mascot--home { right: 4%; bottom: 24px; }
 body.layout-wide .hero { --mascot-h: clamp(270px, 44vh, 430px); }
 body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
