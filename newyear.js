@@ -1163,7 +1163,7 @@
     });
 
     // 고른 질문 · 관계 · 일
-    var ctxLine = '궁금한 것 · ' + worry.short + '   |   관계 · ' + rel.label + '   |   일 · ' + jobLabel;
+    var ctxLine = '궁금한 것 · ' + worry.short + '   |   관계 · ' + rel.label + '   |   하는 일 · ' + jobLabel;
     g.fillStyle = '#43392a';
     g.font = '600 25px ' + FONT_SANS;
     g.fillText(fitText(g, ctxLine, pw - 120), px + pw / 2, py + 792);
