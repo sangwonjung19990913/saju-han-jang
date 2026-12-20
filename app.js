@@ -272,12 +272,18 @@
     var grid = $('theme-grid');
     if (!grid) return;
     grid.innerHTML = window.SAJU_THEMES.map(function (t) {
-      return '<a class="tcard" href="saju.html?t=' + encodeURIComponent(t.id) + '" style="--accent:' + t.accent + '" aria-label="' + esc(t.name + ' — ' + t.hook) + '">' +
-        '<span class="tcard__top"><span class="tcard__seal" aria-hidden="true">' + t.seal + '</span><span class="tcard__badge">무료</span></span>' +
-        '<span class="tcard__name">' + esc(t.name) + '</span>' +
-        '<span class="tcard__hook">' + esc(t.hook) + '</span>' +
-        '<span class="tcard__desc">' + esc(t.desc) + '</span>' +
-        '<span class="tcard__more">사주 보기 →</span>' +
+      // 제목 앞 단어를 주홍으로 강조: '건물주 사주' → <em>건물주</em> 사주
+      var sp = t.name.lastIndexOf(' ');
+      var main = sp > 0 ? t.name.slice(0, sp) : t.name;
+      var tail = sp > 0 ? t.name.slice(sp) : '';
+      return '<a class="tcard" href="saju.html?t=' + encodeURIComponent(t.id) + '" style="--accent:' + t.accent + '" aria-label="' + esc(t.name + ' — ' + t.hook + ' (무료)') + '">' +
+        '<img class="tcard__img" src="' + esc(t.img) + '" alt="' + esc(t.imgAlt) + '" width="720" height="960" loading="lazy" decoding="async">' +
+        '<span class="tcard__shade" aria-hidden="true"></span>' +
+        '<span class="tcard__top"><span class="tcard__badge">무료</span><span class="tcard__seal" aria-hidden="true">' + t.seal + '</span></span>' +
+        '<span class="tcard__body">' +
+          '<span class="tcard__name"><em>' + esc(main) + '</em>' + esc(tail) + '</span>' +
+          '<span class="tcard__hook">' + esc(t.hook) + '</span>' +
+        '</span>' +
         '</a>';
     }).join('');
   }
@@ -608,6 +614,11 @@
     $('theme-hook').textContent = theme.hook;
     $('theme-sub').textContent = theme.heroSub;
     $('theme-q').innerHTML = theme.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('');
+    var heroEl = $('theme-hero');
+    if (heroEl && theme.img) {
+      heroEl.style.setProperty('--theme-img', 'url("' + theme.img + '")');
+      heroEl.classList.add('theme-hero--img');
+    }
     document.title = theme.name + ' — 사주 한 장';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', theme.name + ' — ' + theme.hook + ' ' + theme.desc + ' 생년월일시로 보는 무료 사주 한 장.');
