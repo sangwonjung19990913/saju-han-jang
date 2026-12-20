@@ -157,6 +157,20 @@ body.webgl .sky-fallback { opacity: 0; }
     linear-gradient(180deg, rgba(4, 7, 20, .4) 0%, rgba(4, 7, 20, 0) 20%, rgba(4, 7, 20, 0) 72%, rgba(4, 7, 20, .55) 100%);
 }
 
+/* 히어로를 지나 스크롤하면 3D 씬을 가라앉혀 본문 글자와 겹쳐 보이지 않게 한다 */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+  background: linear-gradient(180deg, rgba(5, 8, 23, .1) 0%, rgba(5, 8, 23, .55) 32%, rgba(5, 8, 23, .78) 100%);
+}
+body.is-scrolled .scrim { opacity: 1; }
+body.page-saju .scrim { opacity: .58; }
+body.page-saju.is-scrolled .scrim { opacity: 1; }
+
 /* ---------- 상단 바 ---------- */
 .topbar {
   position: fixed;
@@ -261,9 +275,9 @@ body.webgl .sky-fallback { opacity: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
-  padding: 86px 22px 78px;
+  padding: 86px 22px 92px;
 }
 .hero__seal {
   margin-bottom: 14px;
@@ -334,6 +348,7 @@ body.webgl .sky-fallback { opacity: 0; }
   margin: 0 auto;
   padding: 96px 20px 26px;
   text-align: center;
+  background: radial-gradient(72% 78% at 50% 48%, rgba(6, 10, 29, .74) 0%, rgba(6, 10, 29, .38) 58%, rgba(6, 10, 29, 0) 100%);
 }
 .theme-hero__seal {
   width: 54px; height: 54px;
@@ -603,7 +618,12 @@ main {
 
 /* ---------- 홈: 테마 격자 ---------- */
 .themes { width: 100%; max-width: 560px; text-align: center; scroll-margin-top: 64px; }
-.themes__head { margin-bottom: 4px; }
+.themes__head {
+  margin-bottom: 4px;
+  padding: 26px 14px 20px;
+  border-radius: 28px;
+  background: radial-gradient(90% 130% at 50% 48%, rgba(6, 10, 29, .78) 0%, rgba(6, 10, 29, .5) 55%, rgba(6, 10, 29, 0) 100%);
+}
 .themes__eyebrow {
   margin: 0 0 8px;
   font-size: .72rem;
@@ -622,17 +642,17 @@ main {
 }
 .themes__sub {
   margin: 0 auto;
-  max-width: 400px;
+  max-width: 440px;
   font-size: .86rem;
   line-height: 1.65;
-  color: rgba(245, 238, 220, .82);
+  color: rgba(245, 238, 220, .86);
   word-break: keep-all;
 }
 .tgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 6px;
   text-align: left;
 }
 .tcard {
@@ -1291,7 +1311,20 @@ main {
   text-align: center;
 }
 
+/* ---------- 낮은 화면(작은 폰·가로) ---------- */
+@media (max-height: 720px) {
+  .hero { padding: 76px 20px 72px; }
+  .hero__seal { margin-bottom: 8px; }
+  .hero__title { font-size: clamp(2.6rem, 14vw, 4.2rem); }
+  .hero__lede { margin-top: 12px; font-size: .9rem; }
+  .hero__cta { margin-top: 18px; }
+  .hero__cue { display: none; }
+}
+
 /* ---------- 좁은 화면 ---------- */
+@media (max-width: 400px) {
+  .result__actions .btn--sm { font-size: .8rem; padding: 0 8px; letter-spacing: 0; }
+}
 @media (max-width: 360px) {
   .tgrid { grid-template-columns: 1fr; }
   .tcard { min-height: 0; }

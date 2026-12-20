@@ -248,9 +248,9 @@
 
   function buildMountains() {
     var cfg = [
-      { z: -13.2, color: 0x33488a, base: -0.5, amp: 3.9, seed: 0.6 },
-      { z: -10.6, color: 0x22346b, base: -1.4, amp: 3.3, seed: 2.3 },
-      { z: -8.0, color: 0x15214d, base: -2.5, amp: 2.65, seed: 4.0 },
+      { z: -13.2, color: 0x2c3f7a, base: -0.5, amp: 3.9, seed: 0.6 },
+      { z: -10.6, color: 0x1d2d60, base: -1.4, amp: 3.3, seed: 2.3 },
+      { z: -8.0, color: 0x121c48, base: -2.5, amp: 2.65, seed: 4.0 },
       { z: -5.8, color: 0x0a1233, base: -4.1, amp: 2.0, seed: 5.7 }
     ];
     cfg.forEach(function (c, i) {
@@ -373,12 +373,12 @@
     var spanX = isMobile ? 6.5 : 15;
     for (var i = 0; i < count; i++) {
       var mat = new THREE.SpriteMaterial({
-        map: tex, transparent: true, opacity: 0.55 + Math.random() * 0.4,
+        map: tex, transparent: true, opacity: 0.34 + Math.random() * 0.3,
         depthWrite: false, fog: false,
-        color: Math.random() > 0.35 ? 0xffffff : 0xffe7dc
+        color: Math.random() > 0.35 ? 0xffffff : 0xffe0d6
       });
       var sp = new THREE.Sprite(mat);
-      var s = 0.16 + Math.random() * 0.26;
+      var s = 0.12 + Math.random() * 0.2;
       sp.scale.set(s, s * 1.35, 1);
       sp.position.set(
         (Math.random() - 0.5) * spanX * 2,

@@ -1048,9 +1048,16 @@
     getState: function () { return state; }
   };
 
+  function initScrim() {
+    function upd() { document.body.classList.toggle('is-scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+
   function boot() {
     initHome();
     initSaju();
+    initScrim();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
