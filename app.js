@@ -286,6 +286,7 @@
      테마 페이지
      ============================================================ */
   var state = { res: null, theme: null, o: null, shareUrl: '' };
+  var resetChatFn = null;
 
   function getTheme(id) {
     var list = window.SAJU_THEMES;
@@ -546,6 +547,7 @@
       resultEl.classList.remove('is-open');
       if (inputPanel) inputPanel.hidden = false;
       fillForm(state.o);
+      if (resetChatFn) resetChatFn();
       showFormError('');
       try { history.replaceState(null, '', location.pathname + '?t=' + encodeURIComponent(theme.id)); } catch (e) {}
       if (inputPanel) inputPanel.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
@@ -620,22 +622,186 @@
     if (leap) leap.closest('.check').hidden = false;
 
     var form = $('saju-form');
-    if (form) form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var o = readForm();
-      if (o.error) { showFormError(o.error); return; }
+    var chatLog = $('chat-log');
+    var steps = form ? Array.prototype.slice.call(form.querySelectorAll('.chat-step')) : [];
+    var chat = { step: 0, started: false, timers: [] };
+
+    var CHAT_ASK = {
+      start: '오늘의 운세를 한번 보시겠소?',
+      name: '성함이 어찌 되시오? 밝히지 않으셔도 좋소.',
+      birth: '태어난 날을 알려주시오.',
+      hour: '몇 시에 태어났는지 알면 더 정확하게 알 수 있소. 모르거든 모른다고 하시오.',
+      reveal: '좋소. 여덟 글자를 펼쳐 보이겠소.'
+    };
+
+    function clearChatTimers() {
+      chat.timers.forEach(function (id) { clearInterval(id); clearTimeout(id); });
+      chat.timers = [];
+    }
+    function scrollToSoon(el) {
+      if (!el) return;
+      setTimeout(function () {
+        try { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }, 70);
+    }
+    function appendMsg(role, text, typing) {
+      if (!chatLog) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'msg msg--' + role;
+      if (role === 'bot') {
+        var av = document.createElement('span');
+        av.className = 'msg__avatar';
+        av.setAttribute('aria-hidden', 'true');
+        av.textContent = theme.seal;
+        wrap.appendChild(av);
+      }
+      var bubble = document.createElement('div');
+      bubble.className = 'msg__bubble';
+      var p = document.createElement('p');
+      bubble.appendChild(p);
+      wrap.appendChild(bubble);
+      chatLog.appendChild(wrap);
+      if (role === 'bot' && typing && !reduceMotion()) {
+        p.className = 'typing';
+        p.textContent = '';
+        var i = 0;
+        var iv = setInterval(function () {
+          i += 1;
+          p.textContent = text.slice(0, i);
+          if (i >= text.length) { clearInterval(iv); p.className = ''; p.textContent = text; }
+        }, 36);
+        chat.timers.push(iv);
+      } else {
+        p.textContent = text;
+      }
+      var cur = steps[chat.step];
+      scrollToSoon(cur && !cur.hidden ? cur : chatLog);
+    }
+    function showStep(i) {
+      chat.step = i;
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      showFormError('');
+      scrollToSoon(steps[i]);
+    }
+    function birthText(o) {
+      if (o.calendar === 'lunar') return '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월 ' + o.d + '일';
+      return '양력 ' + o.y + '년 ' + o.m + '월 ' + o.d + '일';
+    }
+    function hourText(h) {
+      if (h === null || h === undefined) return '모르겠소';
+      var z = ZHI_ORDER[Math.floor(((h + 1) % 24) / 2)];
+      return h + '시 (' + ZHI_KO[z] + '시)';
+    }
+    function doComputeAndShow(o) {
       var err = validateInput(o);
-      if (err) { showFormError(err); return; }
+      if (err) { showFormError(err); return false; }
       showFormError('');
       var res;
       try { res = calc(o); } catch (e) {
         showFormError('사주를 계산하지 못했어요. 날짜를 다시 확인해 주세요.');
-        return;
+        return false;
       }
       var qs = buildQuery(theme.id, o);
       try { history.pushState(null, '', location.pathname + '?' + qs); } catch (e) {}
       showResult(res, theme, o, true);
-    });
+      return true;
+    }
+
+    function chatAction(action) {
+      if (!form) return;
+      if (action === 'start') {
+        clearChatTimers();
+        appendMsg('user', '보겠소', false);
+        appendMsg('bot', CHAT_ASK.name, true);
+        showStep(1);
+        return;
+      }
+      if (action === 'prev') {
+        if (chat.step === 3) { appendMsg('bot', CHAT_ASK.birth, true); showStep(2); }
+        else if (chat.step === 2) { appendMsg('bot', CHAT_ASK.name, true); showStep(1); }
+        return;
+      }
+      if (action === 'skip' && chat.step === 1) {
+        $('name').value = '';
+        var gNone = document.querySelector('input[name="gender"][value="none"]');
+        if (gNone) gNone.checked = true;
+        appendMsg('user', '밝히지 않겠소', false);
+        appendMsg('bot', CHAT_ASK.birth, true);
+        showStep(2);
+        return;
+      }
+      if (chat.step === 1) {
+        var name = ($('name').value || '').trim().slice(0, 16);
+        var gEl = document.querySelector('input[name="gender"]:checked');
+        var g = gEl ? gEl.value : 'none';
+        var gTxt = g === 'm' ? '남' : g === 'f' ? '여' : '';
+        var parts = [];
+        if (name) parts.push(name);
+        if (gTxt) parts.push(gTxt);
+        appendMsg('user', parts.length ? parts.join(' · ') : '밝히지 않겠소', false);
+        appendMsg('bot', CHAT_ASK.birth, true);
+        showStep(2);
+        return;
+      }
+      if (chat.step === 2) {
+        var o2 = readForm();
+        if (o2.error) { showFormError(o2.error); return; }
+        var err2 = validateInput(o2);
+        if (err2) { showFormError(err2); return; }
+        showFormError('');
+        appendMsg('user', birthText(o2), false);
+        appendMsg('bot', CHAT_ASK.hour, true);
+        showStep(3);
+        return;
+      }
+      if (chat.step === 3) {
+        var o3 = readForm();
+        if (o3.error) { showFormError(o3.error); return; }
+        var err3 = validateInput(o3);
+        if (err3) { showFormError(err3); return; }
+        showFormError('');
+        appendMsg('user', hourText(o3.hour), false);
+        appendMsg('bot', CHAT_ASK.reveal, true);
+        var delay = reduceMotion() ? 0 : 520;
+        setTimeout(function () { doComputeAndShow(o3); }, delay);
+      }
+    }
+
+    function resetChat() {
+      if (!chatLog) return;
+      clearChatTimers();
+      chatLog.innerHTML = '';
+      chat.started = false;
+      chat.step = 0;
+      steps.forEach(function (s, k) { s.hidden = k !== 0; });
+      if (!chat.started) {
+        chat.started = true;
+        appendMsg('bot', CHAT_ASK.start, true);
+      }
+    }
+
+    if (form) {
+      form.classList.add('is-chat');
+      var panelEl = $('input');
+      if (panelEl) panelEl.classList.add('panel--chat');
+
+      // JS 없이도 폼 전체가 보이도록 HTML은 그대로 두고, JS가 켜지면 한 단계씩 보여준다
+      document.querySelectorAll('#saju-form .chat-step').forEach(function (s, k) { s.hidden = k !== 0; });
+      setCalendarUI('solar');
+
+      form.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-chat]') : null;
+        if (!btn) return;
+        chatAction(btn.getAttribute('data-chat'));
+      });
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (chat.step <= 0) { chatAction('start'); return; }
+        chatAction('next');
+      });
+      resetChatFn = resetChat;
+      resetChat();
+    }
 
     window.addEventListener('popstate', applyFromLocation);
 
@@ -1050,6 +1216,50 @@
     getState: function () { return state; }
   };
 
+  /* ---------- 홈 히어로: 아가씨 말풍선 ---------- */
+  function initMascot() {
+    var bubble = $('mascot-bubble');
+    if (!bubble) return;
+    var textEl = $('mascot-text');
+    var lines = [
+      '오늘의 운세를 한번 보시겠소?',
+      '태어난 날을 알려주시면 여덟 글자를 펼쳐 보이겠소.',
+      '어떤 사주가 궁금하시오? 건물주도, 코인도 있소.',
+      '마음에 드는 사주를 골라 보시오.'
+    ];
+    var idx = 0, timer = null;
+    var reduce = reduceMotion();
+    function typeLine(line, done) {
+      if (reduce) { textEl.textContent = line; timer = setTimeout(done, 4200); return; }
+      var i = 0;
+      textEl.textContent = '';
+      clearInterval(timer); clearTimeout(timer);
+      timer = setInterval(function () {
+        i += 1;
+        textEl.textContent = line.slice(0, i);
+        if (i >= line.length) {
+          clearInterval(timer);
+          timer = setTimeout(next, 3000);
+        }
+      }, 55);
+    }
+    function next() { idx = (idx + 1) % lines.length; typeLine(lines[idx], next); }
+    function go() {
+      try { window.dispatchEvent(new CustomEvent('mascot-greet')); } catch (e) {}
+      var target = $('themes');
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    bubble.addEventListener('click', go);
+    bubble.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
+    });
+    if (reduce) {
+      textEl.textContent = lines[0];
+    } else {
+      setTimeout(function () { typeLine(lines[0], next); }, 900);
+    }
+  }
+
   function initScrim() {
     function upd() { document.body.classList.toggle('is-scrolled', window.scrollY > 40); }
     window.addEventListener('scroll', upd, { passive: true });
@@ -1059,6 +1269,7 @@
   function boot() {
     initHome();
     initSaju();
+    initMascot();
     initScrim();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -398,8 +398,10 @@
           수: '물이 많은 만큼 생각이 늦게까지 잔잔히 흐르는 밤이 많아요. 자기 전에 걱정을 세 줄만 적어 내려놓으면 머리가 맑아져요.'
         };
         var label = (max >= 3 && strong !== weak) ? strong + ' 쏠림형' : '고른 기운형';
-        var text = '오행을 세어보면 ' + strong + '(' + max + '개)이 가장 많고 ' + weak + '(' + min + '개)이 가장 적어요.';
-        if (missing.length) text += ' 아직 없는 기운은 ' + missing.join('·') + '이에요.';
+        var sg = (strong === '목' || strong === '금') ? '이' : '가';
+        var wg = (weak === '목' || weak === '금') ? '이' : '가';
+        var text = '오행을 세어보면 ' + strong + '(' + max + '개)' + sg + ' 가장 많고 ' + weak + '(' + min + '개)' + wg + ' 가장 적어요.';
+        if (missing.length) text += ' 아직 비어 있는 기운은 ' + missing.join('·') + '.';
         text += ' ' + rhythm[strong] + (c.chars < 8 ? ' (시간을 몰라 여섯 글자 기준으로 셌어요.)' : '');
         return { label: label, text: text };
       }

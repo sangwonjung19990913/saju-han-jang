@@ -1302,6 +1302,140 @@ main {
 }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- 아가씨 말풍선 (홈 히어로) ---------- */
+.mascot-bubble {
+  position: absolute;
+  left: 14px;
+  bottom: 22px;
+  z-index: 4;
+  width: min(58vw, 250px);
+  padding: 11px 14px 10px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(169, 127, 52, .5);
+  background: linear-gradient(180deg, #fbf6e8, #f2e8d2);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, .9), inset 0 0 0 3px rgba(245, 238, 220, .7);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascot-bubble:hover { transform: translateY(-2px); }
+.mascot-bubble:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.mascot-bubble__text {
+  margin: 0;
+  min-height: 1.55em;
+  font-family: var(--font-serif);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.mascot-bubble__cta {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--red);
+}
+.mascot-bubble::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  right: -9px;
+  width: 16px;
+  height: 16px;
+  background: #f7f0df;
+  transform: rotate(45deg);
+  border-top: 1.5px solid rgba(169, 127, 52, .5);
+  border-right: 1.5px solid rgba(169, 127, 52, .5);
+}
+body.layout-mid .mascot-bubble { left: auto; right: 4%; bottom: 58%; width: 230px; }
+body.layout-wide .mascot-bubble { left: auto; right: 12%; bottom: 50%; width: 250px; }
+body.layout-mid .mascot-bubble::after,
+body.layout-wide .mascot-bubble::after {
+  top: auto;
+  right: auto;
+  bottom: -9px;
+  left: 42px;
+  border-top: none;
+  border-right: 1.5px solid rgba(169, 127, 52, .5);
+  border-bottom: 1.5px solid rgba(169, 127, 52, .5);
+}
+body.layout-narrow .hero { padding-bottom: 152px; }
+
+/* ---------- 대화형 입력 (테마 페이지) ---------- */
+.chat-log { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
+.chat-log:empty { display: none; }
+.msg { display: flex; align-items: flex-end; gap: 8px; animation: msgIn .28s ease both; }
+.msg--bot { justify-content: flex-start; }
+.msg--user { justify-content: flex-end; }
+.msg__avatar {
+  flex: none;
+  width: 30px; height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--hanji);
+  font-family: var(--font-serif);
+  font-size: .9rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.2px rgba(245, 238, 220, .55);
+}
+.msg__bubble {
+  max-width: 80%;
+  padding: 9px 13px;
+  border-radius: 16px;
+  font-size: .92rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.msg__bubble p { margin: 0; }
+.msg--bot .msg__bubble {
+  background: rgba(255, 253, 246, .9);
+  border: 1.5px solid rgba(120, 95, 45, .28);
+  border-bottom-left-radius: 4px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+.msg--user .msg__bubble {
+  background: linear-gradient(180deg, #22376f, #111d47);
+  border: 1px solid rgba(216, 177, 95, .4);
+  border-bottom-right-radius: 4px;
+  color: var(--hanji);
+  font-weight: 600;
+}
+.msg--bot .msg__bubble p.typing::after {
+  content: "▍";
+  margin-left: 2px;
+  opacity: .45;
+  animation: caret .9s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.chat-steps { margin-top: 2px; }
+.chat-step {
+  padding-top: 14px;
+  border-top: 1px dashed rgba(120, 95, 45, .3);
+  animation: msgIn .25s ease both;
+}
+.chat-step[data-step="0"] { padding-top: 0; border-top: 0; }
+.step-actions { display: flex; gap: 8px; margin-top: 4px; }
+.step-actions .btn { flex: 1; }
+.chat-step .field:last-of-type { margin-bottom: 12px; }
+form.is-chat #btn-submit { display: none; }
+.panel--chat .panel__head { display: none; }
+
+@media (max-height: 720px) {
+  body.layout-narrow .hero { padding-bottom: 132px; }
+}
+
 .noscript {
   position: relative;
   z-index: 4;

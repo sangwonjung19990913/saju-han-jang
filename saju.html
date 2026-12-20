@@ -52,59 +52,88 @@
         <p class="panel__sub">아는 만큼만 적어도 괜찮아요. 시간을 몰라도 여섯 글자로 펼쳐드려요.</p>
       </header>
 
-      <form id="saju-form" novalidate autocomplete="off">
-        <div class="field">
-          <label class="field__label" for="name">이름 <span class="opt">선택</span></label>
-          <input class="input" id="name" name="name" type="text" maxlength="16" placeholder="부르고 싶은 이름 (안 써도 돼요)">
-        </div>
+      <form id="saju-form" novalidate autocomplete="off" aria-label="사주 입력">
+        <!-- 대화형 입력: JS가 켜지면 말풍선이 한 단계씩 묻고, 꺼지면 아래 폼 전체가 그대로 보여요 -->
+        <div class="chat-log" id="chat-log" aria-live="polite" aria-label="아가씨와의 대화"></div>
 
-        <div class="field">
-          <span class="field__label" id="gender-label">성별</span>
-          <div class="chips" role="radiogroup" aria-labelledby="gender-label">
-            <label class="chip"><input type="radio" name="gender" value="none" checked><span>선택 안 함</span></label>
-            <label class="chip"><input type="radio" name="gender" value="m"><span>남</span></label>
-            <label class="chip"><input type="radio" name="gender" value="f"><span>여</span></label>
+        <div class="chat-steps">
+          <div class="chat-step" data-step="0">
+            <div class="step-actions">
+              <button class="btn btn--primary btn--big" type="button" data-chat="start">보겠소</button>
+            </div>
           </div>
-        </div>
 
-        <div class="field">
-          <span class="field__label" id="cal-label">양력 · 음력</span>
-          <div class="chips chips--2" role="radiogroup" aria-labelledby="cal-label">
-            <label class="chip"><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
-            <label class="chip"><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+          <div class="chat-step" data-step="1">
+            <div class="field">
+              <label class="field__label" for="name">성함 <span class="opt">선택</span></label>
+              <input class="input" id="name" name="name" type="text" maxlength="16" placeholder="부르고 싶은 이름 (안 써도 좋소)">
+            </div>
+            <div class="field">
+              <span class="field__label" id="gender-label">성별 <span class="opt">선택</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="gender-label">
+                <label class="chip"><input type="radio" name="gender" value="none" checked><span>선택 안 함</span></label>
+                <label class="chip"><input type="radio" name="gender" value="m"><span>남</span></label>
+                <label class="chip"><input type="radio" name="gender" value="f"><span>여</span></label>
+              </div>
+            </div>
+            <div class="step-actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-chat="skip">건너뛰기</button>
+              <button class="btn btn--primary btn--sm" type="button" data-chat="next">말하겠소</button>
+            </div>
           </div>
-        </div>
 
-        <div class="field" id="field-solar">
-          <label class="field__label" for="birth-solar">태어난 날 <span class="opt">양력</span></label>
-          <input class="input input--date" id="birth-solar" name="birth-solar" type="date" min="1900-01-01" max="2100-12-31">
-        </div>
+          <div class="chat-step" data-step="2">
+            <div class="field">
+              <span class="field__label" id="cal-label">양력 · 음력</span>
+              <div class="chips chips--2" role="radiogroup" aria-labelledby="cal-label">
+                <label class="chip"><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+                <label class="chip"><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+              </div>
+            </div>
 
-        <div class="field" id="field-lunar" hidden>
-          <span class="field__label">태어난 날 <span class="opt">음력</span></span>
-          <div class="selects">
-            <label class="sr-only" for="lunar-y">음력 해</label>
-            <select class="input select" id="lunar-y"></select><span>년</span>
-            <label class="sr-only" for="lunar-m">음력 달</label>
-            <select class="input select" id="lunar-m"></select><span>월</span>
-            <label class="sr-only" for="lunar-d">음력 날</label>
-            <select class="input select" id="lunar-d"></select><span>일</span>
+            <div class="field" id="field-solar">
+              <label class="field__label" for="birth-solar">태어난 날 <span class="opt">양력</span></label>
+              <input class="input input--date" id="birth-solar" name="birth-solar" type="date" min="1900-01-01" max="2100-12-31">
+            </div>
+
+            <div class="field" id="field-lunar" hidden>
+              <span class="field__label">태어난 날 <span class="opt">음력</span></span>
+              <div class="selects">
+                <label class="sr-only" for="lunar-y">음력 해</label>
+                <select class="input select" id="lunar-y"></select><span>년</span>
+                <label class="sr-only" for="lunar-m">음력 달</label>
+                <select class="input select" id="lunar-m"></select><span>월</span>
+                <label class="sr-only" for="lunar-d">음력 날</label>
+                <select class="input select" id="lunar-d"></select><span>일</span>
+              </div>
+              <label class="check" for="lunar-leap"><input type="checkbox" id="lunar-leap"><span>윤달이오</span></label>
+              <p class="help">음력 생일은 음력 날짜를 그대로 골라주시오. (예: 음력 1999년 8월 4일)</p>
+            </div>
+
+            <div class="step-actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-chat="prev">이전</button>
+              <button class="btn btn--primary btn--sm" type="button" data-chat="next">말하겠소</button>
+            </div>
           </div>
-          <label class="check" for="lunar-leap"><input type="checkbox" id="lunar-leap"><span>윤달이에요</span></label>
-          <p class="help">음력 생일은 음력 날짜를 그대로 골라주세요. (예: 음력 1999년 8월 4일)</p>
-        </div>
 
-        <div class="field">
-          <label class="field__label" for="hour">태어난 시각</label>
-          <div class="select-wrap">
-            <select class="input select" id="hour" name="hour"></select>
+          <div class="chat-step" data-step="3">
+            <div class="field">
+              <label class="field__label" for="hour">태어난 시각</label>
+              <div class="select-wrap">
+                <select class="input select" id="hour" name="hour"></select>
+              </div>
+              <p class="help">모르거든 ‘시간 모름’을 고르시오. 그때는 시주를 빼고 여섯 글자로 봐 드리오. (정시 기준)</p>
+            </div>
+            <div class="step-actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-chat="prev">이전</button>
+              <button class="btn btn--primary btn--sm" type="button" data-chat="next">좋소</button>
+            </div>
           </div>
-          <p class="help">시간을 몰라도 괜찮아요. 그때는 시주를 빼고 여섯 글자로 봐요. (정시 기준, 분 단위는 생략)</p>
         </div>
 
         <p class="form__error" id="form-error" role="alert" hidden></p>
 
-        <button class="btn btn--primary btn--big" type="submit">
+        <button class="btn btn--primary btn--big" type="submit" id="btn-submit">
           <span>사주 한 장 펼치기</span>
         </button>
       </form>
