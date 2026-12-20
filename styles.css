@@ -1442,7 +1442,7 @@ main {
   border-top: 1.5px solid rgba(169, 127, 52, .5);
   border-right: 1.5px solid rgba(169, 127, 52, .5);
 }
-body.layout-mid .mascot-bubble { left: auto; right: 4%; bottom: calc(24px + var(--mascot-h, 300px) + 16px); width: 200px; }
+body.layout-mid .mascot-bubble { left: auto; right: 3%; bottom: calc(24px + var(--mascot-h, 300px) + 16px); width: 176px; }
 body.layout-wide .mascot-bubble { left: auto; right: 6%; bottom: calc(34px + var(--mascot-h, 380px) + 20px); width: 250px; }
 body.layout-mid .mascot-bubble::after,
 body.layout-wide .mascot-bubble::after {
