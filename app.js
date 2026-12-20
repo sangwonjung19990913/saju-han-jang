@@ -110,12 +110,15 @@
 
   /* ============================================================
      풍악(고전 음악) BGM + 짧은 연출음
-     * 기본은 꺼짐. 우하단 "풍악 켜기" 버튼(첫 탭)으로 부드럽게 페이드인
+     * audio/pungnyu.mp3 (느리고 긴장감 도는 조선 풍악, 78초 루프) — 기본 켜짐
+     * iOS Safari 자동재생 제한 때문에 첫 사용자 제스처(탭·터치·포인터·키) 안에서
+       곧바로 HTMLAudioElement.play() 를 부른다. 페이드·음량은 audio.volume 으로.
+     * WebAudio 는 '가야금 뜯기' 짧은 연출음용으로만, 첫 제스처 안에서 지연 생성.
      * 상태는 localStorage에 저장. 오디오가 없거나 실패해도 조용히 넘어간다
      ============================================================ */
   var Bgm = (function () {
-    var audio = null, ctx = null, srcNode = null, gainNode = null;
-    var on = true, started = false, fadeTimer = 0, unlockBound = false;
+    var audio = null, ctx = null;
+    var on = true, started = false, starting = false, fadeTimer = 0, unlockBound = false;
     try { if (localStorage.getItem('saju-bgm') === '0') on = false; } catch (e) {}
     var BASE_VOL = 0.5;
 
@@ -123,110 +126,133 @@
       if (audio) return audio;
       audio = new Audio('audio/pungnyu.mp3');
       audio.loop = true;
-      audio.preload = 'none';
+      audio.preload = 'auto';
+      audio.playsInline = true;
       audio.setAttribute('playsinline', '');
+      audio.setAttribute('webkit-playsinline', '');
+      try { audio.volume = 0; } catch (e) {}
       return audio;
     }
+    // 짧은 연출음용 WebAudio. 첫 사용자 제스처 안에서만 만든다 (iOS는 제스처 밖에서 만들면 잠긴 채로 시작).
     function ensureCtx() {
-      if (ctx) return true;
+      if (ctx) {
+        if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+        return true;
+      }
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       try {
         ctx = new AC();
-        srcNode = ctx.createMediaElementSource(ensureEl());
-        gainNode = ctx.createGain();
-        gainNode.gain.value = 0;
-        srcNode.connect(gainNode);
-        gainNode.connect(ctx.destination);
+        if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
         return true;
-      } catch (e) { ctx = null; gainNode = null; return false; }
+      } catch (e) { ctx = null; return false; }
     }
-    function ramp(target, ms, done) {
-      if (gainNode && ctx) {
-        var t0 = ctx.currentTime, v0 = gainNode.gain.value;
-        try {
-          gainNode.gain.cancelScheduledValues(t0);
-          gainNode.gain.setValueAtTime(v0, t0);
-          gainNode.gain.linearRampToValueAtTime(target, t0 + ms / 1000);
-        } catch (e) {}
+    function fadeTo(target, ms, done) {
+      ensureEl();
+      clearInterval(fadeTimer);
+      var from = 0;
+      try { from = (typeof audio.volume === 'number' && isFinite(audio.volume)) ? audio.volume : target; } catch (e) { from = target; }
+      var t0 = Date.now();
+      if (ms <= 0 || from === target) {
+        try { audio.volume = target; } catch (e) {}
+        if (done) setTimeout(done, 30);
+        return;
       }
-      clearTimeout(fadeTimer);
-      if (done) fadeTimer = setTimeout(done, ms + 40);
-    }
-    function unbindUnlock() {
-      unlockBound = false;
-      document.removeEventListener('pointerdown', unlock, true);
-      document.removeEventListener('keydown', unlock, true);
-      document.removeEventListener('touchstart', unlock, true);
-      window.removeEventListener('scroll', unlock);
-      window.removeEventListener('wheel', unlock);
-    }
-    function unlock() {
-      unbindUnlock();
-      if (on) play();
+      fadeTimer = setInterval(function () {
+        var k = Math.min(1, (Date.now() - t0) / ms);
+        try { audio.volume = from + (target - from) * k; } catch (e) {}
+        if (k >= 1) {
+          clearInterval(fadeTimer);
+          fadeTimer = 0;
+          if (done) done();
+        }
+      }, 40);
     }
     function bindUnlock() {
       if (unlockBound) return;
       unlockBound = true;
-      document.addEventListener('pointerdown', unlock, true);
+      document.addEventListener('touchend', unlock, true);
+      document.addEventListener('pointerup', unlock, true);
+      document.addEventListener('click', unlock, true);
       document.addEventListener('keydown', unlock, true);
       document.addEventListener('touchstart', unlock, true);
-      window.addEventListener('scroll', unlock, { passive: true });
-      window.addEventListener('wheel', unlock, { passive: true });
+    }
+    function unbindUnlock() {
+      if (!unlockBound) return;
+      unlockBound = false;
+      document.removeEventListener('touchend', unlock, true);
+      document.removeEventListener('pointerup', unlock, true);
+      document.removeEventListener('click', unlock, true);
+      document.removeEventListener('keydown', unlock, true);
+      document.removeEventListener('touchstart', unlock, true);
+    }
+    function unlock(ev) {
+      // 풍악 버튼 자체의 탭은 버튼 핸들러에서 처리한다 (꺼짐→켜짐 토글과 겹치지 않게)
+      var t = ev && ev.target;
+      if (t && t.closest && t.closest('#bgm-btn')) return;
+      if (!on) { unbindUnlock(); return; }
+      ensureCtx();          // 제스처 안에서 연출음 컨텍스트도 함께 깨워 둔다
+      play();
     }
     function play() {
+      if (starting) return;
       ensureEl();
-      ensureCtx();
       if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
       var p;
       try { p = audio.play(); } catch (e) { bindUnlock(); return; }
+      starting = true;
       var after = function () {
+        starting = false;
+        if (!on) { try { audio.pause(); } catch (e) {} syncBtn(); return; }
         started = true;
-        ramp(BASE_VOL, 1600);
+        unbindUnlock();
+        fadeTo(BASE_VOL, 1400);
         syncBtn();
       };
-      if (p && typeof p.then === 'function') {
-        p.then(after).catch(function () {
-          started = false;
-          syncBtn();
-          if (on) bindUnlock();   // 자동재생이 막히면 첫 탭·스크롤·키 입력에서 바로 시작
-        });
-      } else {
-        after();
-      }
+      var fail = function () {
+        starting = false;
+        started = false;
+        syncBtn();
+        if (on) bindUnlock();   // 자동재생이 막히면 첫 탭·터치·키 입력에서 바로 시작
+      };
+      if (p && typeof p.then === 'function') p.then(after, fail);
+      else after();
     }
     function setOn(v, silent) {
       on = !!v;
       try { localStorage.setItem('saju-bgm', on ? '1' : '0'); } catch (e) {}
       if (on) {
         unbindUnlock();
+        ensureCtx();
         play();
       } else {
         started = false;
-        if (gainNode && ctx) ramp(0, 500, function () { try { if (audio) audio.pause(); } catch (e) {} });
-        else if (audio) { try { audio.pause(); } catch (e) {} }
+        unbindUnlock();
+        fadeTo(0, 450, function () { try { if (audio) audio.pause(); } catch (e) {} });
       }
       syncBtn();
-      if (!silent) toast(on ? '풍악을 켰어요. 잔잔히 흘러요.' : '풍악을 껐어요.');
+      if (!silent) toast(on ? '풍악을 켰어요. 긴장이 감도는 풍악이 흘러요.' : '풍악을 껐어요.');
     }
     function pluck(notes) {
-      // 풍악이 켜져 있을 때만: 가야금 느낌의 짧은 뜯는 소리
-      if (!on || !ctx || !started) return;
-      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
-      var t = ctx.currentTime;
-      (notes || [523.25, 659.25]).forEach(function (f, i) {
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'triangle';
-        var at = t + i * 0.1;
-        o.frequency.setValueAtTime(f, at);
-        g.gain.setValueAtTime(0.0001, at);
-        g.gain.exponentialRampToValueAtTime(0.085, at + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
-        o.connect(g);
-        g.connect(ctx.destination);
-        o.start(at);
-        o.stop(at + 0.65);
-      });
+      // 풍악이 켜져 있을 때만: 가야금 느낌의 짧은 뜯는 소리 (ctx가 없으면 조용히 넘어간다)
+      if (!on || !started || !ctx) return;
+      try {
+        if (ctx.state === 'suspended') ctx.resume();
+        var t = ctx.currentTime;
+        (notes || [523.25, 659.25]).forEach(function (f, i) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          var at = t + i * 0.1;
+          o.frequency.setValueAtTime(f, at);
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(0.085, at + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(at);
+          o.stop(at + 0.65);
+        });
+      } catch (e) {}
     }
     function syncBtn() {
       var btn = document.getElementById('bgm-btn');
@@ -243,9 +269,18 @@
     function init() {
       var btn = document.getElementById('bgm-btn');
       syncBtn();
-      if (btn) btn.addEventListener('click', function () { setOn(!on); });
-      // 기본 켜짐: 바로 재생을 시도하고, 자동재생이 막히면 첫 제스처(탭·스크롤·키)에서 시작
-      if (on) play();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          // 대기 중(켜짐·아직 소리 없음)이면 첫 탭으로 곧바로 재생 시작
+          if (on && !started) { unbindUnlock(); ensureCtx(); play(); return; }
+          setOn(!on);
+        });
+      }
+      // 기본 켜짐: 바로 재생을 시도하고, 자동재생이 막히면 첫 제스처(탭·터치·키)에서 시작
+      if (on) {
+        ensureEl();
+        play();
+      }
       // 화면 밖으로 나갔다 오면(visibility) 상태만 맞춰 둔다
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden && on && started && audio && audio.paused) play();
@@ -675,6 +710,14 @@
           '<h4>같은 사주, 다른 테마로 보기</h4>' +
           '<div class="more-links">' + more + '</div>' +
         '</div>' +
+
+        '<div class="result__lady reveal" style="--i:14">' +
+          '<span class="msg__lady result__lady-fig" aria-hidden="true"><span class="mascot mascot--result" aria-hidden="true"></span></span>' +
+          '<div class="result__lady-bubble">' +
+            '<p class="result__lady-name">아가씨 한마디</p>' +
+            '<p>여덟 글자, 모두 펼쳐 보았소. 마음에 드는 한 줄이 있었으면 좋겠구려.</p>' +
+          '</div>' +
+        '</div>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
@@ -689,6 +732,12 @@
 
     resultEl.innerHTML = buildResultHtml(res, theme, o);
     resultEl.hidden = false;
+    document.body.classList.add('has-result');
+    if (window.SajuMascot) {
+      var rms = resultEl.querySelectorAll('.mascot');
+      for (var r = 0; r < rms.length; r++) window.SajuMascot.attach(rms[r]);
+      setTimeout(function () { window.SajuMascot.greet(); }, 500);
+    }
     resultEl.classList.remove('is-open');
     // 애니메이션 재시작을 위한 리플로우
     void resultEl.offsetWidth;
@@ -704,6 +753,7 @@
     if (btnEdit) btnEdit.addEventListener('click', function () {
       resultEl.hidden = true;
       resultEl.classList.remove('is-open');
+      document.body.classList.remove('has-result');
       if (inputPanel) inputPanel.hidden = false;
       fillForm(state.o);
       if (resetChatFn) resetChatFn();
@@ -727,6 +777,7 @@
     var inputPanel = $('input');
     if (!q) {
       if (resultEl) { resultEl.hidden = true; resultEl.classList.remove('is-open'); }
+      document.body.classList.remove('has-result');
       if (inputPanel) inputPanel.hidden = false;
       return;
     }
@@ -815,16 +866,28 @@
         try { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
       }, 70);
     }
-    function appendMsg(role, text, typing, chimeKey) {
+    var botMsgCount = 0;
+    function appendMsg(role, text, typing, chimeKey, intro) {
       if (!chatLog) return;
       var wrap = document.createElement('div');
       wrap.className = 'msg msg--' + role;
       if (role === 'bot') {
-        var av = document.createElement('span');
-        av.className = 'msg__avatar';
-        av.setAttribute('aria-hidden', 'true');
-        av.textContent = theme.seal;
-        wrap.appendChild(av);
+        wrap.classList.add('is-latest');
+        if (intro) wrap.classList.add('msg--intro');
+        // 지금 묻는 말풍선 옆에만 아가씨가 크게 선다. 이전 말풍선의 아가씨는 작게 접힌다
+        var prev = chatLog.querySelectorAll('.msg--bot.is-latest');
+        for (var k = 0; k < prev.length; k++) prev[k].classList.remove('is-latest');
+        var holder = document.createElement('span');
+        holder.className = 'msg__lady';
+        holder.setAttribute('aria-hidden', 'true');
+        if (window.SajuMascot) {
+          var cls = 'mascot--chat' + (intro ? ' mascot--intro' : '') + ((!intro && (botMsgCount % 2 === 1)) ? ' is-flip' : '');
+          holder.appendChild(window.SajuMascot.create({ className: cls }));
+          botMsgCount += 1;
+        } else {
+          holder.textContent = theme.seal;
+        }
+        wrap.appendChild(holder);
       }
       var bubble = document.createElement('div');
       bubble.className = 'msg__bubble';
@@ -947,12 +1010,15 @@
       if (!chatLog) return;
       clearChatTimers();
       chatLog.innerHTML = '';
+      botMsgCount = 0;
       chat.started = false;
       chat.step = 0;
       steps.forEach(function (s, k) { s.hidden = k !== 0; });
       if (!chat.started) {
         chat.started = true;
-        appendMsg('bot', CHAT_ASK.start, true, 'start');
+        // 첫 인사는 아가씨가 주인공처럼 크게 등장해 묻는다
+        appendMsg('bot', CHAT_ASK.start, true, 'start', true);
+        if (window.SajuMascot) window.SajuMascot.greet();
       }
     }
 
@@ -1409,6 +1475,11 @@
     function typeLine(line, done) {
       markTalk(line);
       Bgm.pluck([523.25, 659.25]);
+      if (idx === 0 && !typeLine._greeted) {
+        // 첫 등장: 아가씨가 말을 걸며 살짝 인사
+        typeLine._greeted = true;
+        try { window.dispatchEvent(new CustomEvent('mascot-greet')); } catch (e) {}
+      }
       if (reduce) { textEl.textContent = line; timer = setTimeout(done, 4200); return; }
       var i = 0;
       textEl.textContent = '';

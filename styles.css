@@ -1442,19 +1442,19 @@ main {
   border-top: 1.5px solid rgba(169, 127, 52, .5);
   border-right: 1.5px solid rgba(169, 127, 52, .5);
 }
-body.layout-mid .mascot-bubble { left: auto; right: 4%; bottom: 58%; width: 230px; }
-body.layout-wide .mascot-bubble { left: auto; right: 12%; bottom: 50%; width: 250px; }
+body.layout-mid .mascot-bubble { left: auto; right: 4%; bottom: calc(24px + var(--mascot-h, 300px) + 18px); width: 230px; }
+body.layout-wide .mascot-bubble { left: auto; right: 6%; bottom: calc(34px + var(--mascot-h, 380px) + 20px); width: 250px; }
 body.layout-mid .mascot-bubble::after,
 body.layout-wide .mascot-bubble::after {
   top: auto;
   right: auto;
   bottom: -9px;
-  left: 42px;
+  left: calc(50% - 8px);
   border-top: none;
   border-right: 1.5px solid rgba(169, 127, 52, .5);
   border-bottom: 1.5px solid rgba(169, 127, 52, .5);
 }
-body.layout-narrow .hero { padding-bottom: 152px; }
+body.layout-narrow .hero { padding-bottom: 196px; }
 
 /* ---------- 대화형 입력 (테마 페이지) ---------- */
 .chat-log { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
@@ -1476,6 +1476,70 @@ body.layout-narrow .hero { padding-bottom: 152px; }
   font-weight: 700;
   box-shadow: inset 0 0 0 1.2px rgba(245, 238, 220, .55);
 }
+/* 말풍선 옆 아가씨 (mascot.js) — 지금 묻는 말풍선 옆에 크게 서서 말하고(입 움직임),
+   지난 말풍선의 아가씨는 작은 아바타로 접힌다 */
+.msg__lady {
+  flex: none;
+  align-self: flex-end;
+  display: block;
+  line-height: 0;
+}
+.msg--bot .msg__lady { align-self: flex-end; }
+.mascot--chat {
+  --mh: clamp(142px, 19vh, 170px);
+  transition: height .32s ease, width .32s ease;
+  filter: drop-shadow(0 10px 10px rgba(120, 90, 40, .3));
+}
+.mascot--chat .mascot__inner { animation-duration: 5.4s; }
+.msg--bot:not(.is-latest) .mascot--chat { --mh: 54px; }
+.msg--bot:not(.is-latest) .mascot--chat .mascot__inner { animation: none; }
+.mascot.is-flip .mascot__frame { transform: scaleX(-1); }
+.msg--bot .msg__bubble { position: relative; }
+.msg--bot .msg__bubble::before {
+  content: "";
+  position: absolute;
+  left: -7.5px;
+  top: 20px;
+  width: 12px; height: 12px;
+  background: #fdfaf2;
+  border-left: 1.5px solid rgba(120, 95, 45, .28);
+  border-bottom: 1.5px solid rgba(120, 95, 45, .28);
+  transform: rotate(45deg);
+}
+
+/* 첫 인사: 아가씨가 주인공처럼 크게 — 말풍선은 위, 아가씨는 그 아래 */
+.msg--intro {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 6px;
+}
+.msg--intro .msg__lady { order: 2; align-self: center; }
+.msg--intro .msg__bubble {
+  order: 1;
+  align-self: center;
+  max-width: 100%;
+  padding: 12px 18px;
+  border-radius: 18px;
+  border-bottom-left-radius: 18px;
+  font-size: 1rem;
+  text-align: center;
+}
+.msg--intro .msg__bubble::before {
+  left: 50%;
+  top: auto;
+  bottom: -7.5px;
+  margin-left: -6px;
+  transform: rotate(-45deg);
+  border: none;
+  border-right: 1.5px solid rgba(120, 95, 45, .28);
+  border-bottom: 1.5px solid rgba(120, 95, 45, .28);
+}
+.mascot--intro { --mh: clamp(196px, 25vh, 252px); }
+.mascot--intro .mascot__frame { transform: scaleX(-1); }
+.msg--intro:not(.is-latest) .mascot--intro { --mh: 54px; }
+.msg--intro .msg__lady { margin-top: 2px; }
+
 .msg__bubble {
   max-width: 80%;
   padding: 9px 13px;
@@ -1486,6 +1550,11 @@ body.layout-narrow .hero { padding-bottom: 152px; }
 }
 .msg__bubble p { margin: 0; }
 .msg--bot .msg__bubble {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: none;
+  align-self: flex-start;
+  margin-top: 12px;
   background: rgba(255, 253, 246, .9);
   border: 1.5px solid rgba(120, 95, 45, .28);
   border-bottom-left-radius: 4px;
@@ -1493,6 +1562,9 @@ body.layout-narrow .hero { padding-bottom: 152px; }
   font-family: var(--font-serif);
   font-weight: 700;
 }
+.msg--bot.msg--intro .msg__bubble { align-self: center; margin-top: 0; }
+.msg--bot:not(.is-latest) .msg__bubble { margin-top: 0; align-self: flex-end; }
+.msg--bot:not(.is-latest) .msg__bubble::before { display: none; }
 .msg--user .msg__bubble {
   background: linear-gradient(180deg, #22376f, #111d47);
   border: 1px solid rgba(216, 177, 95, .4);
@@ -1535,8 +1607,118 @@ body.layout-narrow .hero { padding-bottom: 152px; }
 form.is-chat #btn-submit { display: none; }
 .panel--chat .panel__head { display: none; }
 
+/* ---------- 조선 아가씨 마스코트 (일러스트 3프레임: 기본 · 입 다문 · 눈 감은) ---------- */
+.mascot {
+  position: relative;
+  display: block;
+  flex: none;
+  height: var(--mh, 220px);
+  width: calc(var(--mh, 220px) * .646);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transform-origin: 50% 100%;
+  animation: mascotIn .95s cubic-bezier(.2, .8, .25, 1) both;
+}
+.mascot__inner {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  transform-origin: 50% 100%;
+  animation: mascotBob 4.8s ease-in-out infinite;
+}
+.mascot__frame {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  visibility: hidden;
+}
+.mascot__frame--base { visibility: visible; }
+.mascot.is-closed .mascot__frame--base { visibility: hidden; }
+.mascot.is-closed .mascot__frame--closed { visibility: visible; }
+.mascot.is-blink .mascot__frame--blink { visibility: visible; }
+.mascot__frame picture, .mascot__frame img {
+  display: block;
+  width: 100%; height: 100%;
+}
+.mascot__frame img { object-fit: contain; -webkit-user-drag: none; }
+
+@keyframes mascotIn {
+  from { opacity: 0; transform: translateY(28px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0) rotate(-.9deg); }
+  50% { transform: translateY(-6px) rotate(.9deg); }
+}
+.mascot.is-greet .mascot__inner { animation: mascotGreet 1.1s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes mascotGreet {
+  0% { transform: rotate(0) translateY(0); }
+  22% { transform: rotate(-5deg) translateY(-10px); }
+  46% { transform: rotate(4deg) translateY(0); }
+  68% { transform: rotate(-2.5deg) translateY(-4px); }
+  100% { transform: rotate(0) translateY(0); }
+}
+
+/* 홈 히어로 오른쪽 아래 */
+.hero { --mascot-h: clamp(200px, 29vh, 285px); }
+.mascot--home {
+  position: absolute;
+  right: 2px;
+  bottom: 6px;
+  z-index: 3;
+  --mh: var(--mascot-h);
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .5));
+  animation-delay: .35s;
+}
+body.layout-mid .hero { --mascot-h: clamp(240px, 38vh, 360px); }
+body.layout-mid .mascot--home { right: 4%; bottom: 24px; }
+body.layout-wide .hero { --mascot-h: clamp(270px, 44vh, 430px); }
+body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
+
+/* 테마 페이지 우하단: 두루마리 결과가 열렸을 때 넓은 화면에서는 화면 구석에 남아 있고,
+   좌은 화면에서는 결과 두루마리 안의 '아가씨 한마디'(result__lady)로 보인다 */
+.mascot--saju {
+  display: none;
+  position: fixed;
+  right: 26px;
+  bottom: 68px;
+  z-index: 40;
+  --mh: clamp(170px, 32vh, 300px);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55));
+}
+@media (min-width: 980px) {
+  body.has-result .mascot--saju { display: block; }
+}
+
+/* 결과 두루마리 속 아가씨 한마디 */
+.result__lady {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 16px 0 4px;
+  padding: 10px 12px 8px 6px;
+  border-radius: 16px;
+  background: rgba(120, 95, 45, .07);
+  border: 1px dashed rgba(140, 108, 52, .38);
+}
+.mascot--result {
+  --mh: 112px;
+  filter: drop-shadow(0 8px 8px rgba(120, 90, 40, .3));
+}
+.result__lady-bubble { flex: 1; min-width: 0; }
+.result__lady-bubble p { margin: 0; font-size: .86rem; line-height: 1.65; color: #2b2317; word-break: keep-all; }
+.result__lady-bubble .result__lady-name {
+  margin-bottom: 2px;
+  font-family: var(--font-serif);
+  font-size: .74rem !important;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--red);
+}
+
 @media (max-height: 720px) {
-  body.layout-narrow .hero { padding-bottom: 132px; }
+  body.layout-narrow .hero { padding-bottom: 150px; }
+  .hero { --mascot-h: clamp(160px, 25vh, 215px); }
+  body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 74px; }
 }
 
 .noscript {
@@ -1632,7 +1814,7 @@ form.is-chat #btn-submit { display: none; }
 }
 body.layout-narrow:not(.page-saju) .bgm-btn { left: 12px; right: auto; }
 body.layout-narrow:not(.page-saju) .bgm-btn__hint { left: 0; right: auto; }
-body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 62px; }
+body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 92px; width: min(56vw, 236px); }
 
 /* ---------- 모션 최소화 ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1649,4 +1831,5 @@ body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 62px; }
   .wx-row__fill { animation: none !important; transform: none !important; }
   .result.is-open .reveal { animation: none !important; opacity: 1; transform: none; }
   .scroll__rod--bottom, .scroll__knob { opacity: 1 !important; transition: none !important; }
+  .mascot, .mascot__inner { animation: none !important; }
 }

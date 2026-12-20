@@ -13,11 +13,10 @@
   var isTouch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
 
   var renderer, scene, camera, moonLight, warmLight;
-  var isSajuPage = document.body.classList.contains('page-saju');
   var world = {
     moon: null, halo: null, disc: null, stars: null,
     layers: [], petals: [], glows: [], lanterns: [],
-    hanok: null, pavilion: null, lady: null,
+    hanok: null, pavilion: null,
     moonBase: [1.2, 7.0, -14.2],
     time: 0
   };
@@ -399,319 +398,6 @@
     }
   }
 
-  /* ---------- 조선 아가씨 마스코트 (절차적 low-poly) ---------- */
-  function buildLady() {
-    function mat(color, emissive, ei, opts) {
-      var m = new THREE.MeshStandardMaterial({
-        color: color, emissive: emissive === undefined ? color : emissive,
-        emissiveIntensity: ei === undefined ? 0.32 : ei,
-        roughness: 0.82, metalness: 0, fog: false
-      });
-      if (opts) { for (var k in opts) m[k] = opts[k]; }
-      return m;
-    }
-    var matSkin = mat(0xf7dcc6, 0xf3cdb0, 0.42);
-    var matHair = mat(0x1c1626, 0x241c33, 0.3);
-    var matJeo = mat(0xf3ead2, 0xe8dcc0, 0.36);
-    var matSkirt = mat(0xc4452f, 0x9c3322, 0.36);
-    var matRed = mat(0xb93a2b, 0x8f2a1e, 0.4);
-    var matGold = mat(0xd8b15f, 0xa97f34, 0.45);
-    var matGoldMetal = mat(0xe6c070, 0x9a7430, 0.5, { metalness: 0.55, roughness: 0.35 });
-    var matWhite = mat(0xfffaf0, 0xf2e9d6, 0.42);
-    var matBlush = mat(0xe9897e, 0xd9736a, 0.35);
-    var matEye = mat(0x241a16, 0x0f0b0a, 0.1);
-    var matMouth = mat(0xb8402f, 0x8f2c20, 0.35);
-    var matShoe = mat(0xf3ead2, 0xd8ccb0, 0.35);
-
-    var root = new THREE.Group();
-    var body = new THREE.Group();
-    root.add(body);
-
-    // 치마 (원뿔대) + 단청 금빛 끝단 + 허리띠
-    var skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.25, 1.85, 20, 1), matSkirt);
-    skirt.position.y = 0.95;
-    body.add(skirt);
-    var hem = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.03, 6, 28), matGold);
-    hem.rotation.x = Math.PI / 2;
-    hem.position.y = 0.07;
-    body.add(hem);
-    var belt = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.055, 8, 22), matRed);
-    belt.rotation.x = Math.PI / 2;
-    belt.position.y = 1.86;
-    body.add(belt);
-
-    // 저고리 (짧은 상의) + 어깨
-    var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 0.72, 18), matJeo);
-    torso.position.y = 2.22;
-    body.add(torso);
-    var shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 12), matJeo);
-    shoulders.scale.set(1.08, 0.55, 0.9);
-    shoulders.position.y = 2.52;
-    body.add(shoulders);
-
-    // 깃 (흰 V자) + 고름 (주홍 리본)
-    var collarL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.5, 0.05), matWhite);
-    collarL.position.set(-0.13, 2.32, 0.44);
-    collarL.rotation.z = 0.42; collarL.rotation.x = -0.12;
-    body.add(collarL);
-    var collarR = collarL.clone();
-    collarR.position.x = 0.13;
-    collarR.rotation.z = -0.42;
-    body.add(collarR);
-    var knot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), matRed);
-    knot.position.set(0.02, 2.08, 0.5);
-    body.add(knot);
-    var goreum = new THREE.Group();
-    goreum.position.set(0.02, 2.05, 0.5);
-    var g1 = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.55, 0.03), matRed);
-    g1.position.set(-0.07, -0.3, 0.02);
-    var g2 = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.42, 0.03), matRed);
-    g2.position.set(0.08, -0.24, 0.02);
-    goreum.add(g1); goreum.add(g2);
-    body.add(goreum);
-
-    // 팔 (소매 + 주홍 끝동 + 손)
-    function makeArm(side) {
-      var pivot = new THREE.Group();
-      pivot.position.set(0.5 * side, 2.5, 0.02);
-      var sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.25, 0.72, 12), matJeo);
-      sleeve.position.y = -0.34;
-      pivot.add(sleeve);
-      var cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.26, 0.09, 12), matRed);
-      cuff.position.y = -0.7;
-      pivot.add(cuff);
-      var hand = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), matSkin);
-      hand.position.y = -0.81;
-      pivot.add(hand);
-      pivot.rotation.z = 0.35 * side;
-      return pivot;
-    }
-    var armR = makeArm(1);
-    var armL = makeArm(-1);
-    body.add(armR); body.add(armL);
-
-    // 왼손에 든 작은 부채
-    var fan = new THREE.Group();
-    fan.position.set(-0.86, 1.5, 0.34);
-    var fanLeaf = new THREE.Mesh(new THREE.CircleGeometry(0.3, 20), matJeo);
-    fanLeaf.material = matJeo.clone();
-    fanLeaf.material.side = THREE.DoubleSide;
-    fanLeaf.material.emissiveIntensity = 0.45;
-    fan.add(fanLeaf);
-    var fanRim = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.025, 6, 20), matRed);
-    fanRim.material = new THREE.MeshStandardMaterial({ color: 0xb93a2b, emissive: 0x8f2a1e, emissiveIntensity: 0.4, roughness: 0.8, fog: false });
-    fan.add(fanRim);
-    var fanStick = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.36, 8), matGold);
-    fanStick.position.y = -0.42;
-    fan.add(fanStick);
-    fan.rotation.set(-0.15, 0.35, 0.15);
-    body.add(fan);
-
-    // 목 + 머리 그룹
-    var neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.2, 10), matSkin);
-    neck.position.y = 2.76;
-    body.add(neck);
-    var head = new THREE.Group();
-    head.position.y = 3.3;
-    body.add(head);
-
-    // 얼굴 + 머리카락 캡 + 앞머리 가르마
-    var face = new THREE.Mesh(new THREE.SphereGeometry(0.6, 26, 22), matSkin);
-    face.scale.set(1.0, 1.02, 0.95);
-    face.position.z = 0.1;
-    head.add(face);
-    var hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.65, 26, 22), matHair);
-    hairCap.position.set(0, 0.06, -0.1);
-    head.add(hairCap);
-    var fringeL = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 12), matHair);
-    fringeL.scale.set(1.0, 0.6, 0.5);
-    fringeL.position.set(-0.27, 0.44, 0.42);
-    fringeL.rotation.z = 0.36;
-    head.add(fringeL);
-    var fringeR = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 12), matHair);
-    fringeR.scale.set(1.0, 0.6, 0.5);
-    fringeR.position.set(0.27, 0.44, 0.42);
-    fringeR.rotation.z = -0.36;
-    head.add(fringeR);
-
-    // 쪽머리 (뒤쪽 큰 빵) + 비녀 + 댕기
-    var bun = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 14), matHair);
-    bun.scale.set(1.25, 0.9, 0.9);
-    bun.position.set(0, -0.2, -0.62);
-    head.add(bun);
-    var binyeo = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.2, 10), matGoldMetal);
-    binyeo.rotation.z = Math.PI / 2;
-    binyeo.position.set(0.06, -0.14, -0.62);
-    head.add(binyeo);
-    var binyeoTip = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), matGoldMetal);
-    binyeoTip.position.set(0.68, -0.14, -0.62);
-    head.add(binyeoTip);
-    var danggi = new THREE.Group();
-    danggi.position.set(-0.22, -0.18, -0.72);
-    var rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.9, 0.02), matGold);
-    rib1.position.y = -0.45;
-    danggi.add(rib1);
-    var rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.7, 0.02), matRed);
-    rib2.position.set(0.15, -0.36, 0.01);
-    danggi.add(rib2);
-    head.add(danggi);
-
-    // 이목구비
-    var eyeGeo = new THREE.SphereGeometry(0.085, 16, 14);
-    var eyeL = new THREE.Mesh(eyeGeo, matEye);
-    eyeL.scale.set(1, 1.25, 0.45);
-    eyeL.position.set(-0.215, 0.07, 0.585);
-    head.add(eyeL);
-    var eyeR = new THREE.Mesh(eyeGeo, matEye);
-    eyeR.scale.set(1, 1.25, 0.45);
-    eyeR.position.set(0.215, 0.07, 0.585);
-    head.add(eyeR);
-    var glintG = new THREE.SphereGeometry(0.028, 8, 8);
-    var glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
-    var glL = new THREE.Mesh(glintG, glintMat);
-    glL.position.set(-0.185, 0.115, 0.62);
-    head.add(glL);
-    var glR = new THREE.Mesh(glintG, glintMat);
-    glR.position.set(0.245, 0.115, 0.62);
-    head.add(glR);
-    var browGeo = new THREE.BoxGeometry(0.14, 0.03, 0.02);
-    var browL = new THREE.Mesh(browGeo, matHair);
-    browL.position.set(-0.22, 0.25, 0.575);
-    browL.rotation.z = 0.12;
-    head.add(browL);
-    var browR = new THREE.Mesh(browGeo, matHair);
-    browR.position.set(0.22, 0.25, 0.575);
-    browR.rotation.z = -0.12;
-    head.add(browR);
-    var cheekGeo = new THREE.SphereGeometry(0.09, 12, 10);
-    var cheekL = new THREE.Mesh(cheekGeo, matBlush);
-    cheekL.scale.set(1, 0.72, 0.25);
-    cheekL.position.set(-0.345, -0.1, 0.515);
-    head.add(cheekL);
-    var cheekR = new THREE.Mesh(cheekGeo, matBlush);
-    cheekR.scale.set(1, 0.72, 0.25);
-    cheekR.position.set(0.345, -0.1, 0.515);
-    head.add(cheekR);
-    var nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), mat(0xf0c8ac, 0xe0b090, 0.35));
-    nose.position.set(0, -0.03, 0.675);
-    head.add(nose);
-    // 입: 웃는 입꼬리(토러스) + 립싱크용 벌리는 입(어두운 타원)
-    var mouthOpen = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), mat(0x5e1712, 0x3a0f0c, 0.25));
-    mouthOpen.scale.set(1, 0.2, 0.5);
-    mouthOpen.position.set(0, -0.125, 0.615);
-    head.add(mouthOpen);
-    var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 6, 14, Math.PI), matMouth);
-    mouth.rotation.z = Math.PI;
-    mouth.position.set(0, -0.13, 0.635);
-    head.add(mouth);
-
-    // 고무신 (치마 끝 앞쪽으로 살짝)
-    var shoeGeo = new THREE.SphereGeometry(0.2, 12, 10);
-    var shoeL = new THREE.Mesh(shoeGeo, matShoe);
-    shoeL.scale.set(1, 0.42, 1.5);
-    shoeL.position.set(-0.26, 0.07, 1.12);
-    body.add(shoeL);
-    var shoeR = new THREE.Mesh(shoeGeo, matShoe);
-    shoeR.scale.set(1, 0.42, 1.5);
-    shoeR.position.set(0.26, 0.07, 1.12);
-    body.add(shoeR);
-
-    scene.add(root);
-    world.lady = {
-      root: root, body: body, head: head, armL: armL, armR: armR,
-      danggi: danggi, goreum: goreum, fan: fan, eyeL: eyeL, eyeR: eyeR,
-      mouth: mouth, mouthOpen: mouthOpen, mouthCur: 0, wasTalking: false, lastSpeakEdge: -9,
-      basePos: new THREE.Vector3(4.55, -3.3, 1.5), baseScale: 0.72,
-      greetStart: -1, nextGreet: 2.4, blinkAt: -1, blinkT: -1, visible: true
-    };
-    window.addEventListener('mascot-greet', function () {
-      if (world.lady && !reduceMotion) world.lady.greetStart = world.time;
-    });
-  }
-
-  function updateLady(t, dt, scrollNorm) {
-    var L = world.lady;
-    if (!L) return;
-    var appear = reduceMotion ? 1 : Math.min(1, Math.max(0, (t - 0.2) / 1.25));
-    var ease = 1 - Math.pow(1 - appear, 3);
-    var bob = reduceMotion ? 0 : Math.sin(t * 1.7) * 0.035;
-    L.root.position.set(L.basePos.x, L.basePos.y - (1 - ease) * 2.6 + bob, L.basePos.z);
-    // 히어로를 지나 스크롤하면(카드·두루마리 뒤로 비치지 않게) 잠시 숨긴다
-    var scrolledAway = scrollNorm !== undefined && scrollNorm > 0.22;
-    L.root.visible = L.visible && !scrolledAway && (reduceMotion || appear > 0.001);
-
-    if (reduceMotion) {
-      L.body.rotation.set(0, 0, 0);
-      L.head.rotation.set(0, 0, 0.05);
-      L.armL.rotation.set(0, 0, -0.35);
-      L.armR.rotation.set(0, 0, 0.35);
-      L.danggi.rotation.x = 0.12;
-      L.goreum.rotation.x = 0;
-      if (L.mouthOpen) L.mouthOpen.scale.y = 0.2;
-      if (L.mouth) L.mouth.scale.setScalar(1);
-      return;
-    }
-
-    L.body.rotation.y = Math.sin(t * 0.55) * 0.07;
-    L.head.rotation.z = Math.sin(t * 0.85) * 0.07 + 0.04;
-    L.head.rotation.y = Math.sin(t * 0.45 + 1) * 0.1;
-    L.danggi.rotation.x = 0.12 + Math.sin(t * 1.5) * 0.2;
-    L.danggi.rotation.z = Math.sin(t * 1.1 + 0.6) * 0.08;
-    L.goreum.rotation.x = Math.sin(t * 1.9 + 0.5) * 0.08;
-    L.fan.rotation.z = 0.15 + Math.sin(t * 1.4) * 0.06;
-
-    // 눈 깜빡임
-    if (L.blinkAt < 0) L.blinkAt = t + 1.4 + Math.random() * 2.6;
-    if (t > L.blinkAt && L.blinkT < 0) { L.blinkT = 0; L.blinkAt = t + 2.4 + Math.random() * 3.0; }
-    var eyeY = 1.25;
-    if (L.blinkT >= 0) {
-      L.blinkT += dt;
-      var p = L.blinkT / 0.16;
-      if (p >= 1) { L.blinkT = -1; } else { eyeY = 1.25 * (1 - Math.sin(Math.PI * p) * 0.9); }
-    }
-    L.eyeL.scale.y = eyeY;
-    L.eyeR.scale.y = eyeY;
-
-    // 립싱크: 말은 말풍선(타이핑)으로만 하니, 타이핑 중에 입이 여닫히게
-    var VS = window.SajuVoice || { talkUntil: 0 };
-    var nowMs = (window.performance && performance.now) ? performance.now() : Date.now();
-    var talking = false, target = 0;
-    if (nowMs < (VS.talkUntil || 0)) { talking = true; target = 0.3 + 0.3 * Math.abs(Math.sin(t * 13)); }
-    L.mouthCur += ((talking ? target : 0) - L.mouthCur) * Math.min(1, dt * 16);
-    if (L.mouthOpen) L.mouthOpen.scale.y = 0.2 + L.mouthCur * 1.55;
-    if (L.mouth) L.mouth.scale.setScalar(1 - L.mouthCur * 0.3);
-    if (talking) L.fan.rotation.x = -0.15 + Math.sin(t * 3.1) * 0.09;
-    else L.fan.rotation.x = -0.15;
-    // 말을 시작할 때 살짝 고개 숙이며 손을 든다
-    if (talking && !L.wasTalking && (t - L.lastSpeakEdge) > 2.0) {
-      L.greetStart = t;
-      L.lastSpeakEdge = t;
-      if (L.nextGreet < t + 4) L.nextGreet = t + 7.5;
-    }
-    L.wasTalking = talking;
-
-    // 주기적 손 흔들기 + 클릭 시 공수 인사
-    if (L.greetStart < 0 && t > L.nextGreet) {
-      L.greetStart = t;
-      L.nextGreet = t + 9.5;
-    }
-    var gt = L.greetStart >= 0 ? t - L.greetStart : -1;
-    var bow = 0, wave = 0;
-    if (gt >= 0 && gt < 1.1) bow = Math.sin(Math.PI * (gt / 1.1));
-    if (gt >= 1.0 && gt < 3.4) {
-      var w = gt - 1.0;
-      wave = Math.min(1, w / 0.25) * Math.min(1, (3.4 - gt) / 0.3);
-    }
-    if (gt >= 3.6) L.greetStart = -1;
-
-    L.body.rotation.x = bow * 0.28;
-    var talkHand = (talking && wave === 0 && bow === 0) ? 0.28 + Math.sin(t * 3.4) * 0.1 : 0;
-    L.armR.rotation.z = 0.35 - bow * 0.55 + wave * (1.95 + Math.sin(t * 11) * 0.22) + talkHand;
-    L.armL.rotation.z = -0.35 + bow * 0.55;
-    L.armR.rotation.x = -bow * 0.85;
-    L.armL.rotation.x = -bow * 0.85;
-  }
-
   /* ---------- 레이아웃 ---------- */
   function applyLayout() {
     var W = window.innerWidth;
@@ -753,21 +439,6 @@
       world.hanok.position.set(hanokPos[0], hanokPos[1], hanokPos[2]);
       world.hanok.scale.setScalar(hanokScale);
     }
-    if (world.lady) {
-      if (!isSajuPage) {
-        world.lady.visible = true;
-        if (aspect < 0.8) { world.lady.basePos.set(2.2, -5.97, 1.5); world.lady.baseScale = 0.45; }
-        else if (aspect < 1.25) { world.lady.basePos.set(3.0, -4.66, 1.5); world.lady.baseScale = 0.62; }
-        else { world.lady.basePos.set(4.78, -3.3, 1.5); world.lady.baseScale = 0.72; }
-      } else if (aspect < 1.25) {
-        world.lady.visible = false; // 테마 페이지의 좁은 화면에서는 폼을 가리지 않게 숨김
-      } else {
-        world.lady.visible = true;
-        world.lady.basePos.set(5.3, -3.75, 1.2);
-        world.lady.baseScale = 0.76;
-      }
-      world.lady.root.scale.setScalar(world.lady.baseScale);
-    }
     if (world.pavilion) {
       world.pavilion.position.set(pavPos[0], pavPos[1], pavPos[2]);
       world.pavilion.scale.setScalar(pavScale);
@@ -783,7 +454,6 @@
     world.time = t;
     var mb = world.moonBase;
     var bob = Math.sin(t * 0.42) * 0.12;
-    updateLady(t, dt, scrollNorm);
 
     if (world.moon) world.moon.rotation.y = t * 0.03;
     if (world.moon) world.moon.position.y = mb[1] + bob * 0.5;
@@ -882,7 +552,6 @@
     buildMountains();
     buildHanoks();
     buildPetals();
-    buildLady();
 
     applyLayout();
     clock0 = performance.now();
