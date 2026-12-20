@@ -1454,7 +1454,7 @@ body.layout-wide .mascot-bubble::after {
   border-right: 1.5px solid rgba(169, 127, 52, .5);
   border-bottom: 1.5px solid rgba(169, 127, 52, .5);
 }
-body.layout-narrow .hero { padding-bottom: 196px; }
+body.layout-narrow .hero { padding-bottom: 252px; }
 
 /* ---------- 대화형 입력 (테마 페이지) ---------- */
 .chat-log { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
@@ -1659,7 +1659,7 @@ form.is-chat #btn-submit { display: none; }
 }
 
 /* 홈 히어로 오른쪽 아래 */
-.hero { --mascot-h: clamp(200px, 29vh, 285px); }
+.hero { --mascot-h: clamp(190px, 28vh, 275px); }
 .mascot--home {
   position: absolute;
   right: 2px;
@@ -1716,9 +1716,9 @@ body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
 }
 
 @media (max-height: 720px) {
-  body.layout-narrow .hero { padding-bottom: 150px; }
-  .hero { --mascot-h: clamp(160px, 25vh, 215px); }
-  body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 74px; }
+  body.layout-narrow .hero { padding-bottom: 196px; }
+  .hero { --mascot-h: clamp(150px, 24vh, 205px); }
+  body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 84px; }
 }
 
 .noscript {
