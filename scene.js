@@ -316,7 +316,7 @@
     w1.position.set(0.15, -1.72, 0.16);
     g.add(w1);
     var w2 = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.25), winMat);
-    w2.position.set(-1.72, -1.95, 16 * 0.01 + 0.06);
+    w2.position.set(-1.72, -1.95, 0.16);
     g.add(w2);
 
     // 창문 빛 번짐

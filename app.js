@@ -880,18 +880,18 @@
       var se = GAN_WX[p.gan], ze = ZHI_WX[p.zhi];
       g.fillStyle = WX_COLOR[se];
       g.font = '700 86px ' + FONT_SERIF;
-      g.fillText(p.gan, cx, tileY + 76);
-      drawTag(g, cx, tileY + 136, se);
+      g.fillText(p.gan, cx, tileY + 74);
+      drawTag(g, cx, tileY + 134, se);
 
       g.save();
       g.strokeStyle = 'rgba(120,95,45,0.35)'; g.lineWidth = 2;
       g.setLineDash([6, 6]);
-      g.beginPath(); g.moveTo(tx + 22, tileY + 162); g.lineTo(tx + tileW - 22, tileY + 162); g.stroke();
+      g.beginPath(); g.moveTo(tx + 22, tileY + 160); g.lineTo(tx + tileW - 22, tileY + 160); g.stroke();
       g.restore();
 
       g.fillStyle = WX_COLOR[ze];
       g.font = '700 86px ' + FONT_SERIF;
-      g.fillText(p.zhi, cx, tileY + 228);
+      g.fillText(p.zhi, cx, tileY + 218);
       drawTag(g, cx, tileY + 268, ze);
     });
 
@@ -936,10 +936,10 @@
     g.fillStyle = '#2a2113';
     g.font = '700 30px ' + FONT_SERIF;
     var lines = wrapLines(g, key, 820, 3);
-    var ly = py + 790;
+    var ly = py + 780;
     lines.forEach(function (line) {
       g.fillText(line, px + pw / 2, ly);
-      ly += 40;
+      ly += 38;
     });
 
     /* 5) 하단 브랜드 · 주소 · 안내 */
