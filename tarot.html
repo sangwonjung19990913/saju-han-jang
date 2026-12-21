@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조선 타로 한 장 — 오늘의 카드 | 사주 한 장</title>
+<meta name="description" content="메이저 아르카나 스물두 장을 조선풍으로 다시 빚은 조선 타로 한 장. 질문 갈래(오늘 전체·연애/인연·일/공부·재물)를 고르고 뒤집힌 세 장 중 한 장을 눌러 정방향·역방향 풀이와 오늘의 키워드를 읽어 드립니다. 무료, 로그인 없음, 오락·참고용.">
+<meta name="theme-color" content="#0a1230">
+<meta property="og:title" content="조선 타로 한 장 — 사주 한 장">
+<meta property="og:description" content="뒤집힌 세 장 중 한 장을 눌러, 조선풍 타로 한 장을 펼쳐 보시오.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="newyear.css">
+<link rel="stylesheet" href="tarot.css?v=20261221-1">
+<!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
+<script async src="analytics.js?v=20261221-2"></script>
+</head>
+<body class="page-tarot">
+<a class="skip-link" href="#tt-main">조선 타로 한 장 본문으로 건너뛰기</a>
+
+<nav class="topbar" aria-label="상단 메뉴">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
+  <span class="topbar__links">
+    <a class="topbar__link" href="more.html">운세 모음</a>
+    <a class="topbar__link" href="index.html#themes">테마 전체</a>
+  </span>
+</nav>
+
+<div class="sky-fallback" aria-hidden="true">
+  <div class="sky-fallback__orb"><div class="sky-fallback__ring"></div><div class="sky-fallback__moon"></div></div>
+  <svg class="sky-fallback__mountains" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 260 C90 190 150 220 220 170 C290 120 330 165 400 120 C470 80 520 150 590 130 C660 110 730 180 800 150 L800 420 L0 420 Z" fill="#1d2c60" opacity=".85"/>
+    <path d="M0 310 C100 250 160 285 250 230 C330 180 390 250 470 210 C560 165 640 240 720 215 C760 205 785 220 800 215 L800 420 L0 420 Z" fill="#121c46"/>
+    <path d="M0 365 C120 320 210 355 320 315 C420 280 500 340 600 320 C690 305 760 340 800 330 L800 420 L0 420 Z" fill="#080e28"/>
+  </svg>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+
+<main id="tt-main" class="tt-main">
+  <section id="tt-landing" class="tt-landing" aria-label="조선 타로 한 장">
+    <header class="ny-hero">
+      <p class="ny-eyebrow">사주 한 장 · 조선 타로</p>
+      <div class="ny-hero__lady">
+        <div class="ny-speech ny-speech--hero" id="tt-speech">
+          <span class="ny-speech__name">달이</span>
+          <p id="tt-hero-line">마음에 걸린 갈래를 하나 고르시오. 뒤집힌 세 장 중 한 장을 누르면, 오늘의 기운을 펼쳐 드리겠소.</p>
+        </div>
+        <div class="mascot mascot--ny-hero" aria-hidden="true"><!-- 조선 아가씨: mascot.js가 그림 3프레임을 채워요 --></div>
+      </div>
+      <h1 class="ny-title" id="tt-title">조선 타로 한 장</h1>
+      <p class="ny-lede">메이저 아르카나 스물두 장을 조선의 이름으로 다시 빚었소.<br>갈래를 고르고, 세 장 중 한 장을 뒤집어 보시오.</p>
+      <ul class="fun-points" aria-label="조선 타로 한 장에 담기는 것">
+        <li>질문 갈래 고르기</li>
+        <li>카드 3장 중 1장</li>
+        <li>눌러서 3D로 뒤집기</li>
+        <li>정방향·역방향 풀이</li>
+        <li>오늘의 키워드 3개</li>
+        <li>카드 저장</li>
+      </ul>
+    </header>
+
+    <div class="tt-cats-wrap">
+      <span class="field__label tt-label" id="tt-cat-label">질문 갈래</span>
+      <div class="chips tt-chips" role="radiogroup" aria-labelledby="tt-cat-label">
+        <label class="chip"><input type="radio" name="tt-cat" value="today" checked><span>오늘 전체</span></label>
+        <label class="chip"><input type="radio" name="tt-cat" value="love"><span>연애·인연</span></label>
+        <label class="chip"><input type="radio" name="tt-cat" value="work"><span>일·공부</span></label>
+        <label class="chip"><input type="radio" name="tt-cat" value="money"><span>재물</span></label>
+      </div>
+    </div>
+
+    <section class="tt-stage" aria-label="뒤집힌 카드 세 장">
+      <p class="tt-hint" id="tt-hint" role="status" aria-live="polite">세 장 중 한 장을 눌러 뒤집으시오.</p>
+      <div class="tt-cards" id="tt-cards" role="group" aria-label="뒤집힌 카드 세 장"><!-- tarot.js가 그려요 --></div>
+      <button class="btn btn--ghost btn--sm tt-reshuffle" type="button" id="tt-reshuffle">카드 다시 뽑기</button>
+      <p class="tt-privacy">질문 갈래 밖의 입력은 받지 않소. 카드와 풀이는 이 브라우저 안에서만 계산되고, 결과 주소에는 갈래와 카드 번호만 담겨 링크로 공유될 수 있소. 이 타로는 오락·참고용이오.</p>
+    </section>
+
+    <noscript><p class="noscript">카드를 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+
+    <nav class="fun-cross" aria-label="다른 재미 운세">
+      <a class="fun-cross__card" href="match.html"><b>둘이 궁합</b><span>궁합 한 장 보기 →</span></a>
+      <a class="fun-cross__card" href="pastlife.html"><b>전생의 나</b><span>조선시대 전생 보기 →</span></a>
+      <a class="fun-cross__card" href="index.html#fun"><b>재미로 보는 운세</b><span>세 가지 한곳에 →</span></a>
+    </nav>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="tt-result-section" class="tt-result-section" hidden aria-live="polite" aria-label="조선 타로 한 장 결과">
+    <div id="tt-result" class="result tt-result"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__disclaimer">이 타로 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
+  <p class="site-footer__meta">광고·제휴 링크 없음 · 방문 통계 Google Analytics · 입력값은 브라우저 안에서만 계산 · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></p>
+</footer>
+
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p class="noscript">사주 한 장은 자바스크립트로 계산해요. 브라우저에서 자바스크립트를 켜주세요.</p>
+</noscript>
+
+<script src="fortune-common.js" defer></script>
+<script src="mascot.js" defer></script>
+<script src="tarot.js?v=20261221-1" defer></script>
+</body>
+</html>
