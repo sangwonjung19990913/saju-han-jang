@@ -1081,6 +1081,8 @@
       }
     }
     renderBloodResult(res);
+    var inlineNote = document.getElementById('hm-blood-note');
+    if (inlineNote) inlineNote.hidden = true; // 결과 카드 안의 안내와 겹치지 않게
     if (opts.scroll !== false) {
       var el = document.getElementById('hm-blood-result');
       if (el) setTimeout(function () {
