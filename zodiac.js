@@ -335,7 +335,7 @@
 
     g.fillStyle = '#a97f34';
     g.font = '700 23px ' + F.FONT_SERIF;
-    g.fillText(fitText(g, '‘' + s.tag + '’', pw - 140), cx, py + 276);
+    g.fillText(F.fitText(g, '‘' + s.tag + '’', pw - 140), cx, py + 276);
 
     // 점선
     g.strokeStyle = 'rgba(140,108,52,0.35)'; g.lineWidth = 2;
