@@ -1,0 +1,272 @@
+/* ============================================================
+   사주 한 장 — 10년 대운 · 평생흐름 (daeun.html)
+   styles.css · newyear.css(말풍선·아가씨·두루마리) 위에 얹는 추가 스타일
+   ============================================================ */
+
+body.page-daeun .scrim { opacity: .58; }
+body.page-daeun.is-scrolled .scrim { opacity: 1; }
+
+.topbar__links { display: flex; align-items: center; gap: 6px; }
+.topbar__links .topbar__link { padding: 8px 10px; }
+
+.de-main { padding-top: 70px; padding-bottom: 18px; }
+.de-landing, .de-result-section { width: 100%; max-width: 560px; }
+.de-landing { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+
+/* ---------- 히어로 ---------- */
+.de-points {
+  list-style: none;
+  margin: 16px auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 440px;
+}
+.de-points li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 177, 95, .32);
+  background: rgba(8, 13, 36, .58);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: rgba(251, 245, 230, .93);
+  white-space: nowrap;
+}
+
+/* ---------- 입력 패널 ---------- */
+.de-panel { max-width: 520px; margin: 0 auto; padding: 20px 16px 16px; }
+.de-panel .field { margin-bottom: 14px; }
+.de-panel #de-submit { margin-top: 4px; }
+.de-privacy {
+  margin: 12px 0 0;
+  font-size: .72rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ---------- 결과 두루마리 ---------- */
+.de-result-section { display: flex; justify-content: center; }
+.de-result { max-width: 520px; }
+.de-result .scroll__paper { padding: 26px 16px 22px; }
+.de-result .result__actions .btn { text-decoration: none; }
+
+/* 네 기둥 + 한글 간지 */
+.de-result .de-pillar { min-height: 190px; padding-bottom: 30px; }
+.de-pillar__ko {
+  position: absolute;
+  left: 0; right: 0; bottom: 8px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: var(--ink-2);
+}
+
+/* 대운 시작 · 순행/역행 */
+.de-yun {
+  margin: 0 0 10px;
+  padding: 14px 15px 13px;
+  border-radius: 16px;
+  color: var(--hanji);
+  background: linear-gradient(180deg, #1b2c5f, #111c44);
+  box-shadow: 0 14px 26px -16px rgba(10, 20, 60, .7), inset 0 0 0 1px rgba(216, 177, 95, .35);
+}
+.de-yun__main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.de-yun__label {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eed08a, #cfa050);
+  color: #1b1608;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.de-yun__age { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 800; color: #fbf5e6; }
+.de-yun__when { font-size: .8rem; font-weight: 700; color: var(--gold-2); }
+.de-yun__after { margin: 8px 0 0; font-size: .86rem; line-height: 1.65; color: rgba(245, 238, 220, .92); word-break: keep-all; }
+.de-yun__dir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 9px; }
+.de-yun__dirbadge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: #fff;
+  white-space: nowrap;
+}
+.de-yun__dirbadge.is-forward { background: #2f9587; }
+.de-yun__dirbadge.is-reverse { background: #b93a2b; }
+.de-yun__rule { font-size: .78rem; font-weight: 700; color: var(--gold-2); }
+.de-yun__explain { margin: 7px 0 0; font-size: .8rem; line-height: 1.68; color: rgba(245, 238, 220, .84); word-break: keep-all; }
+.de-yun__pre { margin: 5px 0 0; font-size: .76rem; line-height: 1.6; color: rgba(245, 238, 220, .72); word-break: keep-all; }
+
+/* 일간·용신 밸런스 */
+.de-balance {
+  margin: 0 0 10px;
+  padding: 12px 14px 12px;
+  border-radius: 14px;
+  border: 1px dashed rgba(140, 108, 52, .38);
+  background: rgba(120, 95, 45, .08);
+}
+.de-balance p { margin: 0 0 6px; font-size: .86rem; line-height: 1.72; color: var(--ink-2); word-break: keep-all; }
+.de-balance p:last-child { margin-bottom: 0; }
+.de-balance__grade b { font-family: var(--font-serif); font-size: 1rem; color: #2a2113; }
+.de-balance .de-balance__note { font-size: .76rem; line-height: 1.62; color: var(--ink-3); }
+
+/* 10년 대운 타임라인 */
+.de-timeline { display: flex; flex-direction: column; gap: 9px; margin: 2px 0 6px; }
+.de-daeun {
+  position: relative;
+  border-radius: 16px;
+  border: 1.5px solid rgba(120, 95, 45, .28);
+  background: rgba(255, 253, 246, .72);
+  box-shadow: 0 8px 16px -12px rgba(60, 40, 10, .45);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.de-daeun.is-current {
+  border-color: var(--gold-deep);
+  background: linear-gradient(180deg, #fff6dd, #f4dfae);
+  box-shadow: 0 0 0 2px rgba(216, 177, 95, .55), 0 16px 28px -16px rgba(120, 80, 10, .6);
+}
+.de-daeun__head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 13px 14px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.de-daeun__head:focus-visible { outline: 3px solid rgba(47, 79, 158, .55); outline-offset: 2px; }
+.de-daeun__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.de-daeun__age {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.de-daeun__age small { margin-left: 6px; font-family: var(--font-sans); font-size: .7rem; font-weight: 700; letter-spacing: 0; color: var(--ink-3); }
+.de-daeun__gz {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  line-height: 1.1;
+  color: var(--red);
+  white-space: nowrap;
+}
+.de-daeun__gz small { margin-left: 4px; font-family: var(--font-sans); font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--gold-deep); }
+.de-daeun.is-current .de-daeun__gz { color: #8a2c1f; }
+.de-daeun__mid { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+.de-daeun__badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b93a2b, #8f2b1f);
+  color: #fff;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  box-shadow: 0 4px 8px -4px rgba(143, 43, 31, .8);
+}
+.de-daeun__kw { font-family: var(--font-serif); font-size: .98rem; font-weight: 800; color: #2a2113; white-space: nowrap; }
+.de-daeun__ten {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 58, 43, .35);
+  background: rgba(185, 58, 43, .07);
+  font-size: .68rem;
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+}
+.de-daeun__favor {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: .64rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.de-daeun__favor--good { background: rgba(47, 149, 135, .14); color: #1f6f64; border: 1px solid rgba(47, 149, 135, .4); }
+.de-daeun__favor--mid { background: rgba(169, 127, 52, .12); color: var(--gold-deep); border: 1px solid rgba(169, 127, 52, .4); }
+.de-daeun__favor--low { background: rgba(185, 58, 43, .09); color: var(--red); border: 1px solid rgba(185, 58, 43, .35); }
+.de-daeun__more { display: flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: .7rem; font-weight: 800; color: var(--gold-deep); }
+.de-daeun__more span::before { content: "펼쳐 보기"; }
+.de-daeun.is-open .de-daeun__more span::before { content: "접기"; }
+.de-daeun__more i { font-style: normal; transition: transform .18s ease; }
+.de-daeun.is-open .de-daeun__more i { transform: rotate(180deg); }
+
+.de-daeun__detail { padding: 10px 14px 14px; border-top: 1px dashed rgba(140, 108, 52, .4); }
+.de-detail__lead { margin: 0 0 9px; font-size: .86rem; line-height: 1.72; color: #2b2317; word-break: keep-all; }
+.de-detail__list { display: grid; gap: 7px; margin: 0; }
+.de-detail__list > div { display: grid; grid-template-columns: 46px 1fr; gap: 8px; align-items: start; }
+.de-detail__list dt {
+  margin: 0;
+  padding-top: 1px;
+  text-align: center;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #fff;
+  background: var(--gold-deep);
+  border-radius: 6px;
+  line-height: 1.7;
+}
+.de-detail__list > div:nth-child(2) dt { background: var(--jjok); }
+.de-detail__list > div:nth-child(3) dt { background: var(--red); }
+.de-detail__list > div:nth-child(4) dt { background: #6a5c44; }
+.de-detail__list dd { margin: 0; font-size: .86rem; line-height: 1.72; color: #2b2317; word-break: keep-all; }
+.de-detail__zhi { margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed rgba(140, 108, 52, .3); font-size: .82rem; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.de-detail__zhi b { margin-right: 4px; font-weight: 800; color: var(--gold-deep); }
+
+/* 평생흐름 */
+.de-life { display: flex; flex-direction: column; gap: 9px; margin-bottom: 4px; }
+.de-life__item {
+  padding: 13px 14px 13px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(120, 95, 45, .26);
+  background: rgba(255, 253, 246, .7);
+  box-shadow: 0 8px 16px -12px rgba(60, 40, 10, .45);
+}
+.de-life__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.de-life__badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1d2f66, #111c44);
+  color: var(--hanji);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.de-life__head h4 { margin: 0; font-family: var(--font-serif); font-size: 1.02rem; font-weight: 800; letter-spacing: .01em; color: #2a2113; }
+.de-life__meta { margin: 6px 0 0; font-size: .74rem; font-weight: 700; color: var(--gold-deep); word-break: keep-all; }
+.de-life__body { margin: 6px 0 0; font-size: .88rem; line-height: 1.78; color: #2b2317; word-break: keep-all; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 360px) {
+  .topbar__links .topbar__link { padding: 8px 8px; font-size: .7rem; }
+  .de-result .de-pillar { min-height: 178px; padding-bottom: 26px; }
+  .de-daeun__gz { font-size: 1.32rem; }
+  .de-daeun__kw { font-size: .9rem; }
+  .de-life__head h4 { font-size: .96rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .de-daeun, .de-daeun__more i { transition: none !important; }
+}

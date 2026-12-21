@@ -1,0 +1,239 @@
+/* ============================================================
+   사주 한 장 — 별자리 오늘의 운세 (zodiac.html)
+   styles.css · newyear.css(말풍선·아가씨) 위에 얹는 추가 스타일
+   ============================================================ */
+
+body.page-zodiac .scrim { opacity: .58; }
+body.page-zodiac.is-scrolled .scrim { opacity: 1; }
+
+.topbar__links { display: flex; align-items: center; gap: 6px; }
+.topbar__links .topbar__link { padding: 8px 10px; }
+
+.zod-main { padding-top: 70px; padding-bottom: 18px; }
+.zod-pick, .zod-result-section { width: 100%; max-width: 560px; }
+.zod-pick { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+/* ---------- 히어로 ---------- */
+.zod-hero { width: 100%; text-align: center; padding: 10px 4px 0; }
+.zod-title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 10vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: .04em;
+  color: #fbf5e6;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, .65), 0 0 36px rgba(216, 177, 95, .22);
+  word-break: keep-all;
+}
+
+/* ---------- 생일로 찾기 ---------- */
+.zod-birth-panel { max-width: 520px; padding: 16px 15px 14px; margin: 0 auto; }
+.zod-birth-panel .field__label { margin-bottom: 8px; }
+.zod-birth__row { display: flex; align-items: stretch; gap: 8px; }
+.zod-birth__row .input { flex: 1; min-width: 0; }
+.zod-birth__row .btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: .86rem;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.zod-birth-panel .help.is-error { color: var(--red-2); font-weight: 700; }
+
+/* ---------- 열두 별자리 그리드 ---------- */
+.zod-grid-wrap { width: 100%; }
+.zod-grid-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: #fbf5e6;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, .6);
+  word-break: keep-all;
+}
+.zod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.zod-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 96px;
+  padding: 9px 4px 8px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(120, 95, 45, .32);
+  background-color: var(--hanji);
+  background-image: var(--paper-tex), linear-gradient(180deg, #f8f2e3, #eee3ca);
+  box-shadow: 0 12px 22px -14px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(245, 238, 220, .6);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.zod-card:hover { transform: translateY(-2px); border-color: var(--gold-deep); box-shadow: 0 16px 26px -14px rgba(0, 0, 0, .95), inset 0 0 0 2px rgba(216, 177, 95, .45); }
+.zod-card:active { transform: translateY(1px); }
+.zod-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.zod-card__sym {
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", var(--font-sans);
+  font-size: 1.7rem;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--el, #b07a3c);
+}
+.zod-card__name {
+  font-family: var(--font-serif);
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.zod-card__range { font-size: .64rem; font-weight: 700; letter-spacing: .01em; color: var(--ink-3); white-space: nowrap; }
+
+/* ---------- 결과 두루마리 ---------- */
+.zod-result-section { display: flex; justify-content: center; }
+.zod-result { max-width: 520px; }
+.zod-result .scroll__paper { padding: 26px 16px 22px; }
+.zod-date { margin: 6px 0 0; font-size: .84rem; font-weight: 700; color: var(--ink-2); }
+
+.zod-sign { text-align: center; margin: 2px 0 10px; }
+.zod-sign__sym {
+  display: block;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", var(--font-sans);
+  font-size: 3.5rem;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--gold-deep);
+  text-shadow: 0 4px 10px rgba(169, 127, 52, .25);
+}
+.zod-sign__name {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.62rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: #2a2113;
+}
+.zod-sign__name small { margin-left: 4px; font-family: var(--font-sans); font-size: .68rem; font-weight: 800; letter-spacing: .14em; color: var(--gold-deep); }
+.zod-sign__range { margin: 5px 0 0; font-size: .78rem; font-weight: 600; color: var(--ink-3); word-break: keep-all; }
+.zod-sign__tag { margin: 5px 0 0; font-family: var(--font-serif); font-size: .86rem; font-weight: 700; color: var(--gold-deep); word-break: keep-all; }
+
+.zod-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 7px;
+  padding: 10px 12px 11px;
+  margin: 0 0 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff9ea, #f3e6c8);
+  border: 1.5px solid rgba(169, 127, 52, .5);
+  box-shadow: inset 0 0 0 3px rgba(245, 238, 220, .75), inset 0 0 0 4px rgba(169, 127, 52, .18);
+}
+.zod-score__label { font-size: .74rem; font-weight: 800; letter-spacing: .04em; color: var(--ink-3); }
+.zod-stars { font-size: 1.35rem; line-height: 1; letter-spacing: 2px; color: var(--red-2); }
+.zod-score__num { font-size: 1.4rem; font-weight: 800; line-height: 1; color: var(--ink); }
+.zod-score__of { font-size: .78rem; font-weight: 700; color: var(--ink-3); }
+.zod-keyword {
+  flex-basis: 100%;
+  text-align: center;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #2a2113;
+}
+.zod-keyword::before { content: "“"; color: var(--red-2); }
+.zod-keyword::after { content: "”"; color: var(--red-2); }
+
+.zod-lady { margin: 2px 0 2px; }
+
+.zod-cats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.zod-cat {
+  padding: 12px 13px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(120, 95, 45, .26);
+  background: rgba(255, 253, 246, .68);
+  box-shadow: 0 8px 16px -12px rgba(60, 40, 10, .45);
+}
+.zod-cat__top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
+.zod-cat__label {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.zod-cat__stars { margin-left: auto; font-size: .9rem; line-height: 1; letter-spacing: 1px; color: #c9a04b; white-space: nowrap; }
+.zod-cat__head {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: #2a2113;
+  word-break: keep-all;
+}
+.zod-cat p { margin: 4px 0 0; font-size: .9rem; line-height: 1.78; color: #2b2317; word-break: keep-all; }
+
+.zod-lucky { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 4px; }
+.zod-lucky__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 11px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(120, 95, 45, .26);
+  background: rgba(255, 253, 246, .78);
+}
+.zod-lucky__item > span { font-size: .68rem; font-weight: 800; letter-spacing: .04em; color: var(--gold-deep); }
+.zod-lucky__item > b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #2a2113;
+}
+.zod-swatch {
+  display: inline-block;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42, 33, 19, .35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
+}
+.zod-lucky__item--compat > b { font-size: .9rem; gap: 2px 8px; }
+.zod-compat__sign { white-space: nowrap; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 360px) {
+  .topbar__links .topbar__link { padding: 8px 8px; font-size: .7rem; }
+  .zod-birth__row { flex-direction: column; }
+  .zod-birth__row .btn { width: 100%; }
+  .zod-card__name { font-size: .84rem; }
+  .zod-card__sym { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zod-card { transition: none !important; }
+  .zod-card:hover { transform: none; }
+}
