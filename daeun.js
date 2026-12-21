@@ -155,6 +155,13 @@
   var HERO_LINE = '사람의 운은 열 해마다 한 번 크게 바뀌오. 성함과 성별, 태어난 날을 알려주시면 그 큰 흐름을 짚어 드리겠소.';
 
   function isYang(g) { return '甲丙戊庚壬'.indexOf(g) !== -1; }
+  // 받침 유무에 따라 조사를 고른다: josa('토', '가', '이') → '가', josa('금', '가', '이') → '이'
+  function josa(word, noB, withB) {
+    var last = String(word || '').slice(-1);
+    var c = last.charCodeAt(0);
+    var batim = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 > 0) : false;
+    return batim ? withB : noB;
+  }
   function elGenerating(el) { for (var k in GENERATES) if (GENERATES[k] === el) return k; return el; }
   function elControlling(el) { for (var k in CONTROLS) if (CONTROLS[k] === el) return k; return el; }
   function elLabel(el) { return el + '(' + WX_HANJA[el] + ')'; }
@@ -523,8 +530,8 @@
   function detailHtml(it) {
     var s = SS[it.ssGan] || SS['比肩'];
     var s2 = SS[it.ssZhi] || SS['比肩'];
-    return '<p class="de-detail__lead">천간 ' + esc(it.gan + '(' + it.ganEl + ')') + '은 ' + esc(s.ko + '(' + s.hanja + '), ') +
-        '지지 ' + esc(it.zhi + '(' + it.zhiEl + ')') + '은 ' + esc(s2.ko + '(' + s2.hanja + ')') + '로 들어오는 대운이오. ' +
+    return '<p class="de-detail__lead">천간 ' + esc(it.gan + '(' + it.ganEl + ')') + josa(it.ganEl, '는', '은') + ' ' + esc(s.ko + '(' + s.hanja + '), ') +
+        '지지 ' + esc(it.zhi + '(' + it.zhiEl + ')') + josa(it.zhiEl, '는', '은') + ' ' + esc(s2.ko + '(' + s2.hanja + ')') + josa(s2.ko, '로', '으로') + ' 들어오는 대운이오. ' +
         esc(FAV_LINE[it.favor]) + '</p>' +
       '<dl class="de-detail__list">' +
         '<div><dt>재물</dt><dd>' + esc(s.money) + '</dd></div>' +
@@ -573,7 +580,7 @@
     var y = res.yun;
     var afterText = '태어나고 ' + y.startYear + '년 ' + y.startMonth + '개월 ' + y.startDay + '일' + (y.startHour ? ' ' + y.startHour + '시간' : '') + ' 뒤, ' +
       y.startSolar.y + '년 ' + y.startSolar.m + '월 ' + y.startSolar.d + '일에 첫 대운이 들어오오.';
-    var ruleExplain = y.ruleText + '. 월주 ' + y.monthGz + '(' + y.monthKo + ')에서 ' + (y.forward ? '다음 간지로' : '앞 간지로 거슬러') +
+    var ruleExplain = '월주 ' + y.monthGz + '(' + y.monthKo + ')에서 ' + (y.forward ? '다음 간지로' : '앞 간지로 거슬러') +
       ' 열 해마다 한 칸씩 흐르오. 대운이 시작되는 나이는 태어난 때로부터 절기까지의 날수를 사흘로 나누어 셈하오.';
     var preText = (y.pre && y.pre.endAge >= 1) ? ('첫 대운 전 ' + y.pre.startAge + '~' + y.pre.endAge + '세는 유년(童限)으로 따로 세지 않았소.') : '';
 
@@ -632,7 +639,7 @@
 
         '<h3 class="sec-title reveal" style="--i:7">일간과 기운의 균형<small>用神 추정</small></h3>' +
         '<div class="de-balance reveal" style="--i:7">' +
-          '<p class="de-balance__grade"><b>' + esc(res.strength + '(' + res.strengthHanja + ')') + '</b> — 일간 ' + esc(res.dayKo + res.dayEl) + '가 ' + esc(res.seasonNote) + '.</p>' +
+          '<p class="de-balance__grade"><b>' + esc(res.strength + '(' + res.strengthHanja + ')') + '</b> — 일간 ' + esc(res.dayKo + res.dayEl) + josa(res.dayEl, '가', '이') + ' ' + esc(res.seasonNote) + '.</p>' +
           '<p>' + esc(res.favLabel) + ' 대운마다 이 벗이 되는 기운이 몇 개 들어오는지로 <b>힘을 주는 대운 · 고른 대운 · 다스릴 대운</b>을 나누었소.</p>' +
           '<p class="de-balance__note">신강·신약과 용신은 팔자의 무게를 간단히 헤아린 추정이오. 정통 용신론과는 다를 수 있으니 오락·참고로만 보시오.</p>' +
         '</div>' +
@@ -842,8 +849,8 @@
       g.fillText(p.name + ' ' + p.ages + '세', lx, lyy);
       var w1 = g.measureText(p.name + ' ' + p.ages + '세').width;
       g.fillStyle = '#6a5c44';
-      g.font = '600 18px ' + F.FONT_SANS;
-      g.fillText(F.fitText(g, '  ' + p.gz.replace(/·/g, '·') + ' · ' + p.cardShort, (pw - 168) / 2 - 10 - w1), lx + w1, lyy + 1);
+      g.font = '600 17px ' + F.FONT_SANS;
+      g.fillText(F.fitText(g, ' ' + p.gz + ' · ' + p.cardShort, (pw - 168) / 2 - w1 - 4), lx + w1, lyy + 1);
     });
 
     // 날짜 꼬리표
