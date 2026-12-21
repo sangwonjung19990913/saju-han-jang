@@ -24,6 +24,15 @@
       setTimeout(function () {
         try {
           var w = f.contentWindow, d = w.document;
+          if (mode === 'chat') {
+            var btn = d.querySelector('[data-chat="start"]');
+            if (btn) btn.click();
+            setTimeout(function () {
+              var log = d.getElementById('chat-log');
+              if (log) { w.scrollTo(0, log.getBoundingClientRect().top + w.scrollY - 120); }
+            }, 2600);
+            return;
+          }
           if (mode === 'result') {
             var el = d.querySelector('.result__lady');
             if (el) {
