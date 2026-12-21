@@ -103,13 +103,13 @@
 
   /* 오행 관계 — 오늘의 기운이 내 일간에게 어떤 결인가 */
   function wxRelation(myEl, otherEl) {
-    var pair = myEl + WX_HANJA[myEl] + ' · ' + otherEl + WX_HANJA[otherEl];
     if (myEl === otherEl) {
       return {
-        key: 'same', label: pair + ' · 같은 기운(비화)', color: '#a97f34',
+        key: 'same', label: myEl + WX_HANJA[myEl] + ' · 같은 기운(비화)', color: '#a97f34',
         text: '오늘의 ' + otherEl + ' 기운은 나와 같은 기운이오. 힘이 오르나 고집이 앞서기 쉬우니 한 발 양보하시오.'
       };
     }
+    var pair = myEl + WX_HANJA[myEl] + ' · ' + otherEl + WX_HANJA[otherEl];
     if (GENERATES[otherEl] === myEl) {
       return {
         key: 'in', label: otherEl + '生' + myEl + ' · 나를 낳는 기운(인성)', color: '#6d4b9e',
@@ -608,8 +608,9 @@
       g.textAlign = alignLeft ? 'left' : 'right';
       g.fillStyle = '#a97f34';
       g.font = '800 20px ' + F.FONT_SANS;
-      g.fillText(label, alignLeft ? baseX : baseX + bw * 2 + gap, py + 182);
+      g.fillText(label, alignLeft ? baseX : baseX + bw * 2 + gap, py + 176);
       var x0 = alignLeft ? baseX : baseX - (bw * 2 + gap);
+      by = py + 192;
       [{ ch: gan, el: ganEl, gan: true }, { ch: zhi, el: zhiEl, gan: false }].forEach(function (it, i) {
         var bx = x0 + i * (bw + gap);
         F.rr(g, bx, by, bw, bh, 14);

@@ -262,7 +262,7 @@
       track.push({
         year: yy, gz: gz.gz, ko: gz.ko, full: gz.full, phase: SAMJAE_PHASES[k],
         info: PHASE_INFO[SAMJAE_PHASES[k]],
-        isCurrent: yy === curYear, isNext: yy === nextYear, isPast: yy < curYear
+        isCurrent: yy === curYear, isNext: yy === nextYear, isPast: yy < curYear, isFuture: yy > nextYear
       });
     }
     var nextCycleStart = start;
@@ -833,10 +833,14 @@
     var cur = info.current, nxt = info.next;
     var trackHtml = info.track.map(function (t) {
       var cls = 'hm-track__step' + (t.isCurrent ? ' is-current' : '') + (t.isNext ? ' is-next' : '') + (t.isPast ? ' is-past' : '');
+      var mark = t.isCurrent ? { text: '지금', cls: '' }
+        : t.isNext ? { text: '내년', cls: ' hm-track__mark--next' }
+        : t.isPast ? { text: '지난 해', cls: ' hm-track__mark--past' }
+        : { text: '앞으로', cls: ' hm-track__mark--future' };
       return '<li class="' + cls + '">' +
         '<span class="hm-track__when">' + t.year + ' ' + esc(t.gz) + '</span>' +
         '<b class="hm-track__phase" style="--pc:' + t.info.color + '">' + esc(t.phase) + '</b>' +
-        (t.isCurrent ? '<span class="hm-track__mark">지금</span>' : t.isNext ? '<span class="hm-track__mark hm-track__mark--next">내년</span>' : '<span class="hm-track__mark hm-track__mark--past">지난 해</span>') +
+        '<span class="hm-track__mark' + mark.cls + '">' + mark.text + '</span>' +
       '</li>';
     }).join('');
 
@@ -858,7 +862,7 @@
         '<div class="hm-rescard__titles">' +
           '<p class="hm-rescard__eyebrow">삼재운 · 三災</p>' +
           '<h3 class="hm-rescard__title">' + esc(z.ko) + '띠 삼재 <small>' + z.hanja + ' · ' + z.hanjaKo + '</small></h3>' +
-          '<p class="hm-rescard__date">' + z.hanja + z.hanja + esc(g.samhap) + ' 삼합 · ' + esc(g.samhapKo) + ' · ' + esc(g.el) + ' 국</p>' +
+          '<p class="hm-rescard__date">' + esc(z.hanja + ' · ' + g.samhap + ' 삼합 · ' + g.samhapKo + ' · ' + g.el + ' 국') + '</p>' +
         '</div>' +
       '</header>' +
       '<p class="hm-samjae-summary">' + esc(summary) + '</p>' +

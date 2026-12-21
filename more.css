@@ -461,6 +461,7 @@ body.page-more.is-scrolled .scrim { opacity: 1; }
 }
 .hm-track__mark--next { background: var(--gold-deep); }
 .hm-track__mark--past { background: rgba(106, 92, 68, .35); }
+.hm-track__mark--future { background: #2f4f9e; }
 
 .hm-guide {
   margin: 4px 0 0;
