@@ -468,7 +468,7 @@
           '<span class="result__theme">궁합 한 장</span>' +
           '<p class="result__who">' + esc(res.who) + '</p>' +
           '<p class="mt-relbadge">' + esc(res.relKo) + '</p>' +
-          '<p class="mt-date">' + esc(A.gz + '(' + A.ko + ') × ' + B.gz + '(' + B.ko + ')') + ' · lunar-javascript 만세력 기준</p>' +
+          '<p class="mt-date">' + esc(A.gz + '(' + A.ko + ') × ' + B.gz + '(' + B.ko + ') · 만세력 기준') + '</p>' +
         '</header>' +
 
         duoHtml(res) +
@@ -505,7 +505,7 @@
           tableRowHtml(A, res.aLabel, res.genderA) +
           tableRowHtml(B, res.bLabel, res.genderB) +
         '</div>' +
-        '<p class="mt-table-note reveal" style="--i:7">천간 ' + esc(res.stemRel.label) + ' · 지지 ' + esc(res.branchRel.label) + ' · ' + esc(timeNote) + '. 점수는 일간·일지(아는 경우 시지)의 합충·상생상극에 씨앗 난수를 더해 매긴 오락용 점수요. 같은 두 사람이면 관계를 바꾸어도 점수는 같고, 성별은 표시에만 쓰오.</p>' +
+        '<p class="mt-table-note reveal" style="--i:7">' + esc(res.stemRel.label) + ' · ' + esc(res.branchRel.label) + ' · ' + esc(timeNote) + '. 점수는 일간·일지(아는 경우 시지)의 합충·상생상극에 씨앗 난수를 더해 매긴 오락용 점수요. 같은 두 사람이면 관계를 바꾸어도 점수는 같고, 성별은 표시에만 쓰오.</p>' +
 
         '<div class="result__actions reveal" style="--i:8">' +
           '<button class="btn btn--primary btn--sm" type="button" id="mt-btn-copy">결과 링크 복사</button>' +
@@ -657,7 +657,7 @@
     // 안내
     g.fillStyle = '#6a5c44';
     g.font = '600 18px ' + F.FONT_SANS;
-    g.fillText('천간 ' + res.stemRel.short + ' · 지지 ' + res.branchRel.short + ' · 같은 두 사람은 늘 같은 점수 · 오락·참고용', cx, py + 858);
+    g.fillText(res.stemRel.short + ' · ' + res.branchRel.short + ' · 같은 두 사람은 늘 같은 점수 · 오락·참고용', cx, py + 858);
 
     F.drawFooter(g, W, '/match.html');
     return cv;
