@@ -28,6 +28,9 @@
     { id: 'pisces',      ko: '물고기자리', en: 'PISCES',      sym: '♓', from: [2, 19],  to: [3, 20],  el: '물',   ruler: '해왕성', tag: '꿈과 바다를 헤엄치는 물의 시인' }
   ];
 
+  // 별자리 기호(U+2648~)는 이모지로도 쓰여, 문자 표현 선택자(U+FE0E)를 붙여 글자 기호로 그린다.
+  SIGNS.forEach(function (s) { s.sym = s.sym + '\uFE0E'; });
+
   function signById(id) {
     for (var i = 0; i < SIGNS.length; i++) if (SIGNS[i].id === id) return SIGNS[i];
     return null;
@@ -315,37 +318,43 @@
     g.font = '800 28px ' + F.FONT_SANS;
     var pillText = '오늘의 별자리 운세';
     var pillW = g.measureText(pillText).width + 58;
-    F.rr(g, cx - pillW / 2, py + 30, pillW, 50, 25);
+    F.rr(g, cx - pillW / 2, py + 30, pillW, 48, 24);
     g.fillStyle = '#b93a2b'; g.fill();
     g.fillStyle = '#ffffff';
-    g.fillText(pillText, cx, py + 56);
+    g.fillText(pillText, cx, py + 55);
 
-    // 별자리 기호 · 이름
+    // 별자리 기호(왼쪽) + 이름·날짜·성향(오른쪽)
+    var symX = px + 196, symY = py + 150;
     g.fillStyle = '#a97f34';
-    g.font = '700 92px ' + F.FONT_SANS;
-    g.fillText(s.sym, cx, py + 132);
+    g.font = '700 104px ' + F.FONT_SANS;
+    g.fillText(s.sym, symX, symY);
 
+    var tx0 = px + 318;
+    g.textAlign = 'left'; g.textBaseline = 'middle';
     g.fillStyle = '#2a2113';
-    g.font = '800 56px ' + F.FONT_SERIF;
-    g.fillText(s.ko, cx, py + 204);
+    g.font = '800 60px ' + F.FONT_SERIF;
+    g.fillText(s.ko, tx0, py + 118);
+    var koW = g.measureText(s.ko).width;
+    g.fillStyle = '#a97f34';
+    g.font = '800 24px ' + F.FONT_SANS;
+    g.fillText(s.en, tx0 + koW + 16, py + 128);
 
     g.fillStyle = '#43392a';
     g.font = '600 23px ' + F.FONT_SANS;
-    g.fillText(s.en + '  ·  ' + dateRangeShort(s) + '  ·  ' + s.el + '의 별자리', cx, py + 244);
+    g.fillText(F.fitText(g, dateRangeShort(s) + '  ·  ' + s.el + '의 별자리  ·  수호성 ' + s.ruler, pw - 378), tx0, py + 168);
 
     g.fillStyle = '#a97f34';
     g.font = '700 23px ' + F.FONT_SERIF;
-    g.fillText(F.fitText(g, '‘' + s.tag + '’', pw - 140), cx, py + 276);
+    g.fillText(F.fitText(g, '‘' + s.tag + '’', pw - 378), tx0, py + 202);
 
     // 점선
     g.strokeStyle = 'rgba(140,108,52,0.35)'; g.lineWidth = 2;
     g.setLineDash([4, 8]);
-    g.beginPath(); g.moveTo(px + 70, py + 298); g.lineTo(px + pw - 70, py + 298); g.stroke();
+    g.beginPath(); g.moveTo(px + 70, py + 232); g.lineTo(px + pw - 70, py + 232); g.stroke();
     g.setLineDash([]);
 
     // 총운
-    g.font = '800 28px ' + F.FONT_SANS;
-    g.fillStyle = '#6a5c44';
+    g.textBaseline = 'middle';
     var lab = '오늘의 총운';
     var st = starsOf(f.score);
     var num = f.score + ' / 5';
@@ -355,58 +364,64 @@
     var x0 = cx - total / 2;
     g.textAlign = 'left';
     g.fillStyle = '#6a5c44';
-    g.fillText(lab, x0, py + 330);
+    g.fillText(lab, x0, py + 268);
     g.fillStyle = '#b93a2b';
     g.font = '700 36px ' + F.FONT_SANS;
-    g.fillText(st, x0 + wLab + 18, py + 329);
+    g.fillText(st, x0 + wLab + 18, py + 267);
     g.fillStyle = '#2a2113';
     g.font = '800 30px ' + F.FONT_SANS;
-    g.fillText(num, x0 + wLab + 18 + wSt + 8, py + 330);
+    g.fillText(num, x0 + wLab + 18 + wSt + 8, py + 268);
 
     // 키워드
     g.textAlign = 'center';
     g.fillStyle = '#b93a2b';
-    g.font = '800 27px ' + F.FONT_SERIF;
-    g.fillText(f.keyword, cx, py + 372);
+    g.font = '800 28px ' + F.FONT_SERIF;
+    g.fillText(f.keyword, cx, py + 308);
 
     // 달이 한마디 (2줄까지)
     g.fillStyle = '#2a2113';
     g.font = '700 26px ' + F.FONT_SERIF;
     var ml = F.wrapLines(g, f.mascotLine, 820, 2);
-    var my0 = py + 410 - (ml.length - 1) * 17;
-    ml.forEach(function (line, i) { g.fillText(line, cx, my0 + i * 34); });
+    var my0 = py + 352 - (ml.length - 1) * 16;
+    ml.forEach(function (line, i) { g.fillText(line, cx, my0 + i * 32); });
 
     g.strokeStyle = 'rgba(140,108,52,0.35)'; g.lineWidth = 2;
     g.setLineDash([4, 8]);
-    g.beginPath(); g.moveTo(px + 70, py + 462); g.lineTo(px + pw - 70, py + 462); g.stroke();
+    g.beginPath(); g.moveTo(px + 70, py + 404); g.lineTo(px + pw - 70, py + 404); g.stroke();
     g.setLineDash([]);
 
-    // 세 갈래 운세
-    var yb = py + 488;
-    f.cats.forEach(function (c, i) {
-      var y = yb + i * 84;
+    // 세 갈래 운세 (줄 수에 따라 아래로 흐르게)
+    var cursor = py + 432;
+    f.cats.forEach(function (c) {
       g.textAlign = 'left';
       g.fillStyle = '#b93a2b';
       g.font = '800 21px ' + F.FONT_SANS;
-      g.fillText(c.label, px + 78, y);
+      g.fillText(c.label, px + 78, cursor);
       var lw = g.measureText(c.label).width;
       g.fillStyle = '#2a2113';
       g.font = '800 27px ' + F.FONT_SERIF;
-      g.fillText('· ' + c.head, px + 78 + lw + 10, y);
+      g.fillText('· ' + c.head, px + 78 + lw + 10, cursor);
       g.textAlign = 'right';
       g.fillStyle = '#c9a04b';
       g.font = '700 22px ' + F.FONT_SANS;
-      g.fillText(starsOf(c.score), px + pw - 78, y);
+      g.fillText(starsOf(c.score), px + pw - 78, cursor);
 
       g.textAlign = 'left';
       g.fillStyle = '#43392a';
-      g.font = '600 24px ' + F.FONT_SANS;
+      g.font = '600 23px ' + F.FONT_SANS;
       var lines = F.wrapLines(g, c.text, pw - 156, 2);
-      lines.forEach(function (line, k) { g.fillText(line, px + 78, y + 30 + k * 30); });
+      lines.forEach(function (line, k) { g.fillText(line, px + 78, cursor + 30 + k * 29); });
+      cursor += 30 + lines.length * 29 + 6;
     });
 
     // 행운 네 칸
-    var bx0 = px + 48, bw = 204, bgap = 16, by = py + 730, bh = 104;
+    var luckyY = Math.max(py + 735, cursor + 4);
+    g.strokeStyle = 'rgba(140,108,52,0.35)'; g.lineWidth = 2;
+    g.setLineDash([4, 8]);
+    g.beginPath(); g.moveTo(px + 70, luckyY - 12); g.lineTo(px + pw - 70, luckyY - 12); g.stroke();
+    g.setLineDash([]);
+
+    var bx0 = px + 48, bw = 204, bgap = 16, bh = 100;
     var lucky = [
       { label: '행운의 색', value: f.luckyColor.name, swatch: f.luckyColor.hex },
       { label: '행운의 숫자', value: String(f.luckyNumber) },
@@ -415,34 +430,34 @@
     ];
     lucky.forEach(function (it, i) {
       var bx = bx0 + i * (bw + bgap);
-      F.rr(g, bx, by, bw, bh, 14);
+      F.rr(g, bx, luckyY, bw, bh, 14);
       g.fillStyle = 'rgba(255,253,246,0.78)'; g.fill();
       g.lineWidth = 1.8; g.strokeStyle = 'rgba(120,95,45,0.35)'; g.stroke();
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillStyle = '#a97f34';
       g.font = '800 18px ' + F.FONT_SANS;
-      g.fillText(it.label, bx + bw / 2, by + 24);
+      g.fillText(it.label, bx + bw / 2, luckyY + 22);
       g.fillStyle = '#2a2113';
       if (it.swatch) {
         g.font = '800 25px ' + F.FONT_SANS;
         var tw = g.measureText(it.value).width;
         var startX = bx + bw / 2 - (tw + 24) / 2;
         g.fillStyle = it.swatch;
-        g.beginPath(); g.arc(startX + 10, by + 64, 11, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(startX + 10, luckyY + 61, 11, 0, Math.PI * 2); g.fill();
         g.lineWidth = 1.5; g.strokeStyle = 'rgba(42,33,19,0.35)'; g.stroke();
         g.fillStyle = '#2a2113';
         g.textAlign = 'left';
-        g.fillText(it.value, startX + 26, by + 66);
+        g.fillText(it.value, startX + 26, luckyY + 63);
         g.textAlign = 'center';
       } else if (it.value2) {
-        g.font = '800 23px ' + F.FONT_SANS;
-        g.fillText(it.value, bx + bw / 2, by + 54);
-        g.font = '700 20px ' + F.FONT_SANS;
+        g.font = '800 22px ' + F.FONT_SANS;
+        g.fillText(it.value, bx + bw / 2, luckyY + 52);
+        g.font = '700 19px ' + F.FONT_SANS;
         g.fillStyle = '#6a5c44';
-        g.fillText(it.value2, bx + bw / 2, by + 82);
+        g.fillText(it.value2, bx + bw / 2, luckyY + 78);
       } else {
         g.font = '800 29px ' + F.FONT_SANS;
-        g.fillText(it.value, bx + bw / 2, by + 64);
+        g.fillText(it.value, bx + bw / 2, luckyY + 61);
       }
     });
 
@@ -450,7 +465,7 @@
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#6a5c44';
     g.font = '600 19px ' + F.FONT_SANS;
-    g.fillText(d.label + ' · 서울 기준 · 같은 날 같은 별자리는 늘 같은 풀이', cx, py + 853);
+    g.fillText(d.label + ' · 서울 기준 · 같은 날 같은 별자리는 늘 같은 풀이', cx, py + 852);
 
     F.drawFooter(g, W, '/zodiac.html');
     return cv;
