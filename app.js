@@ -488,6 +488,12 @@
     return null;
   }
 
+  // 테마 인물 마스코트 — 테마 페이지에서는 공용 아가씨 대신 그 테마 카드의 인물이 말한다
+  function themeLadyLabel(theme) {
+    var n = (theme && theme.name) ? String(theme.name).replace(/\s*사주$/, '') : '';
+    return n ? n + ' 한마디' : '한마디';
+  }
+
   function buildHourSelect() {
     var sel = $('hour');
     if (!sel) return;
@@ -712,9 +718,9 @@
         '</div>' +
 
         '<div class="result__lady reveal" style="--i:14">' +
-          '<span class="msg__lady result__lady-fig" aria-hidden="true"><span class="mascot mascot--result" aria-hidden="true"></span></span>' +
+          '<span class="msg__lady result__lady-fig" aria-hidden="true"><span class="mascot mascot--result" data-mascot-theme="' + esc(theme.id) + '" aria-hidden="true"></span></span>' +
           '<div class="result__lady-bubble">' +
-            '<p class="result__lady-name">아가씨 한마디</p>' +
+            '<p class="result__lady-name">' + esc(themeLadyLabel(theme)) + '</p>' +
             '<p>여덟 글자, 모두 펼쳐 보았소. 마음에 드는 한 줄이 있었으면 좋겠구려.</p>' +
           '</div>' +
         '</div>' +
@@ -813,6 +819,13 @@
     }
     state.theme = theme;
 
+    // 이 테마의 인물이 직접 말한다 — 우하단 마스코트와 대화·결과 인물을 테마 인물로 (홈 히어로 아가씨는 그대로)
+    document.body.setAttribute('data-theme', theme.id);
+    if (window.SajuMascot) {
+      var pageMascot = $('saju-mascot');
+      if (pageMascot) window.SajuMascot.setTheme(pageMascot, theme.id);
+    }
+
     $('theme-seal').textContent = theme.seal;
     $('theme-title').textContent = theme.name;
     $('theme-hook').textContent = theme.hook;
@@ -882,7 +895,7 @@
         holder.setAttribute('aria-hidden', 'true');
         if (window.SajuMascot) {
           var cls = 'mascot--chat' + (intro ? ' mascot--intro' : '') + ((!intro && (botMsgCount % 2 === 1)) ? ' is-flip' : '');
-          holder.appendChild(window.SajuMascot.create({ className: cls }));
+          holder.appendChild(window.SajuMascot.create({ className: cls, theme: theme.id }));
           botMsgCount += 1;
         } else {
           holder.textContent = theme.seal;
