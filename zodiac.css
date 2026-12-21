@@ -104,6 +104,7 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
 .zod-result-section { display: flex; justify-content: center; }
 .zod-result { max-width: 520px; }
 .zod-result .scroll__paper { padding: 26px 16px 22px; }
+.zod-result .scroll__rod { margin-left: 0; margin-right: 0; } /* 좁은 화면에서 막대 끝이 삐져나가지 않게 */
 .zod-date { margin: 6px 0 0; font-size: .84rem; font-weight: 700; color: var(--ink-2); }
 
 .zod-sign { text-align: center; margin: 2px 0 10px; }

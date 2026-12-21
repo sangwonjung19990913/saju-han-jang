@@ -415,7 +415,7 @@
     });
 
     // 행운 네 칸
-    var luckyY = Math.max(py + 735, cursor + 4);
+    var luckyY = Math.max(py + 700, cursor + 14);
     g.strokeStyle = 'rgba(140,108,52,0.35)'; g.lineWidth = 2;
     g.setLineDash([4, 8]);
     g.beginPath(); g.moveTo(px + 70, luckyY - 12); g.lineTo(px + pw - 70, luckyY - 12); g.stroke();

@@ -53,6 +53,7 @@ body.page-daeun.is-scrolled .scrim { opacity: 1; }
 .de-result-section { display: flex; justify-content: center; }
 .de-result { max-width: 520px; }
 .de-result .scroll__paper { padding: 26px 16px 22px; }
+.de-result .scroll__rod { margin-left: 0; margin-right: 0; } /* 좁은 화면에서 막대 끝이 삐져나가지 않게 */
 .de-result .result__actions .btn { text-decoration: none; }
 
 /* 네 기둥 + 한글 간지 */
