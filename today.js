@@ -604,13 +604,12 @@
 
     // 내 일주 對 오늘 일진
     function drawPair(label, gan, zhi, ganEl, zhiEl, ko, baseX, alignLeft) {
-      var bw = 150, gap = 10, by = py + 190, bh = 104;
+      var bw = 150, gap = 10, by = py + 198, bh = 96;
       g.textAlign = alignLeft ? 'left' : 'right';
       g.fillStyle = '#a97f34';
       g.font = '800 20px ' + F.FONT_SANS;
-      g.fillText(label, alignLeft ? baseX : baseX + bw * 2 + gap, py + 176);
+      g.fillText(label, alignLeft ? baseX : baseX + bw * 2 + gap, py + 184);
       var x0 = alignLeft ? baseX : baseX - (bw * 2 + gap);
-      by = py + 192;
       [{ ch: gan, el: ganEl, gan: true }, { ch: zhi, el: zhiEl, gan: false }].forEach(function (it, i) {
         var bx = x0 + i * (bw + gap);
         F.rr(g, bx, by, bw, bh, 14);
@@ -618,16 +617,16 @@
         g.lineWidth = 2; g.strokeStyle = WX_COLOR[it.el]; g.stroke();
         g.textAlign = 'center';
         g.fillStyle = '#2a2113';
-        g.font = '800 50px ' + F.FONT_SERIF;
-        g.fillText(it.ch, bx + bw / 2, by + 40);
+        g.font = '800 48px ' + F.FONT_SERIF;
+        g.fillText(it.ch, bx + bw / 2, by + 38);
         g.fillStyle = WX_COLOR[it.el];
         g.font = '800 18px ' + F.FONT_SANS;
-        g.fillText((it.gan ? GAN_KO[it.ch] : ZHI_KO[it.ch]) + ' · ' + it.el + ' ' + WX_HANJA[it.el], bx + bw / 2, by + 84);
+        g.fillText((it.gan ? GAN_KO[it.ch] : ZHI_KO[it.ch]) + ' · ' + it.el + ' ' + WX_HANJA[it.el], bx + bw / 2, by + 78);
       });
       g.textAlign = 'center';
       g.fillStyle = '#43392a';
       g.font = '700 19px ' + F.FONT_SERIF;
-      g.fillText(ko, x0 + bw + gap / 2, by + bh + 18);
+      g.fillText(ko, x0 + bw + gap / 2, by + bh + 17);
     }
     drawPair('내 일주', my.gan, my.zhi, my.ganEl, my.zhiEl, my.ko, px + 84, true);
     drawPair('오늘 일진', res.today.gan, res.today.zhi, res.today.ganEl, res.today.zhiEl, res.today.ko, px + pw - 84, false);
