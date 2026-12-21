@@ -779,3 +779,16 @@ body.page-newyear.is-scrolled .scrim { opacity: 1; }
   .fmt-card { transition: none !important; }
   .fmt-card:hover { transform: none; }
 }
+
+/* ---------- 상단 메뉴 링크 묶음 (운세 모음 · 오늘의 흐름 · 테마 전체) ---------- */
+.topbar__links { display: flex; align-items: center; gap: 6px; }
+
+/* ---------- 홈: 운세 모음 4장 카드 색 구분 (오늘의 흐름 · 운세 모음) ---------- */
+.fmt-card--today .fmt-card__seal {
+  background: linear-gradient(180deg, #2a7d74, #1a5a55);
+  box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(10, 50, 45, .9);
+}
+.fmt-card--more .fmt-card__seal {
+  background: linear-gradient(180deg, #704c9e, #4a306e);
+  box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(40, 25, 70, .9);
+}

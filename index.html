@@ -12,14 +12,17 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="newyear.css?v=20261221-4">
+<link rel="stylesheet" href="newyear.css?v=20261221-5">
 </head>
 <body>
 <a class="skip-link" href="#themes">무료 사주 테마로 건너뛰기</a>
 
 <nav class="topbar" aria-label="상단 메뉴">
   <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
-  <a class="topbar__link" href="#themes">테마 전체</a>
+  <span class="topbar__links">
+    <a class="topbar__link" href="more.html">운세 모음</a>
+    <a class="topbar__link" href="#themes">테마 전체</a>
+  </span>
 </nav>
 
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -73,7 +76,7 @@
 
   <section class="fmt-hub" aria-labelledby="fmt-hub-title">
     <p class="fmt-hub__eyebrow">정통사주 · 운세 모음</p>
-    <h2 class="fmt-hub__title" id="fmt-hub-title">오늘의 별과 열 해의 흐름, 한 장씩</h2>
+    <h2 class="fmt-hub__title" id="fmt-hub-title">오늘의 별과 흐름, 열 해의 운 — 한 장씩</h2>
     <div class="fmt-hub__grid">
       <a class="fmt-card" href="zodiac.html">
         <span class="fmt-card__seal" aria-hidden="true">星</span>
@@ -89,6 +92,22 @@
           <span class="fmt-card__title">10년 대운 · 평생흐름</span>
           <span class="fmt-card__sub">만세력으로 읽는 열 해마다의 큰 운과 지금 지나는 대운, 초년~말년.</span>
           <span class="fmt-card__cta">내 대운 펼쳐 보기 →</span>
+        </span>
+      </a>
+      <a class="fmt-card fmt-card--today" href="today.html">
+        <span class="fmt-card__seal" aria-hidden="true">今</span>
+        <span class="fmt-card__body">
+          <span class="fmt-card__title">오늘의 흐름</span>
+          <span class="fmt-card__sub">오늘의 간지와 내 일주를 맞대어 십신·합충·총운과 좋은 시간·방향·색까지.</span>
+          <span class="fmt-card__cta">오늘의 흐름 보러 가기 →</span>
+        </span>
+      </a>
+      <a class="fmt-card fmt-card--more" href="more.html">
+        <span class="fmt-card__seal" aria-hidden="true">福</span>
+        <span class="fmt-card__body">
+          <span class="fmt-card__title">운세 모음</span>
+          <span class="fmt-card__sub">띠별 오늘 · 삼재운 · 운세뽑기 · 혈액형 · 꿈해몽 다섯 갈래를 한곳에.</span>
+          <span class="fmt-card__cta">운세 모음 펼쳐 보기 →</span>
         </span>
       </a>
     </div>

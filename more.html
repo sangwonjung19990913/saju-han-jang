@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운세 모음 — 띠별·삼재·뽑기·혈액형·꿈해몽 | 사주 한 장</title>
+<meta name="description" content="띠별 오늘의 운세, 삼재운(2026 병오년·2027 정미년), 조선풍 운세뽑기, 혈액형 운세, 꿈해몽 사전 110가지를 한 곳에서 무료로. 로그인 없음, 광고 없음, 오락·참고용.">
+<meta name="theme-color" content="#0a1230">
+<meta property="og:title" content="운세 모음 — 사주 한 장">
+<meta property="og:description" content="띠별 오늘·삼재운·운세뽑기·혈액형·꿈해몽 — 다섯 갈래 무료 운세를 한 장에서.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="newyear.css">
+<link rel="stylesheet" href="more.css?v=20261221-1">
+</head>
+<body class="page-more">
+<a class="skip-link" href="#hm-main">운세 모음 본문으로 건너뛰기</a>
+
+<nav class="topbar" aria-label="상단 메뉴">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
+  <span class="topbar__links">
+    <a class="topbar__link" href="today.html">오늘의 흐름</a>
+    <a class="topbar__link" href="index.html#themes">테마 전체</a>
+  </span>
+</nav>
+
+<div class="sky-fallback" aria-hidden="true">
+  <div class="sky-fallback__orb"><div class="sky-fallback__ring"></div><div class="sky-fallback__moon"></div></div>
+  <svg class="sky-fallback__mountains" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 260 C90 190 150 220 220 170 C290 120 330 165 400 120 C470 80 520 150 590 130 C660 110 730 180 800 150 L800 420 L0 420 Z" fill="#1d2c60" opacity=".85"/>
+    <path d="M0 310 C100 250 160 285 250 230 C330 180 390 250 470 210 C560 165 640 240 720 215 C760 205 785 220 800 215 L800 420 L0 420 Z" fill="#121c46"/>
+    <path d="M0 365 C120 320 210 355 320 315 C420 280 500 340 600 320 C690 305 760 340 800 330 L800 420 L0 420 Z" fill="#080e28"/>
+  </svg>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+
+<main id="hm-main" class="hm-main">
+  <header class="hm-hero">
+    <p class="ny-eyebrow">사주 한 장 · 운세 모음</p>
+    <div class="hm-hero__lady">
+      <div class="ny-speech hm-speech" id="hm-speech">
+        <span class="ny-speech__name">달이</span>
+        <p id="hm-hero-line">오늘의 띠도, 삼재도, 뽑기 한 장도, 피에 얽힌 이야기도, 꿈속의 뜻도 — 다섯 가지를 한곳에 모았소.</p>
+      </div>
+      <div class="mascot mascot--hm-hero" aria-hidden="true"><!-- 조선 아가씨: mascot.js가 그림 3프레임을 채워요 --></div>
+    </div>
+    <h1 class="hm-title">운세 모음</h1>
+    <p class="hm-lede">띠별 오늘 · 삼재운 · 운세뽑기 · 혈액형 · 꿈해몽<br>다섯 갈래 무료 운세를 한 장에서 골라 보시오.</p>
+  </header>
+
+  <div class="hm-tabs" role="tablist" aria-label="운세 모음 갈래">
+    <button type="button" class="hm-tab is-active" id="hm-tab-zodiac-animal" role="tab" aria-selected="true" aria-controls="hm-panel-zodiac-animal" data-tab="zodiac-animal" tabindex="0">띠별 오늘</button>
+    <button type="button" class="hm-tab" id="hm-tab-samjae" role="tab" aria-selected="false" aria-controls="hm-panel-samjae" data-tab="samjae" tabindex="-1">삼재운</button>
+    <button type="button" class="hm-tab" id="hm-tab-draw" role="tab" aria-selected="false" aria-controls="hm-panel-draw" data-tab="draw" tabindex="-1">운세뽑기</button>
+    <button type="button" class="hm-tab" id="hm-tab-blood" role="tab" aria-selected="false" aria-controls="hm-panel-blood" data-tab="blood" tabindex="-1">혈액형</button>
+    <button type="button" class="hm-tab" id="hm-tab-dream" role="tab" aria-selected="false" aria-controls="hm-panel-dream" data-tab="dream" tabindex="-1">꿈해몽</button>
+  </div>
+
+  <div class="hm-panels">
+    <!-- ================= 1. 띠별 오늘 ================= -->
+    <section class="hm-panel" id="hm-panel-zodiac-animal" role="tabpanel" aria-labelledby="hm-tab-zodiac-animal" data-panel="zodiac-animal">
+      <div class="hm-card">
+        <h2 class="hm-h2">띠별 오늘 <small>十二支</small></h2>
+        <p class="hm-p">열두 띠의 오늘 기운을 씨앗 숫자로 풀어 보았소. 같은 날 같은 띠는 늘 같은 풀이요.</p>
+        <form id="hm-animal-year-form" class="hm-yearform" novalidate autocomplete="off" aria-label="출생 연도로 내 띠 찾기">
+          <label class="field__label" for="hm-animal-year">출생 연도로 내 띠 찾기 <span class="opt">양력</span></label>
+          <div class="hm-yearrow">
+            <input class="input" id="hm-animal-year" name="animal-year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="예: 1999">
+            <button class="btn btn--primary" type="submit" id="hm-animal-year-btn">내 띠 찾기</button>
+          </div>
+          <p class="help" id="hm-animal-year-help">양력 출생 연도를 넣으면 태어난 띠를 찾아 오늘의 운세를 바로 펼쳐 드리오.</p>
+        </form>
+      </div>
+      <div class="hm-zgrid" id="hm-animal-grid" role="group" aria-label="열두 띠 고르기"><!-- more.js가 그려요 --></div>
+      <section id="hm-animal-result" class="hm-result" hidden aria-live="polite" aria-label="띠별 오늘의 운세 결과"></section>
+    </section>
+
+    <!-- ================= 2. 삼재운 ================= -->
+    <section class="hm-panel" id="hm-panel-samjae" role="tabpanel" aria-labelledby="hm-tab-samjae" data-panel="samjae" hidden>
+      <div class="hm-card">
+        <h2 class="hm-h2">삼재운 <small>三災</small></h2>
+        <p class="hm-p">삼재는 열두 지지를 삼합으로 묶어, 세 해에 걸쳐 드는·눌러앉는·날아가는 기운을 헤아리는 전통 풀이요. 올해와 내년을 함께 짚어 드리오.</p>
+        <form id="hm-samjae-year-form" class="hm-yearform" novalidate autocomplete="off" aria-label="출생 연도로 내 띠 찾기">
+          <label class="field__label" for="hm-samjae-year">출생 연도로 내 띠 찾기 <span class="opt">양력</span></label>
+          <div class="hm-yearrow">
+            <input class="input" id="hm-samjae-year" name="samjae-year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="예: 1999">
+            <button class="btn btn--primary" type="submit" id="hm-samjae-year-btn">내 띠로 삼재 보기</button>
+          </div>
+          <p class="help" id="hm-samjae-year-help">양력 출생 연도를 넣으면 띠를 찾아 올해와 내년의 삼재를 판별해 드리오.</p>
+        </form>
+      </div>
+      <div class="hm-zgrid" id="hm-samjae-grid" role="group" aria-label="열두 띠 고르기"><!-- more.js가 그려요 --></div>
+      <section id="hm-samjae-result" class="hm-result" hidden aria-live="polite" aria-label="삼재운 결과"></section>
+      <details class="hm-details">
+        <summary>열두 띠 삼재표 한눈에 보기 (2026 · 2027)</summary>
+        <div id="hm-samjae-table" class="hm-stable-wrap"><!-- more.js가 그려요 --></div>
+      </details>
+    </section>
+
+    <!-- ================= 3. 운세뽑기 ================= -->
+    <section class="hm-panel" id="hm-panel-draw" role="tabpanel" aria-labelledby="hm-tab-draw" data-panel="draw" hidden>
+      <div class="hm-card">
+        <h2 class="hm-h2">운세뽑기 <small>占</small></h2>
+        <p class="hm-p">복주머니를 흔들어 오늘의 한 장을 뽑으시오. 길흉 등급과 핵심 문장, 달이 한마디와 추천 행동을 담았소.</p>
+      </div>
+      <div class="hm-draw-stage">
+        <div class="hm-pouch" id="hm-pouch" aria-hidden="true">
+          <span class="hm-pouch__halo"></span>
+          <span class="hm-pouch__cord"></span>
+          <span class="hm-pouch__body"><span class="hm-pouch__char">福</span></span>
+          <span class="hm-pouch__tassel"></span>
+        </div>
+        <p class="hm-draw-hint" id="hm-draw-hint">복주머니를 흔들어 오늘의 부적 한 장을 뽑으시오.</p>
+        <button class="btn btn--gold btn--big hm-draw-btn" type="button" id="hm-draw-btn">오늘의 한 장 뽑기</button>
+      </div>
+      <section id="hm-draw-result" class="hm-result" hidden aria-live="polite" aria-label="운세뽑기 결과"></section>
+    </section>
+
+    <!-- ================= 4. 혈액형 운세 ================= -->
+    <section class="hm-panel" id="hm-panel-blood" role="tabpanel" aria-labelledby="hm-tab-blood" data-panel="blood" hidden>
+      <div class="hm-card">
+        <h2 class="hm-h2">혈액형 운세 <small>性情</small></h2>
+        <p class="hm-p">A·B·O·AB 네 가지 문 중 하나를 고르시오. 오늘의 연애·일·대인·행운 팁을 읽어 드리오.</p>
+      </div>
+      <div class="hm-bgrid" id="hm-blood-grid" role="group" aria-label="혈액형 고르기">
+        <button type="button" class="hm-bbtn" data-blood="A" aria-pressed="false"><span class="hm-bbtn__id">A</span><span class="hm-bbtn__ko">A형</span></button>
+        <button type="button" class="hm-bbtn" data-blood="B" aria-pressed="false"><span class="hm-bbtn__id">B</span><span class="hm-bbtn__ko">B형</span></button>
+        <button type="button" class="hm-bbtn" data-blood="O" aria-pressed="false"><span class="hm-bbtn__id">O</span><span class="hm-bbtn__ko">O형</span></button>
+        <button type="button" class="hm-bbtn" data-blood="AB" aria-pressed="false"><span class="hm-bbtn__id">AB</span><span class="hm-bbtn__ko">AB형</span></button>
+      </div>
+      <section id="hm-blood-result" class="hm-result" hidden aria-live="polite" aria-label="혈액형 운세 결과"></section>
+      <p class="hm-inline-note">혈액형 성격설은 과학적 근거가 없는 오락용 놀이요. 재미와 참고로만 보시오.</p>
+    </section>
+
+    <!-- ================= 5. 꿈해몽 ================= -->
+    <section class="hm-panel" id="hm-panel-dream" role="tabpanel" aria-labelledby="hm-tab-dream" data-panel="dream" hidden>
+      <div class="hm-card">
+        <h2 class="hm-h2">꿈해몽 <small>解夢</small></h2>
+        <p class="hm-p">꿈에 나온 낱말이나 장면을 적어 보시오. 옛사람들이 전해 온 상징으로 풀어 드리겠소.</p>
+        <div class="hm-dream-search">
+          <label class="sr-only" for="hm-dream-q">꿈 검색</label>
+          <input class="input hm-dream-input" id="hm-dream-q" type="search" placeholder="꿈에 나온 낱말 (예: 돼지, 이빨, 뱀, 시험)" autocomplete="off">
+        </div>
+        <div class="hm-chips" id="hm-dream-chips" role="group" aria-label="꿈 갈래"></div>
+        <p class="hm-dream-count" id="hm-dream-count" role="status" aria-live="polite">꿈해몽</p>
+      </div>
+      <div class="hm-dream-empty" id="hm-dream-empty" hidden></div>
+      <div class="hm-dgrid" id="hm-dream-list"></div>
+      <noscript><p class="noscript">꿈해몽 사전을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+    </section>
+  </div>
+
+  <nav class="hm-cross" aria-label="다른 운세 페이지">
+    <a class="hm-cross__card" href="today.html"><b>오늘의 흐름</b><span>오늘의 간지와 내 일주 →</span></a>
+    <a class="hm-cross__card" href="zodiac.html"><b>별자리 오늘의 운세</b><span>열두 별 중 내 별 →</span></a>
+    <a class="hm-cross__card" href="daeun.html"><b>10년 대운</b><span>열 해마다의 큰 흐름 →</span></a>
+  </nav>
+</main>
+
+<!-- 꿈해몽 상세 (아래에서 올라오는 시트) -->
+<div class="hm-modal" id="hm-dream-modal" role="dialog" aria-modal="true" aria-labelledby="hm-dream-modal-title" hidden>
+  <div class="hm-modal__backdrop" aria-hidden="true"></div>
+  <div class="hm-modal__card" role="document">
+    <button type="button" class="hm-modal__close" id="hm-dream-modal-close" aria-label="꿈 풀이 닫기">×</button>
+    <div id="hm-dream-modal-body"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p class="site-footer__disclaimer">모든 운세는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
+  <p class="site-footer__meta">광고·제휴 링크·추적 없음 · 입력값은 브라우저 안에서만 계산 · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></p>
+</footer>
+
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p class="noscript">사주 한 장은 자바스크립트로 계산해요. 브라우저에서 자바스크립트를 켜주세요.</p>
+</noscript>
+
+<script src="fortune-common.js" defer></script>
+<script src="mascot.js" defer></script>
+<script src="more.js?v=20261221-1" defer></script>
+</body>
+</html>
