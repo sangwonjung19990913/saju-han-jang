@@ -810,7 +810,7 @@
      MediaPipe FaceLandmarker 로딩 · 분석 (100% 브라우저 안)
      ============================================================ */
   var landmarker = null, landmarkerPromise = null, busy = false;
-  var state = { res: null, img: null, mode: '', withPhoto: false };
+  var state = { res: null, img: null, mode: '', withPhoto: false, landmarks: null, dims: null };
 
   function ensureLandmarker() {
     if (landmarker) return Promise.resolve(landmarker);
@@ -930,6 +930,8 @@
       state.mode = mode;
       state.img = loaded.img;
       state.withPhoto = false;
+      state.landmarks = L;
+      state.dims = { w: r.cv.width, h: r.cv.height };
       showResult(res, true);
       ga('gwansang_analyze_done', { source: mode });
       setStatus('');
@@ -946,7 +948,7 @@
   function showDemo() {
     if (busy) return;
     var res = buildResult(demoMetrics(), { demo: true, mode: 'demo' });
-    state.res = res; state.mode = 'demo'; state.img = null; state.withPhoto = false;
+    state.res = res; state.mode = 'demo'; state.img = null; state.withPhoto = false; state.landmarks = null; state.dims = null;
     showResult(res, true);
   }
 
@@ -1009,7 +1011,7 @@
 
   function resetToUpload() {
     hideResult();
-    state.res = null; state.img = null; state.mode = ''; state.withPhoto = false;
+    state.res = null; state.img = null; state.mode = ''; state.withPhoto = false; state.landmarks = null; state.dims = null;
     setStatus('');
     var up = $('gs-upload');
     if (up) {
