@@ -1,0 +1,439 @@
+/* ============================================================
+   사주 한 장 — 연인 깊은 궁합 (couple.html)
+   styles.css · newyear.css · match.css 위에 얹는 추가 스타일
+   ============================================================ */
+
+body.page-couple .scrim { opacity: .58; }
+body.page-couple.is-scrolled .scrim { opacity: 1; }
+
+.cp-landing, .cp-result-section { width: 100%; max-width: 560px; }
+.cp-result { max-width: 520px; }
+
+/* 세 갈래 상태 칩 (썸·초기 / 연애 중 / 결혼·장기) */
+.chips--3 .chip span { font-size: .84rem; padding: 0 4px; letter-spacing: -.01em; }
+
+/* ---------- ① 한 줄 별칭 ---------- */
+.cp-alias {
+  margin: 0 0 8px;
+  padding: 12px 14px 13px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(185, 58, 43, .32);
+  background: linear-gradient(180deg, rgba(255, 249, 234, .92), rgba(246, 231, 208, .9));
+  box-shadow: inset 0 0 0 3px rgba(245, 238, 220, .6);
+  text-align: center;
+}
+.cp-alias__label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: var(--red);
+}
+.cp-alias__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  color: #2a2113;
+  word-break: keep-all;
+}
+
+/* ---------- ② 겉궁합 vs 속궁합 ---------- */
+.cp-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.cp-duel__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 11px 12px 11px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(120, 95, 45, .3);
+  background: rgba(255, 253, 246, .78);
+  box-shadow: inset 0 0 0 2px rgba(245, 238, 220, .55);
+}
+.cp-duel__card--out { border-top: 3px solid #cf4b34; }
+.cp-duel__card--in { border-top: 3px solid #2f4f9e; }
+.cp-duel__tag {
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: #2a2113;
+}
+.cp-duel__tag em {
+  font-style: normal;
+  font-size: .7rem;
+  font-weight: 800;
+  color: var(--red);
+  margin-left: 2px;
+}
+.cp-duel__card--in .cp-duel__tag em { color: #2f4f9e; }
+.cp-duel__sub { display: block; margin-top: 2px; font-size: .64rem; font-weight: 700; line-height: 1.4; color: var(--ink-3); word-break: keep-all; }
+.cp-duel__score { display: flex; align-items: baseline; gap: 3px; margin-top: 5px; }
+.cp-duel__score b {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #b93a2b;
+}
+.cp-duel__card--in .cp-duel__score b { color: #2f4f9e; }
+.cp-duel__score small { font-size: .7rem; font-weight: 800; color: var(--ink-3); }
+.cp-duel__track {
+  height: 8px;
+  margin: 8px 0 8px;
+  border-radius: 999px;
+  background: rgba(90, 70, 30, .14);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(60, 40, 10, .2);
+}
+.cp-duel__track span {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  border-radius: 999px;
+  background: var(--bc, #b93a2b);
+  transform-origin: left center;
+  animation: cpGrow .9s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: .5s;
+}
+@keyframes cpGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cp-duel__rel {
+  display: block;
+  margin-top: auto;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(169, 127, 52, .12);
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--gold-deep);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.cp-explain { display: flex; flex-direction: column; gap: 9px; margin: 0 0 6px; }
+.cp-explain__block {
+  padding: 12px 13px 11px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(120, 95, 45, .24);
+  background: rgba(255, 253, 246, .68);
+}
+.cp-explain__block h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: .92rem;
+  font-weight: 800;
+  color: #2a2113;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.cp-explain__block h4 small { font-family: var(--font-sans); font-size: .64rem; font-weight: 800; color: var(--gold-deep); letter-spacing: .02em; }
+.cp-explain__block p { margin: 0; font-size: .86rem; line-height: 1.72; color: #2b2317; word-break: keep-all; }
+.cp-facts { list-style: none; margin: 9px 0 0; padding: 8px 0 0; border-top: 1px dashed rgba(140, 108, 52, .32); display: flex; flex-direction: column; gap: 4px; }
+.cp-facts li { display: flex; align-items: baseline; gap: 7px; font-size: .72rem; font-weight: 700; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.cp-facts li span {
+  flex: none;
+  width: 32px;
+  text-align: center;
+  padding: 1px 0;
+  border-radius: 6px;
+  background: rgba(169, 127, 52, .14);
+  font-size: .64rem;
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+/* ---------- 공통 소제목 ---------- */
+.cp-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 15px 0 7px;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #2a2113;
+}
+.cp-sub small { font-family: var(--font-sans); font-size: .64rem; font-weight: 800; color: var(--gold-deep); letter-spacing: .02em; }
+.cp-note { margin: 8px 0 0; font-size: .7rem; line-height: 1.55; color: var(--ink-3); word-break: keep-all; }
+
+/* ---------- ③ 결혼운 & 장기 인연 ---------- */
+.cp-marry {
+  margin: 0 0 6px;
+  padding: 13px 13px 12px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(169, 127, 52, .4);
+  background: linear-gradient(180deg, rgba(255, 251, 240, .86), rgba(248, 238, 217, .82));
+  box-shadow: inset 0 0 0 3px rgba(245, 238, 220, .5);
+}
+.cp-marry p { margin: 8px 0 0; font-size: .86rem; line-height: 1.72; color: #2b2317; word-break: keep-all; }
+.cp-marry__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed rgba(140, 108, 52, .36);
+}
+.cp-marry__score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.cp-marry__score span { width: 100%; font-size: .68rem; font-weight: 800; letter-spacing: .05em; color: var(--ink-3); }
+.cp-marry__score b { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 800; line-height: 1.05; color: #b93a2b; }
+.cp-marry__score small { font-size: .7rem; font-weight: 800; color: var(--ink-3); }
+.cp-marry__grade {
+  flex: 0 1 auto;
+  max-width: 58%;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(169, 127, 52, .14);
+  border: 1px solid rgba(169, 127, 52, .35);
+  font-family: var(--font-serif);
+  font-size: .76rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--gold-deep);
+  text-align: center;
+  word-break: keep-all;
+}
+.cp-table { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 2px; }
+.cp-table__row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 95, 45, .2);
+  background: rgba(255, 253, 246, .7);
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.cp-table__row--head {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--gold-deep);
+}
+.cp-table__row > span:first-child { display: flex; flex-direction: column; line-height: 1.3; }
+.cp-table__row b { font-family: var(--font-serif); font-size: .84rem; color: #2a2113; }
+.cp-table__row small { font-size: .58rem; font-weight: 700; color: var(--ink-3); }
+.cp-table__rel { text-align: right; font-weight: 800; color: var(--gold-deep); word-break: keep-all; }
+
+/* ---------- ④ 권태기 · 위기 타이밍 ---------- */
+.cp-timing {
+  margin: 0 0 6px;
+  padding: 13px 13px 12px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(185, 58, 43, .3);
+  background: rgba(255, 251, 243, .82);
+  box-shadow: inset 0 0 0 3px rgba(245, 238, 220, .5);
+}
+.cp-timing__year {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(140, 108, 52, .36);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.cp-timing__year b { font-family: var(--font-serif); font-size: .95rem; font-weight: 800; color: #b93a2b; letter-spacing: .02em; }
+.cp-yearflow { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cp-yearflow li {
+  position: relative;
+  padding: 8px 10px 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 253, 246, .72);
+  border: 1px solid rgba(120, 95, 45, .2);
+  font-size: .78rem;
+  line-height: 1.62;
+  color: #2b2317;
+  word-break: keep-all;
+}
+.cp-yearflow li b { display: inline-block; margin-right: 3px; font-family: var(--font-serif); font-size: .84rem; color: #2a2113; }
+
+.cp-warn {
+  margin-top: 8px;
+  padding: 11px 12px 11px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(185, 58, 43, .32);
+  background: linear-gradient(180deg, rgba(255, 248, 244, .9), rgba(252, 238, 228, .88));
+}
+.cp-warn__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.cp-warn__head b { font-family: var(--font-serif); font-size: 1rem; font-weight: 800; color: #b93a2b; }
+.cp-warn__head b em { font-style: normal; font-size: .78rem; color: var(--gold-deep); margin-left: 3px; }
+.cp-warn__who {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #b93a2b;
+  color: #fffdf6;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.cp-warn__range { margin: 3px 0 6px; font-size: .68rem; font-weight: 700; color: var(--ink-3); }
+.cp-warn__why { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cp-warn__why li {
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(255, 253, 246, .82);
+  border: 1px solid rgba(185, 58, 43, .18);
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #2b2317;
+  word-break: keep-all;
+}
+.cp-warn__why li b { font-family: var(--font-serif); color: #b93a2b; margin-right: 3px; }
+.cp-warn__tip { margin: 0; font-size: .8rem; line-height: 1.66; color: #2b2317; word-break: keep-all; }
+.cp-warn__tip b {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(185, 58, 43, .12);
+  font-size: .68rem;
+  font-weight: 800;
+  color: #b93a2b;
+}
+.cp-timing__best {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(47, 149, 135, .1);
+  border: 1px solid rgba(47, 149, 135, .32);
+  font-size: .78rem;
+  line-height: 1.6;
+  color: #234a44;
+  word-break: keep-all;
+}
+.cp-timing__best b { font-family: var(--font-serif); color: #1f6d64; }
+
+/* ---------- ⑤ 싸울 때 패턴 & 화해법 ---------- */
+.cp-fight {
+  margin: 0 0 6px;
+  padding: 13px 13px 12px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(120, 95, 45, .28);
+  background: rgba(255, 253, 246, .74);
+}
+.cp-fight p { margin: 9px 0 0; font-size: .86rem; line-height: 1.72; color: #2b2317; word-break: keep-all; }
+.cp-fight__people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cp-fight__who {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(207, 75, 52, .3);
+  background: rgba(255, 249, 242, .84);
+  min-width: 0;
+}
+.cp-fight__who--b { border-color: rgba(47, 79, 158, .3); background: rgba(244, 248, 255, .84); }
+.cp-fight__tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #cf4b34;
+  color: #fffdf6;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.cp-fight__who--b .cp-fight__tag { background: #2f4f9e; }
+.cp-fight__who b { font-family: var(--font-serif); font-size: .92rem; color: #2a2113; overflow-wrap: anywhere; }
+.cp-fight__who small { font-size: .68rem; font-weight: 700; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.cp-fight__rel { font-size: .78rem !important; color: var(--ink-2) !important; }
+.cp-tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: cptip; }
+.cp-tips li {
+  position: relative;
+  padding: 10px 11px 10px 34px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(120, 95, 45, .24);
+  background: rgba(255, 253, 246, .74);
+  counter-increment: cptip;
+}
+.cp-tips li::before {
+  content: counter(cptip);
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red);
+  color: #f5eedc;
+  font-family: var(--font-serif);
+  font-size: .68rem;
+  font-weight: 800;
+}
+.cp-tips li b { display: block; font-family: var(--font-serif); font-size: .87rem; font-weight: 800; color: #2a2113; word-break: keep-all; }
+.cp-tips li p { margin: 3px 0 0; font-size: .8rem; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.cp-tips__line {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: rgba(216, 177, 95, .14);
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.55;
+  color: #4a3a1c;
+  word-break: keep-all;
+}
+.cp-tips__line::before { content: "말해 보시오 — "; font-family: var(--font-sans); font-size: .64rem; font-weight: 800; color: var(--gold-deep); }
+
+/* ---------- ⑦ 데이트 · 기념일 ---------- */
+.cp-date { display: flex; flex-direction: column; gap: 8px; margin: 0 0 4px; }
+.cp-date__card {
+  padding: 10px 12px 11px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(169, 127, 52, .3);
+  background: rgba(255, 253, 246, .72);
+}
+.cp-date__k {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(169, 127, 52, .16);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: var(--gold-deep);
+}
+.cp-date__card p { margin: 0; font-size: .84rem; line-height: 1.68; color: #2b2317; word-break: keep-all; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 380px) {
+  .chips--3 .chip span { font-size: .76rem; padding: 0 2px; }
+  .cp-duel { grid-template-columns: 1fr; }
+  .cp-duel__card { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding: 10px 11px; }
+  .cp-duel__sub { width: 100%; }
+  .cp-duel__score { margin-top: 2px; }
+  .cp-duel__score b { font-size: 1.7rem; }
+  .cp-duel__track { flex: 1 1 100%; margin: 6px 0; }
+  .cp-duel__rel { margin-top: 0; }
+  .cp-fight__people { grid-template-columns: 1fr; }
+  .cp-table__row { grid-template-columns: 54px minmax(0, 1fr) auto; font-size: .68rem; padding: 5px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-duel__track span { animation: none !important; }
+}
