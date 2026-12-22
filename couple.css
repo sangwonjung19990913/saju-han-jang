@@ -420,6 +420,23 @@ body.page-couple.is-scrolled .scrim { opacity: 1; }
 }
 .cp-date__card p { margin: 0; font-size: .84rem; line-height: 1.68; color: #2b2317; word-break: keep-all; }
 
+/* ---------- 다른 관계 궁합 안내 (match.html 6종) ---------- */
+.cp-more { margin: -6px 0 0; text-align: center; }
+.cp-more__link {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 177, 95, .45);
+  background: rgba(8, 13, 36, .58);
+  font-size: .76rem;
+  font-weight: 800;
+  color: var(--gold-2);
+  text-decoration: none;
+  word-break: keep-all;
+}
+.cp-more__link:hover { border-color: rgba(216, 177, 95, .85); }
+.cp-more__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
 /* ---------- 작은 화면 ---------- */
 @media (max-width: 380px) {
   .chips--3 .chip span { font-size: .76rem; padding: 0 2px; }

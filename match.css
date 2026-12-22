@@ -44,6 +44,10 @@ body.page-match.is-scrolled .scrim { opacity: 1; }
   backdrop-filter: blur(4px);
 }
 .mt-rel__label { display: block; margin-bottom: 8px; color: var(--gold-2); font-size: .82rem; }
+/* 여섯 관계 칩 — 390px에서 3×2 그리드 */
+.chips.chips--rel6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.chips--rel6 .chip { min-width: 0; }
+.chips--rel6 .chip span { min-height: 42px; padding: 0 4px; font-size: .86rem; letter-spacing: .02em; }
 
 .mt-panel { max-width: none; padding: 20px 16px 14px; }
 .mt-panel__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; margin: 0 0 14px; }
@@ -233,7 +237,7 @@ body.page-match.is-scrolled .scrim { opacity: 1; }
   background: rgba(255, 253, 246, .72);
   min-width: 0;
 }
-.mt-metric__top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.mt-metric__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 6px; }
 .mt-metric__label { font-size: .72rem; font-weight: 800; letter-spacing: .03em; color: var(--gold-deep); }
 .mt-metric__num { font-size: .82rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
 .mt-metric__track {
@@ -255,6 +259,43 @@ body.page-match.is-scrolled .scrim { opacity: 1; }
   animation-delay: .6s;
 }
 .mt-metric__note { margin: 0; font-size: .76rem; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+
+/* 연인 궁합 결과 → 연인 깊은 궁합(couple.html) 배너 */
+.mt-couple-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #fbf5e6;
+  background: linear-gradient(135deg, #3b1f45 0%, #1d1436 60%, #2a1830 100%);
+  border: 1.5px solid rgba(216, 177, 95, .55);
+  box-shadow: 0 16px 30px -20px rgba(0, 0, 0, .95);
+  transition: transform .18s ease, border-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-couple-banner:hover { transform: translateY(-2px); border-color: rgba(216, 177, 95, .9); }
+.mt-couple-banner:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.mt-couple-banner__seal {
+  flex: none;
+  width: 38px; height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #c14874, #7c2349);
+  color: var(--hanji);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1.3px rgba(245, 238, 220, .5);
+  transform: rotate(-2deg);
+}
+.mt-couple-banner__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mt-couple-banner__body b { font-family: var(--font-serif); font-size: .86rem; font-weight: 800; line-height: 1.35; color: #fbf5e6; }
+.mt-couple-banner__body span { font-size: .72rem; line-height: 1.5; color: rgba(251, 245, 230, .86); word-break: keep-all; }
 
 /* 잘 맞는 이유 · 부딪히는 포인트 */
 .mt-list { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
@@ -342,6 +383,7 @@ body.page-match.is-scrolled .scrim { opacity: 1; }
   .fun-points li { font-size: .7rem; padding: 4px 9px; }
   .mt-glyph { width: 48px; min-height: 70px; }
   .mt-glyph b { font-size: 1.45rem; }
+  .chips--rel6 .chip span { min-height: 40px; font-size: .8rem; padding: 0 2px; }
   .mt-duo { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); }
   .mt-duo__vs { width: 22px; height: 22px; font-size: .68rem; }
   .mt-metrics { grid-template-columns: 1fr; }

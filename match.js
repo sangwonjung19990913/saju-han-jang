@@ -26,7 +26,13 @@
   var GENERATES = { 목: '화', 화: '토', 토: '금', 금: '수', 수: '목' }; // 내가 낳는 기운
   var CONTROLS = { 목: '토', 토: '수', 수: '화', 화: '금', 금: '목' };  // 내가 다스리는 기운
   var GENDER_KO = { f: '여성', m: '남성' };
-  var REL_KO = { love: '연인 궁합', friend: '친구 · 동료 궁합' };
+  /* 여섯 관계 — 연인 · 부부 · 우정 · 형제 · 남매 · 자매 */
+  var REL_KEYS = ['love', 'spouse', 'friend', 'brother', 'sibling_mf', 'sister'];
+  var REL_KO = {
+    love: '연인 궁합', spouse: '부부 궁합', friend: '우정 궁합',
+    brother: '형제 궁합', sibling_mf: '남매 궁합', sister: '자매 궁합'
+  };
+  function normRel(v) { return REL_KEYS.indexOf(v) !== -1 ? v : 'love'; }
 
   /* 천간 합(天干五合) · 충(天干沖) */
   var GAN_HAP = { 甲: '己', 己: '甲', 乙: '庚', 庚: '乙', 丙: '辛', 辛: '丙', 丁: '壬', 壬: '丁', 戊: '癸', 癸: '戊' };
@@ -149,35 +155,61 @@
   /* ============================================================
      등급 · 문구
      ============================================================ */
+  /* 관계별 등급 이름 (같은 총점이라도 관계마다 다른 이름) */
+  var GRADE_TABLE = {
+    love: [[92, '천생연분'], [82, '찰떡궁합'], [72, '설레는 인연'], [62, '천천히 맞춰 가는 사이'], [50, '결이 다른 사이'], [0, '느린 인연, 오래 볼 인연']],
+    spouse: [[92, '백년해로'], [82, '평안한 부부'], [72, '정 드는 부부'], [62, '맞춰 가는 부부'], [50, '손발을 맞춰 갈 부부'], [0, '느리게 익는 부부']],
+    friend: [[92, '평생 단짝'], [82, '찰떡 호흡'], [72, '잘 통하는 사이'], [62, '맞춰 가는 친구'], [50, '결이 다른 친구'], [0, '천천히 가까워질 사이']],
+    brother: [[92, '한솥밥 같은 형제'], [82, '든든한 형제'], [72, '정 두터운 형제'], [62, '맞춰 가는 형제'], [50, '결이 다른 형제'], [0, '천천히 가까워질 형제']],
+    sibling_mf: [[92, '환상의 남매'], [82, '찰떡 남매'], [72, '티격태격 정 드는 남매'], [62, '맞춰 가는 남매'], [50, '결이 다른 남매'], [0, '천천히 가까워질 남매']],
+    sister: [[92, '환상의 자매'], [82, '찰떡 자매'], [72, '정 두터운 자매'], [62, '맞춰 가는 자매'], [50, '결이 다른 자매'], [0, '천천히 가까워질 자매']]
+  };
   function gradeOf(total, rel) {
-    var table = rel === 'friend'
-      ? [[92, '평생 단짝'], [82, '찰떡 호흡'], [72, '잘 통하는 사이'], [62, '맞춰 가는 동료'], [50, '결이 다른 동료'], [0, '천천히 가까워질 사이']]
-      : [[92, '천생연분'], [82, '찰떡궁합'], [72, '설레는 인연'], [62, '천천히 맞춰 가는 사이'], [50, '결이 다른 사이'], [0, '느린 인연, 오래 볼 인연']];
+    var table = GRADE_TABLE[normRel(rel)];
     for (var i = 0; i < table.length; i++) if (total >= table[i][0]) return table[i][1];
     return table[table.length - 1][1];
   }
   function tierOf(n) { return n >= 80 ? 'high' : n >= 60 ? 'mid' : 'low'; }
 
+  /* 4지표 — 순서와 계산(chem·talk·real·fight)은 같고 관계마다 이름이 달라진다 */
   var METRIC_DEFS = [
-    { key: 'chem', love: '연애 케미', friend: '우정 케미', color: '#cf4b34' },
-    { key: 'talk', love: '티키타카', friend: '티키타카', color: '#2f9587' },
-    { key: 'real', love: '현실 합', friend: '현실 합', color: '#a97f34' },
-    { key: 'fight', love: '싸울 때', friend: '부딪힐 때', color: '#2f4f9e' }
+    { key: 'chem', labels: { love: '설렘·케미', spouse: '생활 합', friend: '의리·신뢰', brother: '자존심·균형', sibling_mf: '현실 케미', sister: '공감·정서' }, color: '#cf4b34' },
+    { key: 'talk', labels: { love: '티키타카', spouse: '재정·살림', friend: '티키타카', brother: '역할 분담', sibling_mf: '선 넘기 주의', sister: '대화·수다' }, color: '#2f9587' },
+    { key: 'real', labels: { love: '현실 합', spouse: '대화·배려', friend: '여행·돈 합', brother: '부모·집안 소통', sibling_mf: '서로 챙길 때', sister: '비교심 거리' }, color: '#a97f34' },
+    { key: 'fight', labels: { love: '싸울 때', spouse: '다툴 때', friend: '서운할 때', brother: '부딪힐 때', sibling_mf: '화해 타이밍', sister: '오래 지키는 법' }, color: '#2f4f9e' }
   ];
   var METRIC_NOTES = {
     chem: {
       love: { high: '눈이 마주치면 먼저 웃게 되는 사이요.', mid: '천천히 온기가 번지는 사이요.', low: '아직은 마음의 속도를 맞춰 가는 중이오.' },
-      friend: { high: '함께 있으면 시간이 금방 가는 사이요.', mid: '알수록 편해지는 사이요.', low: '아직은 서로 탐색하는 중이오.' }
+      spouse: { high: '아침저녁 부대끼는 살림 속에서도 손발이 척척 맞소.', mid: '생활은 맞춰 가는 중이오. 작은 습관부터 하나씩 맞춰 보시오.', low: '생활 리듬이 달라 초반엔 부딪히기 쉬우니 집안일 규칙을 정해 두시오.' },
+      friend: { high: '말없이도 의리가 통하는, 오래 믿고 갈 사이요.', mid: '알수록 믿음이 쌓이는 사이요.', low: '믿음을 쌓아 가는 중이오. 작은 약속부터 지켜 보시오.' },
+      brother: { high: '각자의 자리를 지키며 힘의 균형이 잘 맞는 사이요.', mid: '자존심 세우지 않고 서로를 인정하면 좋아지오.', low: '서로 앞서려는 마음이 크니 한 발씩 물러서는 연습이 필요하오.' },
+      sibling_mf: { high: '현실 감각이 잘 통해, 함께 일을 도모하면 척척 굴러가오.', mid: '현실적인 이야기는 맞춰 가면 되오.', low: '현실 문제를 보는 눈이 달라 자주 부딪히니 말로 정해 두시오.' },
+      sister: { high: '말하지 않아도 마음의 결이 착 감기는 사이요.', mid: '정서는 천천히 닿아 가는 중이오.', low: '공감의 방식이 달라 서운할 수 있으니 한 번 더 물어 보시오.' }
     },
     talk: {
-      high: '말을 던지면 받아치는 호흡이 착착 맞소.', mid: '대화가 고만고만하게 이어지오.', low: '한 마디가 어색할 땐 문자로 한 걸음 늦춰 보시오.'
+      love: { high: '말을 던지면 받아치는 호흡이 착착 맞소.', mid: '대화가 고만고만하게 이어지오.', low: '한 마디가 어색할 땐 문자로 한 걸음 늦춰 보시오.' },
+      spouse: { high: '돈 쓰는 셈과 살림 솜씨가 찰떡이오. 한 사람이 맡아도 다른 사람이 믿을 만하오.', mid: '재정은 기록하고 살림은 나누면 금세 맞춰지오.', low: '돈 이야기는 서로 다르게 태어났으니 통장을 함께 열어 두는 편이 좋소.' },
+      friend: { high: '농담을 던지면 받아치는 호흡이 착착 맞소. 말이 끊이지 않는 사이요.', mid: '대화가 고만고만하게 이어져도 웃으며 넘기는 사이요.', low: '말문이 막힐 땐 급한 이야기부터 천천히 꺼내 보시오.' },
+      brother: { high: '역할 분담이 척척이오. 힘든 자리도 서로 나눠 맡는 사이요.', mid: '집안일이든 부모님 일이든 나누는 말이 잘 통하면 좋아지오.', low: '역할이 한쪽에 쏠리기 쉬우니 무슨 일을 누가 맡을지 분명히 정하시오.' },
+      sibling_mf: { high: '선을 잘 지키는 사이요. 농담에도 선이 있어 서로 편하오.', mid: '장난이 지나치지 않게만 하면 좋은 사이요.', low: '선을 넘는 장난이나 말이 생기기 쉬우니 멈출 때를 서로 정해 두시오.' },
+      sister: { high: '말이 통하는 수다 친구 같은 사이요. 이야기판이 열리면 끝이 없소.', mid: '대화는 가끔 어긋나도 웃으며 넘길 수 있소.', low: '말이 길어지면 서운한 말이 섞이니 짧게라도 쉬어 가시오.' }
     },
     real: {
-      high: '돈·일정·생활 리듬까지 손발이 맞소.', mid: '현실적인 부분은 맞춰 가면 되오.', low: '현실 문제는 미리 말로 정해 두어야 하오.'
+      love: { high: '돈·일정·생활 리듬까지 손발이 맞소.', mid: '현실적인 부분은 맞춰 가면 되오.', low: '현실 문제는 미리 말로 정해 두어야 하오.' },
+      spouse: { high: '부부 대화에 고맙다는 말을 아끼지 않는 사이요.', mid: '배려는 말로 해야 통하오. 고마우면 고맙다고 하시오.', low: '말이 짧아지기 쉬우니 하루 한 마디라도 다정하게 건네 보시오.' },
+      friend: { high: '여행을 가든 돈을 나누든 셈이 깔끔해 뒤탈이 없소.', mid: '돈 이야기는 미리 정해 두면 편하게 오가는 사이요.', low: '여행이나 돈 문제는 미리 기준을 정해 두어야 서운함이 없소.' },
+      brother: { high: '부모님과 집안 이야기가 잘 통하는 사이요. 집안 일에도 손발이 맞소.', mid: '집안 이야기는 한쪽만 짊어지지 말고 함께 나누시오.', low: '부모님·집안 문제에 생각이 달라 부딪히기 쉬우니 서로의 입장을 먼저 들어 주시오.' },
+      sibling_mf: { high: '없는 것도 챙겨 주는, 뒤구멍을 막아 주는 사이요.', mid: '챙겨 주는 마음은 있으나 표현이 조금 서툴 뿐이오.', low: '챙기려는 마음이 통하기 전에 서운함이 쌓이니 먼저 물어 보시오.' },
+      sister: { high: '서로를 비교하지 않고 각자의 자리를 응원하는 사이요.', mid: '잦은 비교로 서운해지지 않도록 조심하면 좋소.', low: '남과 비교하는 마음이 커지기 쉬우니 각자의 속도를 인정해 주시오.' }
     },
     fight: {
       love: { high: '어긋나도 금방 풀고 금방 웃는 사이요.', mid: '한숨 돌리면 풀리는 사이요.', low: '화가 오르면 하룻밤 식히고 말하시오.' },
-      friend: { high: '의견이 갈려도 금방 풀리는 사이요.', mid: '한 번 쉬었다 말하면 풀리오.', low: '부딪히면 먼저 한 발 물러서는 편이 좋소.' }
+      spouse: { high: '다투어도 밤을 넘기지 않소. 한 사람이 먼저 손을 내미는 사이요.', mid: '한숨 돌리면 풀리오. 화가 가시기 전에 결론 내지 마시오.', low: '말다툼이 길어지면 등 돌리기 쉬우니 먼저 한 박자 쉬시오.' },
+      friend: { high: '의견이 갈려도 금방 풀리는 사이요.', mid: '한 번 쉬었다 말하면 풀리오.', low: '서운해도 말을 아끼지 말고 짧게라도 이유를 말하시오.' },
+      brother: { high: '부딪혀도 금방 돌아서는 사이요. 남는 건 정뿐이오.', mid: '한 번 쉬었다가 말하면 풀리오.', low: '부딪히면 서로 말을 아끼기 쉬우니 먼저 안부라도 건네 보시오.' },
+      sibling_mf: { high: '화해의 때를 아는 사이요. 한 김 식으면 먼저 다가가오.', mid: '한 박자 쉬었다가 먼저 말을 트면 풀리오.', low: '화해 타이밍을 놓치면 서운함이 오래 남으니 그날 안에 털어 보시오.' },
+      sister: { high: '오래오래 정을 지키는 법을 아는 사이요.', mid: '작은 다툼도 고맙다는 말 한 마디면 녹아요.', low: '정이 쌓이기까지 시간이 걸리오. 서두르지 말고 작은 약속부터 지키시오.' }
     }
   };
 
@@ -188,11 +220,35 @@
       '싸우고도 금방 다시 손을 잡는, 정이 깊은 인연의 결이오.',
       '한 사람이 지칠 때 다른 한 사람이 기대어 주는, 등 뒤처럼 든든한 사이요.'
     ],
+    spouse: [
+      '한솥밥을 먹는 두 사람의 기운이 서로를 채워, 밥상머리에 온기가 도는 사이요.',
+      '서로의 부족한 기운을 채워 주어, 한 사람이 기울면 다른 사람이 기대어 주는 사이요.',
+      '살림과 집안의 큰일을 함께 지려는 의리가 기운에 배어 있소.',
+      '다투어도 자리를 뜨지 않는, 정이 깊은 부부의 인연이오.'
+    ],
     friend: [
       '함께 있으면 시간 가는 줄 모르고 웃는, 편한 친구의 결이오.',
       '한 사람이 지칠 때 다른 한 사람이 말없이 곁을 지켜 주는 사이요.',
       '취향이 달라도 서로의 세계를 재미있게 바라봐 주는, 넓어지는 인연이오.',
       '오래 떨어져 있어도 만나면 어제처럼 이어지는, 끈끈한 정이 있소.'
+    ],
+    brother: [
+      '한 핏줄로 태어난 기운이 서로를 북돋아, 어려울 때 먼저 손을 내미는 사이요.',
+      '각자의 자리를 지키면서도 집안의 큰일에는 발을 맞추는 든든한 결이오.',
+      '말은 투박해도 속정은 깊어, 곁에 있으면 마음이 놓이는 사이요.',
+      '멀리 살아도 안부 한 마디면 어릴 적처럼 가까워지는 사이요.'
+    ],
+    sibling_mf: [
+      '남매로 태어난 기운이 현실 감각을 보태, 무슨 일을 벌여도 서로를 챙기는 사이요.',
+      '농담은 과해도 위기 앞에서는 누구보다 먼저 나서는 의리가 있소.',
+      '서로의 부족한 기운을 현실 속에서 채워 주는, 손발이 맞는 남매요.',
+      '티격태격해도 남는 것은 서로를 향한 정뿐인 사이요.'
+    ],
+    sister: [
+      '자매로 태어난 기운이 마음결을 닮아, 말하지 않아도 서로의 속을 읽는 사이요.',
+      '기쁜 일도 슬픈 일도 나눠 이야기하고 싶어지는, 정서가 통하는 사이요.',
+      '각자의 삶을 응원하며 멀리서도 마음으로 이어지는 정이 깊은 결이오.',
+      '오래된 이야기와 최근의 이야기를 나눌 수 있는, 곁이 편한 사이요.'
     ]
   };
   var CAUTION_POOL = {
@@ -202,10 +258,31 @@
       '기대를 크게 걸어 두면 작은 어긋남에도 크게 다치오. 서로의 속도를 맞춰 가시오.',
       '바쁠 때일수록 안부 한 줄이 관계의 온도를 지켜 주오. 연락을 아끼지 마시오.'
     ],
+    spouse: [
+      '부부일수록 당연하다 여기지 말고 고마움을 말로 해야 정이 마르지 않소. 한 달에 한 번은 둘만의 밥상을 차려 보시오.',
+      '살림과 돈의 몫을 한쪽에 몰아 두면 서운함이 쌓이오. 규칙은 함께 정하고 함께 고치시오.',
+      '집안 일과 부모님 사이에서 서로를 탓하기 전에, 같은 편에 서서 생각하시오.',
+      '다툰 날일수록 말이 짧아지니 한 박자 쉬었다가 손을 먼저 내미시오.'
+    ],
     friend: [
       '친할수록 말이 앞서기 쉬우니, 서운한 일은 그날 안에 짧게라도 말해 두어야 하오.',
       '서로의 시간은 다르니 약속과 부탁은 미리 정해 두는 편이 좋소.',
       '가까운 사이일수록 고마움을 표현하면 관계가 더 오래가오. 챙긴 것을 당연히 여기지 마시오.'
+    ],
+    brother: [
+      '어릴 적 서열과 자존심이 어른이 되어서도 남기 쉬우니, 말 한 마디에 힘을 빼 보시오.',
+      '부모님 일과 집안 일을 한쪽만 떠안지 않도록 역할을 글로 정해 두시오.',
+      '서로 다른 길을 살아도 자주 안부를 물어야 정이 마르지 않소.'
+    ],
+    sibling_mf: [
+      '가까운 사이라고 선을 넘는 농담이나 간섭을 삼가야 서운함이 쌓이지 않소.',
+      '돈을 빌리거나 부탁할 일은 말로 그르지 말고 기한과 형식을 분명히 하시오.',
+      '화해 타이밍을 놓치면 서운함이 오래 남으니 한 김 식으면 먼저 말을 트시오.'
+    ],
+    sister: [
+      '서로를 비교하는 마음이 드는 순간 정이 상하니, 각자의 속도와 자리를 인정해 주시오.',
+      '가까운 사이라 말이 짧아지고 고마움을 잊기 쉬우니 표현을 아끼지 마시오.',
+      '서운함은 쌓기 전에 한 번 더 물어보고 풀어 두어야 오래 지키는 법이오.'
     ]
   };
 
@@ -224,6 +301,20 @@
         '쉽게 뜨겁지 않아도 오래 볼 인연이오. 서두르지 말고 서로를 알아 가는 시간을 가지시오.'
       ]
     },
+    spouse: {
+      high: [
+        '두 사람의 기운이 살림처럼 곱게 어울렸소. 서로가 서로에게 의지가 되는 부부요, 오늘도 고맙다는 한 마디를 건네 보시오.',
+        '한솥밥 먹는 사이에 정이 깊이 배었소. 큰일일수록 먼저 같은 편에 서는 부부가 되시오.'
+      ],
+      mid: [
+        '부대끼며 맞춰 가는 사이요. 작은 습관 하나를 함께 정하면 살림이 한결 편안해지오.',
+        '기운이 고만고만하게 흐르오. 서로의 시간을 존중하고 고마움을 말로 하면 정이 더 깊어지오.'
+      ],
+      low: [
+        '생활 리듬이 달라 초반엔 어긋남이 있겠으나, 말로 정하고 양보하는 정성이 부부를 지키오.',
+        '쉽게 뜨겁지 않아도 오래 가는 부부의 결이오. 서로의 속도를 맞춰 가는 시간을 가지시오.'
+      ]
+    },
     friend: {
       high: [
         '두 사람의 기운이 서로를 북돋아 주오. 함께 있으면 좋은 일이 두 배가 되는 사이니, 오늘 한 번 크게 웃어 보시오.',
@@ -231,11 +322,53 @@
       ],
       mid: [
         '편하게 오갈 수 있는 사이요. 작은 약속 하나를 지키면 정이 더 두터워지오.',
-        '기운이 고만고만하게 흐르오. 서로의 영역을 존중하면 오래오래 좋은 동료로 남을 것이오.'
+        '기운이 고만고만하게 흐르오. 서로의 영역을 존중하면 오래오래 좋은 친구로 남을 것이오.'
       ],
       low: [
         '서로 다른 결이라 처음엔 어색할 수 있소. 다름을 배우는 마음으로 한 걸음씩 다가가시오.',
         '가까워지는 데 시간이 걸리는 인연이오. 조급해하지 말고 자주 얼굴을 보는 편이 좋소.'
+      ]
+    },
+    brother: {
+      high: [
+        '한 핏줄의 기운이 서로를 든든하게 받쳐 주오. 어려운 일이 있거든 형제끼리 손을 맞잡으시오.',
+        '자존심을 내려놓고 등을 보여도 되는 사이요. 오늘 한 번 안부를 먼저 건네 보시오.'
+      ],
+      mid: [
+        '자존심 사이에 거리감이 조금 있으나, 말 한 마디면 가까워질 사이요.',
+        '각자의 자리가 다르듯 생각도 다르오. 다름을 인정하면 오래 든든한 형제로 남을 것이오.'
+      ],
+      low: [
+        '어릴 적 서열이 남아 부딪히기 쉬우나, 한 발씩 물러서면 정이 다시 흐르오.',
+        '멀어지기 쉬운 시기이니 작은 안부와 집안 일을 함께 나누는 편이 좋소.'
+      ]
+    },
+    sibling_mf: {
+      high: [
+        '티격태격해도 위기 앞에서는 누구보다 먼저 나서는 남매요. 오늘 한 번 웃으며 연락해 보시오.',
+        '현실 감각이 잘 통하는 사이요. 무슨 일이 있어도 서로를 챙기는 마음을 아끼지 마시오.'
+      ],
+      mid: [
+        '장난과 진담 사이를 오가는 사이요. 선만 지키면 오래 편한 남매로 남을 것이오.',
+        '기운이 고만고만하게 흐르오. 서운한 일은 그날 안에 웃으며 풀어 두시오.'
+      ],
+      low: [
+        '선을 넘는 말에 서운함이 쌓이기 쉬우니, 한 박자 늦춰 말하는 남매가 되시오.',
+        '화해 타이밍을 놓치지 말고 한 김 식으면 먼저 말을 트시오. 남매는 늘 같은 편이오.'
+      ]
+    },
+    sister: {
+      high: [
+        '말하지 않아도 마음이 통하는 자매요. 기쁜 일이 있거든 먼저 이 사람에게 알리시오.',
+        '서로의 삶을 응원하는 정이 깊은 사이요. 오늘 한 번 다정한 이야기를 나누어 보시오.'
+      ],
+      mid: [
+        '이야기는 잘 통하나 비교하는 마음이 들지 않게 조심하면 더 가까워지오.',
+        '기운이 고만고만하게 흐르오. 고맙고 미안한 말을 아끼지 않으면 정이 깊어지오.'
+      ],
+      low: [
+        '각자의 속도가 달라 서운한 일이 있을 수 있으나, 비교하지 않고 곁을 지키면 정이 자라요.',
+        '선을 지키며 한 걸음씩 다가가시오. 자매의 정은 천천히 오래 익는 법이오.'
       ]
     }
   };
@@ -322,7 +455,7 @@
 
   function calc(o) {
     var A = pillarsOf(o.a), B = pillarsOf(o.b);
-    var rel = o.rel === 'friend' ? 'friend' : 'love';
+    var rel = normRel(o.rel);
 
     var stemRel = stemRelation(A.gan, B.gan);
     var branchRel = branchRelation(A.zhi, B.zhi);
@@ -351,9 +484,8 @@
     var metrics = METRIC_DEFS.map(function (d) {
       var v = values[d.key];
       var tier = tierOf(v);
-      var noteObj = METRIC_NOTES[d.key];
-      var note = (d.key === 'chem' || d.key === 'fight') ? noteObj[rel][tier] : noteObj[tier];
-      return { key: d.key, label: d[rel], value: v, tier: tier, note: note, color: d.color };
+      var note = METRIC_NOTES[d.key][rel][tier];
+      return { key: d.key, label: d.labels[rel], value: v, tier: tier, note: note, color: d.color };
     });
 
     /* 잘 맞는 이유 · 부딪히는 포인트 */
@@ -450,6 +582,17 @@
     '</div>';
   }
 
+  function coupleBannerHtml(res) {
+    var href = 'couple.html?' + buildCoupleQuery(res.o);
+    return '<a class="mt-couple-banner reveal" style="--i:4" href="' + esc(href) + '">' +
+      '<span class="mt-couple-banner__seal" aria-hidden="true">戀</span>' +
+      '<span class="mt-couple-banner__body">' +
+        '<b>연인 깊은 궁합</b>' +
+        '<span>결혼운·속궁합·2027 권태기·화해법 깊게 보기 →</span>' +
+      '</span>' +
+    '</a>';
+  }
+
   function buildResultHtml(res) {
     var A = res.A, B = res.B;
     var timeNote = res.timeRel
@@ -481,6 +624,8 @@
           '<span class="mt-score__grade">' + esc(res.grade.name) + '</span>' +
           '<div class="mt-score__gauge" role="img" aria-label="궁합 점수 100점 만점에 ' + res.total + '점"><span class="mt-score__fill" style="--w:' + res.total + '%"></span></div>' +
         '</div>' +
+
+        (res.rel === 'love' ? coupleBannerHtml(res) : '') +
 
         '<h3 class="sec-title reveal" style="--i:4">네 가지 지표<small>指標</small></h3>' +
         '<div class="mt-metrics">' + res.metrics.map(metricHtml).join('') + '</div>' +
@@ -553,7 +698,7 @@
     g.fillText(F.fitText(g, res.aLabel + ' × ' + res.bLabel, pw - 120), cx, py + 106);
     g.fillStyle = '#6a5c44';
     g.font = '600 20px ' + F.FONT_SANS;
-    g.fillText('두 사람의 일주와 오행으로 본 궁합 한 장', cx, py + 142);
+    g.fillText('두 사람의 일주와 오행으로 본 ' + res.relKo, cx, py + 142);
 
     // 점선
     g.strokeStyle = 'rgba(140,108,52,0.35)'; g.lineWidth = 2;
@@ -666,9 +811,7 @@
   /* ============================================================
      URL 쿼리
      ============================================================ */
-  function buildQuery(o) {
-    var p = new URLSearchParams();
-    p.set('rel', o.rel === 'friend' ? 'friend' : 'love');
+  function appendPersons(p, o) {
     function addPerson(pre, x) {
       p.set(pre, x.y + '-' + pad2(x.m) + '-' + pad2(x.d));
       if (x.calendar === 'lunar') { p.set(pre + 'c', 'lunar'); if (x.leap) p.set(pre + 'l', '1'); }
@@ -678,6 +821,17 @@
     }
     addPerson('a', o.a);
     addPerson('b', o.b);
+  }
+  function buildQuery(o) {
+    var p = new URLSearchParams();
+    p.set('rel', normRel(o.rel));
+    appendPersons(p, o);
+    return p.toString();
+  }
+  /* 연인 깊은 궁합(couple.html)과 같은 사람 쿼리 형식(a·b)을 쓴다 */
+  function buildCoupleQuery(o) {
+    var p = new URLSearchParams();
+    appendPersons(p, o);
     return p.toString();
   }
   function readPersonQuery(q, pre) {
@@ -701,14 +855,20 @@
     var q = new URLSearchParams(location.search);
     var a = readPersonQuery(q, 'a'), b = readPersonQuery(q, 'b');
     if (!a || !b) return null;
-    return { rel: q.get('rel') === 'friend' ? 'friend' : 'love', a: a, b: b };
+    return { rel: normRel(q.get('rel')), a: a, b: b };
   }
 
   /* ============================================================
      화면 동작
      ============================================================ */
   var state = { res: null, o: null, shareUrl: '' };
-  var HERO_LINE = '두 사람의 생년월일을 알려주시오. 일주와 오행, 합과 충을 맞대어 궁합을 한 장으로 읽어 드리겠소.';
+  var HERO_LINE = '두 사람의 생년월일을 알려주시오. 연인·부부·우정·형제·남매·자매, 여섯 관계의 궁합을 일주와 오행, 합과 충으로 한 장에 읽어 드리겠소.';
+
+  function setRelUI(rel) {
+    var k = normRel(rel);
+    var els = document.querySelectorAll('input[name="mt-rel"]');
+    for (var i = 0; i < els.length; i++) els[i].checked = (els[i].value === k);
+  }
 
   function showErr(msg) {
     var el = document.getElementById('mt-form-error');
@@ -765,6 +925,7 @@
   function showResult(res, o, scroll) {
     state.res = res; state.o = o;
     state.shareUrl = location.origin + location.pathname + '?' + buildQuery(o);
+    setRelUI(res.rel);
 
     var resultEl = document.getElementById('mt-result');
     resultEl.innerHTML = buildResultHtml(res);
@@ -795,8 +956,8 @@
       var cv;
       try { cv = renderCard(res); }
       catch (e) { F.toast('카드를 만들지 못했어요. 다시 한 번 눌러주세요.'); return; }
-      var filename = 'saju-han-jang_match_' + F.dateStamp() + '.png';
-      F.saveCanvas(cv, filename, '둘이 궁합 — 사주 한 장', '둘이 궁합 · 사주 한 장', btnCard);
+      var filename = 'saju-han-jang_match_' + res.rel + '_' + F.dateStamp() + '.png';
+      F.saveCanvas(cv, filename, res.relKo + ' — 사주 한 장', res.relKo + ' · 사주 한 장', btnCard);
     });
     if (btnAgain) btnAgain.addEventListener('click', function () {
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
@@ -860,6 +1021,12 @@
     window.addEventListener('scroll', upd, { passive: true });
     upd();
 
+    /* ?rel=spouse 처럼 관계만 담겨 온 주소면 해당 관계 칩을 바로 골라 둔다 */
+    try {
+      var relParam = new URLSearchParams(location.search).get('rel');
+      if (relParam !== null) setRelUI(relParam);
+    } catch (e) {}
+
     var q = readQuery();
     if (q) {
       var err0 = validateInput(q);
@@ -875,7 +1042,10 @@
   }
 
   window.SajuMatch = {
-    calc: calc, validate: validateInput, buildQuery: buildQuery, readQuery: readQuery,
+    calc: calc, validate: validateInput, buildQuery: buildQuery, buildCoupleQuery: buildCoupleQuery, readQuery: readQuery,
+    normRel: normRel, REL_KEYS: REL_KEYS, REL_KO: REL_KO,
+    buildResultHtml: buildResultHtml, coupleBannerHtml: coupleBannerHtml,
+    METRIC_NOTES: METRIC_NOTES, MASCOT_LINES: MASCOT_LINES, REASON_POOL: REASON_POOL, CAUTION_POOL: CAUTION_POOL, GRADE_TABLE: GRADE_TABLE,
     renderCard: renderCard, stemRelation: stemRelation, branchRelation: branchRelation, elRelation: elRelation,
     pillarsOf: pillarsOf, gradeOf: gradeOf, GAN_HAP: GAN_HAP, GAN_CHUNG: GAN_CHUNG, YUKHAP: YUKHAP,
     CHUNG: CHUNG, SAMHAP: SAMHAP, METRIC_DEFS: METRIC_DEFS,
