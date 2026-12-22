@@ -1,0 +1,249 @@
+/* ============================================================
+   사주 한 장 — 서양 출생 차트 (astro.html)
+   styles.css · newyear.css(말풍선·아가씨) 위에 얹는 추가 스타일
+   조선풍 밤·금테·한지 톤 유지 + 별자리 원형 휠(dark night disc)
+   ============================================================ */
+
+body.page-astro .scrim { opacity: .58; }
+body.page-astro.is-scrolled .scrim { opacity: 1; }
+body.page-astro .topbar__brand { white-space: nowrap; flex: none; }
+body.page-astro .topbar__links { display: flex; align-items: center; gap: 6px; }
+body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
+
+.astro-main { padding-top: 70px; padding-bottom: 18px; }
+.astro-pick, .astro-result-section { width: 100%; max-width: 560px; }
+.astro-pick { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+/* ---------- 히어로 ---------- */
+.astro-hero { width: 100%; text-align: center; padding: 10px 4px 0; }
+.astro-title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 9.6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: .04em;
+  color: #fbf5e6;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, .65), 0 0 36px rgba(216, 177, 95, .22);
+  word-break: keep-all;
+}
+.astro-points {
+  list-style: none;
+  margin: 14px auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 460px;
+}
+.astro-points li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 177, 95, .32);
+  background: rgba(8, 13, 36, .58);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: rgba(251, 245, 230, .93);
+  white-space: nowrap;
+}
+
+/* ---------- 입력 ---------- */
+.astro-form { max-width: 520px; margin: 0 auto; padding: 17px 15px 15px; text-align: left; }
+.astro-form .field__label { margin-bottom: 6px; }
+.astro-form .input { font-family: inherit; }
+.astro-select {
+  display: block;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%236a5c44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.astro-field { margin-bottom: 12px; }
+.astro-field:last-of-type { margin-bottom: 0; }
+
+.astro-time-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.astro-time-row .input { flex: 1 1 132px; min-width: 0; }
+.astro-time-row.is-off .input { opacity: .45; }
+.astro-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.astro-check input { width: 20px; height: 20px; accent-color: var(--red-2); margin: 0; }
+
+.astro-two { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: end; }
+.astro-two .astro-check { min-height: 50px; padding: 0 2px; font-size: .8rem; }
+
+.astro-form .btn--big { margin-top: 14px; }
+.astro-privacy {
+  margin: 10px 0 0;
+  font-size: .74rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-align: center;
+  word-break: keep-all;
+}
+.astro-privacy::before { content: "🔒 "; }
+.astro-form .help.is-error { color: var(--red-2); font-weight: 700; }
+
+/* ---------- 결과 두루마리 ---------- */
+.astro-result-section { display: flex; justify-content: center; }
+.astro-result { max-width: 520px; }
+.astro-result .scroll__paper { padding: 26px 16px 22px; }
+.astro-result .scroll__rod { margin-left: 0; margin-right: 0; }
+.astro-when { margin: 6px 0 0; font-size: .82rem; font-weight: 700; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+
+/* ---------- 세 가지 핵심 (태양·달·상승궁) ---------- */
+.astro-core { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.astro-core__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 12px 11px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(120, 95, 45, .28);
+  border-left: 4px solid var(--el, #b07a3c);
+  background: linear-gradient(180deg, rgba(255, 253, 246, .94), rgba(240, 230, 205, .58));
+  box-shadow: 0 8px 16px -12px rgba(60, 40, 10, .5);
+}
+.astro-core__ico {
+  flex: none;
+  width: 46px; height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffd66e;
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1;
+  background: radial-gradient(circle at 34% 28%, #2a3f86 0%, #101b46 62%, #070d26 100%);
+  border: 1.6px solid rgba(216, 177, 95, .85);
+  box-shadow: 0 6px 14px -8px rgba(7, 13, 38, .9), inset 0 0 10px rgba(216, 177, 95, .18);
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", var(--font-sans);
+}
+.astro-core__card--moon .astro-core__ico { color: #cfe3ff; }
+.astro-core__card--asc .astro-core__ico { font-family: var(--font-sans); font-size: .74rem; font-weight: 800; letter-spacing: .02em; color: #f0d48a; }
+.astro-core__card--asc.is-unknown { border-left-style: dashed; border-left-color: rgba(120, 95, 45, .45); background: rgba(240, 230, 205, .5); }
+.astro-core__card--asc.is-unknown .astro-core__ico { border-style: dashed; color: rgba(240, 212, 138, .7); }
+.astro-core__body { flex: 1; min-width: 0; }
+.astro-core__label { margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .05em; color: var(--red); }
+.astro-core__label span { margin-left: 3px; font-weight: 700; color: var(--ink-3); letter-spacing: 0; }
+.astro-core__name { margin: 2px 0 0; font-family: var(--font-serif); font-size: 1.18rem; font-weight: 800; letter-spacing: .02em; color: #2a2113; }
+.astro-core__name small { margin-left: 4px; font-family: var(--font-sans); font-size: .7rem; font-weight: 700; color: var(--gold-deep); letter-spacing: .02em; }
+.astro-core__tag { margin: 2px 0 0; font-family: var(--font-serif); font-size: .8rem; font-weight: 700; color: var(--gold-deep); }
+.astro-core__text { margin: 4px 0 0; font-size: .88rem; line-height: 1.75; color: #2b2317; word-break: keep-all; }
+.astro-core__warn { margin: 5px 0 0; padding: 6px 8px; border-radius: 9px; background: rgba(185, 58, 43, .08); border: 1px dashed rgba(185, 58, 43, .35); font-size: .74rem; line-height: 1.55; color: #7c2f23; word-break: keep-all; }
+
+/* ---------- 출생 차트 원 ---------- */
+.astro-wheel {
+  width: 100%;
+  max-width: 366px;
+  margin: 2px auto 6px;
+  padding: 8px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(120, 95, 45, .4);
+  background: radial-gradient(120% 100% at 50% 0%, #1b2d66 0%, #0c1539 58%, #070d26 100%);
+  box-shadow: 0 18px 34px -18px rgba(7, 13, 38, .95), inset 0 1px 0 rgba(255, 240, 200, .14);
+  box-sizing: border-box;
+}
+.astro-svg { display: block; width: 100%; height: auto; }
+.astro-wheel__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0 0 4px;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.astro-wheel__legend i { font-style: normal; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.astro-wheel__legend i::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--c, #d8b15f);
+  box-shadow: 0 0 0 1.5px rgba(120, 95, 45, .35);
+}
+
+/* ---------- 개인 행성 3종 ---------- */
+.astro-planets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.astro-planet {
+  padding: 11px 12px 11px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(120, 95, 45, .28);
+  background: linear-gradient(180deg, rgba(255, 253, 246, .94), rgba(240, 230, 205, .55));
+  box-shadow: 0 8px 16px -13px rgba(60, 40, 10, .5);
+}
+.astro-planet__head { display: flex; align-items: center; gap: 9px; }
+.astro-planet__ico {
+  flex: none;
+  width: 34px; height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #2a3f86 0%, #101b46 62%, #070d26 100%);
+  border: 1.4px solid rgba(216, 177, 95, .8);
+  color: #e8c87e;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", var(--font-sans);
+}
+.astro-planet__title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.astro-planet__ko { font-size: .72rem; font-weight: 800; letter-spacing: .04em; color: var(--ink-3); }
+.astro-planet__ko small { margin-left: 2px; font-weight: 700; color: var(--gold-deep); }
+.astro-planet__title b { font-family: var(--font-serif); font-size: 1.06rem; font-weight: 800; color: #2a2113; letter-spacing: .02em; }
+.astro-planet__title em { font-style: normal; font-family: var(--font-sans); font-size: .72rem; font-weight: 700; color: var(--gold-deep); }
+.astro-planet__sym {
+  flex: none;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", var(--font-sans);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--el, #b07a3c);
+}
+.astro-planet p { margin: 6px 0 0; font-size: .88rem; line-height: 1.75; color: #2b2317; word-break: keep-all; }
+
+/* ---------- 4원소 균형 ---------- */
+.astro-elems {
+  padding: 13px 12px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(120, 95, 45, .28);
+  background: linear-gradient(180deg, rgba(255, 253, 246, .94), rgba(240, 230, 205, .55));
+  box-shadow: 0 8px 16px -13px rgba(60, 40, 10, .5);
+}
+.astro-el__list { display: flex; flex-direction: column; gap: 7px; }
+.astro-el { display: grid; grid-template-columns: 54px minmax(0, 1fr) 58px; align-items: center; gap: 8px; }
+.astro-el__name { font-size: .82rem; font-weight: 800; color: #2a2113; white-space: nowrap; }
+.astro-el__name small { font-family: var(--font-serif); font-size: .72rem; font-weight: 700; color: var(--gold-deep); }
+.astro-el__bar { display: block; height: 10px; border-radius: 999px; background: rgba(120, 95, 45, .14); overflow: hidden; }
+.astro-el__bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--el), rgba(255, 255, 255, .45)); box-shadow: 0 0 0 1px rgba(120, 95, 45, .18) inset; }
+.astro-el__num { font-size: .7rem; font-weight: 700; text-align: right; color: var(--ink-3); white-space: nowrap; }
+.astro-el__line { margin: 11px 0 0; font-size: .89rem; line-height: 1.78; color: #2b2317; word-break: keep-all; }
+.astro-el__zero { margin: 6px 0 0; font-size: .84rem; line-height: 1.65; color: #5a4726; word-break: keep-all; }
+.astro-el__note { margin: 8px 0 0; font-size: .73rem; line-height: 1.6; color: var(--ink-3); word-break: keep-all; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 360px) {
+  .astro-hero .ny-speech p { font-size: .9rem; }
+  .astro-form { padding: 15px 12px 13px; }
+  .astro-two { grid-template-columns: 1fr; }
+  .astro-two .astro-check { min-height: 32px; }
+  .astro-core__name { font-size: 1.08rem; }
+  .astro-core__text, .astro-planet p, .astro-el__line { font-size: .84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-form .btn, .astro-core__card { transition: none !important; }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>서양 출생 차트 — 생년월일시로 보는 나탈 차트 | 사주 한 장</title>
+<meta name="description" content="생년월일시와 출생지로 태양궁·달궁·상승궁과 수성·금성·화성의 별자리를 브라우저 안에서 직접 계산해 한 장으로 읽어 드립니다. 출생 차트 원과 4원소 균형까지. 무료, 로그인 없음, 오락·참고용.">
+<meta name="theme-color" content="#0a1230">
+<meta property="og:title" content="서양 출생 차트 — 생년월일시로 보는 나탈 차트 | 사주 한 장">
+<meta property="og:description" content="태어난 날과 시각, 태어난 곳만 알려주시오. 밤하늘의 별을 펼쳐 서양 출생 차트를 그려 드리겠소.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="newyear.css?v=20261223-i18n1">
+<link rel="stylesheet" href="astro.css?v=20261223-1">
+<link rel="stylesheet" href="funnel.css?v=20261223-1">
+<!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄. 생년월일·출생지·차트 값은 보내지 않음 -->
+<script async src="analytics.js?v=20261221-2"></script>
+</head>
+<body class="page-astro">
+<a class="skip-link" href="#astro-main">서양 출생 차트 본문으로 건너뛰기</a>
+
+<nav class="topbar" aria-label="상단 메뉴">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
+  <span class="topbar__links">
+    <a class="topbar__link" href="zodiac.html">별자리 오늘</a>
+    <a class="topbar__link" href="more.html">운세 모음</a>
+  </span>
+</nav>
+
+<div class="sky-fallback" aria-hidden="true">
+  <div class="sky-fallback__orb"><div class="sky-fallback__ring"></div><div class="sky-fallback__moon"></div></div>
+  <svg class="sky-fallback__mountains" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 260 C90 190 150 220 220 170 C290 120 330 165 400 120 C470 80 520 150 590 130 C660 110 730 180 800 150 L800 420 L0 420 Z" fill="#1d2c60" opacity=".85"/>
+    <path d="M0 310 C100 250 160 285 250 230 C330 180 390 250 470 210 C560 165 640 240 720 215 C760 205 785 220 800 215 L800 420 L0 420 Z" fill="#121c46"/>
+    <path d="M0 365 C120 320 210 355 320 315 C420 280 500 340 600 320 C690 305 760 340 800 330 L800 420 L0 420 Z" fill="#080e28"/>
+  </svg>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+
+<main id="astro-main" class="astro-main">
+  <!-- ================= 입력 ================= -->
+  <section id="astro-pick" class="astro-pick" aria-label="출생 정보 입력">
+    <header class="astro-hero">
+      <p class="ny-eyebrow">사주 한 장 · 서양 출생 차트</p>
+      <div class="ny-hero__lady">
+        <div class="ny-speech ny-speech--hero" id="astro-speech">
+          <span class="ny-speech__name">달이</span>
+          <p id="astro-hero-line">태어난 날과 시각, 그리고 태어난 곳만 알려주시오. 밤하늘의 별을 펼쳐, 그대의 서양 출생 차트를 그려 드리겠소.</p>
+        </div>
+        <div class="mascot mascot--ny-hero" aria-hidden="true"><!-- 조선 아가씨: mascot.js가 그림 3프레임을 채워요 --></div>
+      </div>
+      <h1 class="astro-title">서양 출생 차트</h1>
+      <p class="ny-lede">생년월일시와 출생지로 태양궁·달궁·상승궁, 그리고 수성·금성·화성의 별자리를<br>브라우저 안에서 직접 계산해 한 장으로 펼쳐 드리오.</p>
+      <ul class="astro-points" aria-label="서양 출생 차트에 담기는 것">
+        <li>태양궁·달궁·상승궁</li>
+        <li>수성·금성·화성</li>
+        <li>출생 차트 원</li>
+        <li>4원소 균형</li>
+        <li>동양 사주와 비교</li>
+      </ul>
+    </header>
+
+    <form id="astro-form" class="panel astro-form" novalidate autocomplete="off" aria-label="출생 정보 입력">
+      <div class="astro-field">
+        <label class="field__label" for="astro-date">생년월일 <span class="opt">양력</span></label>
+        <input class="input input--date" id="astro-date" name="birthdate" type="date" min="1900-01-01" max="2100-12-31" aria-label="태어난 날 양력">
+      </div>
+
+      <div class="astro-field">
+        <label class="field__label" for="astro-time">태어난 시각</label>
+        <div class="astro-time-row">
+          <input class="input" id="astro-time" name="birthtime" type="time" value="12:00" aria-label="태어난 시각">
+          <label class="astro-check" for="astro-unknown"><input type="checkbox" id="astro-unknown" name="unknown"> 시간을 몰라요</label>
+        </div>
+      </div>
+
+      <div class="astro-field">
+        <label class="field__label" for="astro-city">출생지</label>
+        <select class="input astro-select" id="astro-city" name="city" aria-label="출생지"><!-- astro.js가 채워요 --></select>
+      </div>
+
+      <div class="astro-field astro-two">
+        <div>
+          <label class="field__label" for="astro-tz">시간대</label>
+          <select class="input astro-select" id="astro-tz" name="tz" aria-label="출생지 시간대"><!-- astro.js가 채워요 --></select>
+        </div>
+        <label class="astro-check" for="astro-dst"><input type="checkbox" id="astro-dst" name="dst"> 서머타임(DST)이었어요</label>
+      </div>
+
+      <button class="btn btn--primary btn--big" type="submit" id="astro-go">내 출생 차트 보기</button>
+      <p class="help" id="astro-help" role="status" aria-live="polite">양력 생년월일을 골라 주시오. 시각을 넣으면 상승궁까지 계산하오.</p>
+      <p class="astro-privacy">입력한 값은 이 브라우저 안에서만 계산되고 어디에도 보내지 않소.</p>
+    </form>
+
+    <noscript><p class="noscript">출생 차트를 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="astro-result-section" class="astro-result-section" hidden aria-live="polite" aria-label="서양 출생 차트 결과">
+    <div id="astro-result" class="result astro-result"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__disclaimer">이 풀이는 전통 점성술에 기반한 오락·참고용이에요. 의료·투자·법률 같은 중요한 결정의 근거가 아니에요.</p>
+  <p class="site-footer__meta">천문 위치는 브라우저 안에서 간이 계산 · 방문 통계 Google Analytics · 입력값은 브라우저 안에서만 계산 · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="feedback.html">의견 보내기</a></p>
+</footer>
+
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p class="noscript">사주 한 장은 자바스크립트로 계산해요. 브라우저에서 자바스크립트를 켜주세요.</p>
+</noscript>
+
+<script src="fortune-common.js" defer></script>
+<script src="mascot.js" defer></script>
+<script src="funnel.js?v=20261223-2" defer></script>
+<script src="astro.js?v=20261223-1" defer></script>
+</body>
+</html>

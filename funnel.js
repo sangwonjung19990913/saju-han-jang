@@ -19,6 +19,7 @@
     match:    { href: 'match.html',    title: '둘이 궁합',       sub: '연인·부부·우정 여섯 관계 →' },
     tarot:    { href: 'tarot.html',    title: '조선 타로 한 장', sub: '카드 한 장 뒤집어 보기 →' },
     zodiac:   { href: 'zodiac.html',   title: '별자리 오늘',     sub: '12별자리 오늘의 운세 →' },
+    astro:    { href: 'astro.html',    title: '서양 출생 차트',  sub: '생년월일시로 보는 태양·달·상승궁 →' },
     today:    { href: 'today.html',    title: '오늘의 흐름',     sub: '오늘 일진과 내 일주 →' },
     pastlife: { href: 'pastlife.html', title: '전생의 나',       sub: '조선 전생 보기 →' },
     couple:   { href: 'couple.html',   title: '연인 깊은 궁합',  sub: '결혼운·권태기·화해법 →' },
@@ -74,7 +75,12 @@
     },
     zodiac: {
       copy: '서양 별자리랑 동양 사주, 같이 보면 더 재밌어요',
-      cards: ['today', 'newyear', 'gwansang']
+      cards: ['astro', 'newyear', 'gwansang']
+    },
+    astro: {
+      copy: '서양 차트로 본 나, 동양 사주랑 비교해 볼까?',
+      cta: { to: 'newyear', label: '2027 신년사주 무료 보기 →' },
+      cards: ['saju', 'gwansang', 'zodiac']
     },
     daeun: {
       copy: '10년 큰 물줄기 속, 바로 다가오는 2027년은?',
