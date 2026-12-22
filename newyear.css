@@ -965,7 +965,7 @@ body.ny-modal-open { overflow: hidden; }
   box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(40, 25, 70, .9);
 }
 
-/* ---------- 홈: 재미로 보는 운세 4장 (둘이 궁합 · 연인 깊은 궁합 · 전생의 나 · 조선 타로) ---------- */
+/* ---------- 홈: 재미로 보는 운세 5장 (둘이 궁합 · 연인 깊은 궁합 · 전생의 나 · 조선 타로 · 조선 관상) ---------- */
 .fun-hub { width: 100%; max-width: 560px; text-align: center; }
 .fun-grid { display: grid; gap: 9px; text-align: left; }
 .fun-card {
@@ -1020,6 +1020,10 @@ body.ny-modal-open { overflow: hidden; }
 .fun-card__seal--couple {
   background: linear-gradient(180deg, #c14874, #7c2349);
   box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(90, 20, 45, .9);
+}
+.fun-card__seal--gwan {
+  background: linear-gradient(180deg, #8a6420, #5f4314);
+  box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(40, 25, 5, .9);
 }
 .fun-card__body { display: flex; flex-direction: column; min-width: 0; }
 .fun-card__title {
