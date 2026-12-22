@@ -831,7 +831,7 @@
       who: (core.name ? core.name + ' 님' : '나') + '의 사업운',
       label: core.name ? core.name + ' 님' : '나',
       dateLine: '일주 ' + core.dayGan + core.dayZhi + '(' + core.dayGzKo + ') · 일간 ' + core.dayGan + '(' + core.dayKo + ') ' + core.dayEl +
-        ' · 2027 정미년(丁未) 기준'
+        ' · 2027 정미년(丁未)'
     };
 
     res.metrics = buildMetrics(res);
@@ -1138,9 +1138,10 @@
       g.fillStyle = '#2a2113';
       g.font = '800 30px ' + F.FONT_SERIF;
       g.fillText(m.label, bx + 18, by + 30);
+      var lw = g.measureText(m.label).width;
       g.fillStyle = '#2f9587';
       g.font = '800 22px ' + F.FONT_SANS;
-      g.fillText(m.gz + '(' + m.ko + ')', bx + 74, by + 32);
+      g.fillText(m.gz + '(' + m.ko + ')', bx + 18 + lw + 10, by + 32);
       g.fillStyle = '#43392a';
       g.font = '700 19px ' + F.FONT_SANS;
       var lines = F.wrapLines(g, m.goodTop, bw - 36, 2);

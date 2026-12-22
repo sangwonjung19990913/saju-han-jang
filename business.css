@@ -27,6 +27,7 @@ body.page-business.is-scrolled .scrim { opacity: 1; }
 .bz-result .scroll__paper { padding: 26px 16px 22px; }
 .bz-result .scroll__rod { margin-left: 0; margin-right: 0; }
 .bz-result .result__actions .btn { text-decoration: none; }
+.bz-result .mt-date { word-break: keep-all; }
 
 /* ---------- 사업 체질 ---------- */
 .bz-constitution {
