@@ -355,7 +355,7 @@
         gan: g, zhi: z, gz: g + z, ko: GAN_KO[g] + ZHI_KO[z],
         ganEl: GAN_WX[g], zhiEl: ZHI_WX[z],
         start: st.toYmd(), end: en.toYmd(),
-        rangeLabel: st.getMonth() + '월 ' + st.getDay() + '일~' + en.getMonth() + '월 ' + en.getDay() + '일'
+        rangeLabel: st.getMonth() + '월 ' + st.getDay() + '일~' + (i === 11 ? en.getYear() + '년 ' : '') + en.getMonth() + '월 ' + en.getDay() + '일'
       });
     }
     MONTH_CACHE[ck] = months;
@@ -388,6 +388,17 @@
     same: { good: '', bad: '' }
   };
 
+  /* 신호 묶음에서 같은 까닭(key)은 한 번만 — 두 해의 문장을 두 개까지 이어 붙인다 */
+  function joinTop(list, n) {
+    var seen = {}, out = [];
+    for (var i = 0; i < list.length && out.length < n; i++) {
+      var it = list[i];
+      if (!it || !it.text || seen[it.key]) continue;
+      seen[it.key] = 1; out.push(it.text);
+    }
+    return out.join(' · ');
+  }
+
   /* 한 달의 사업 월운 점수 — 월건 간지 × 내 일주(일간·일지)의 십신·합충·용신 */
   function monthScore(m, res) {
     var dayGan = res.dayGan, dayZhi = res.dayZhi;
@@ -397,13 +408,13 @@
     var pos = [], neg = [];
     if (gGan) {
       w += SS_TX[gGan].w;
-      if (SS_TX[gGan].w > 0) pos.push({ w: SS_TX[gGan].w, text: SS_TX[gGan].good });
-      else neg.push({ w: SS_TX[gGan].w, text: SS_TX[gGan].bad });
+      if (SS_TX[gGan].w > 0) pos.push({ w: SS_TX[gGan].w, key: 'ss:' + gGan, text: SS_TX[gGan].good });
+      else neg.push({ w: SS_TX[gGan].w, key: 'ss:' + gGan, text: SS_TX[gGan].bad });
     }
     if (gZhi) {
       w += SS_TX[gZhi].w * 0.8;
-      if (SS_TX[gZhi].w > 0) pos.push({ w: SS_TX[gZhi].w * 0.8, text: SS_TX[gZhi].good.replace('천간', '지지') });
-      else neg.push({ w: SS_TX[gZhi].w * 0.8, text: SS_TX[gZhi].bad.replace('천간', '지지') });
+      if (SS_TX[gZhi].w > 0) pos.push({ w: SS_TX[gZhi].w * 0.8, key: 'ss:' + gZhi, text: SS_TX[gZhi].good.replace('천간', '지지') });
+      else neg.push({ w: SS_TX[gZhi].w * 0.8, key: 'ss:' + gZhi, text: SS_TX[gZhi].bad.replace('천간', '지지') });
     }
     /* 일지와 월지의 합충 */
     var rels = branchRelationsAll(dayZhi, m.zhi);
@@ -413,27 +424,37 @@
       var tx = BR_TX[r.type];
       if (!tx) return;
       w += r.w;
-      if (r.w > 0) pos.push({ w: r.w, text: tx.good });
-      else if (r.w < 0) neg.push({ w: r.w, text: tx.bad });
+      if (r.w > 0 && tx.good) pos.push({ w: r.w, key: 'br:' + r.type, text: tx.good });
+      else if (r.w < 0 && tx.bad) neg.push({ w: r.w, key: 'br:' + r.type, text: tx.bad });
     });
     /* 일간과 월간의 합충 */
     var sr = stemRel(dayGan, m.gan);
     var stx = GANREL_TX[sr.type];
     if (stx) {
       w += sr.w;
-      if (sr.w > 0 && stx.good) pos.push({ w: sr.w, text: stx.good });
-      if (sr.w < 0 && stx.bad) neg.push({ w: sr.w, text: stx.bad });
+      if (sr.w > 0 && stx.good) pos.push({ w: sr.w, key: 'gr:' + sr.type, text: stx.good });
+      if (sr.w < 0 && stx.bad) neg.push({ w: sr.w, key: 'gr:' + sr.type, text: stx.bad });
     }
-    /* 용신·기신 오행 */
+    /* 용신·기신 오행 (천간·지지가 같은 기운이면 한 번만) */
     var ganFav = !!res.favMap[m.ganEl], zhiFav = !!res.favMap[m.zhiEl];
     var ganUnfav = !!res.unfavMap[m.ganEl], zhiUnfav = !!res.unfavMap[m.zhiEl];
-    if (ganFav) { w += 1.2; pos.push({ w: 1.2, text: '용신 ' + elLabel(m.ganEl) + ' 기운이 천간에 받쳐 주는 달' }); }
-    if (zhiFav) { w += 1.4; pos.push({ w: 1.4, text: '용신 ' + elLabel(m.zhiEl) + ' 기운이 지지에 받쳐 주는 달' }); }
-    if (ganUnfav) { w -= 0.6; neg.push({ w: -0.6, text: '기운을 누르는 ' + elLabel(m.ganEl) + ' 기운이 천간에 들어온 달' }); }
-    if (zhiUnfav) { w -= 0.8; neg.push({ w: -0.8, text: '기운을 누르는 ' + elLabel(m.zhiEl) + ' 기운이 지지에 들어온 달' }); }
+    if (ganFav) w += 1.2;
+    if (zhiFav) w += 1.4;
+    if (ganFav || zhiFav) {
+      var favEl = zhiFav ? m.zhiEl : m.ganEl;
+      pos.push({ w: (ganFav ? 1.2 : 0) + (zhiFav ? 1.4 : 0), key: 'fav:' + favEl, text: '용신 ' + elLabel(favEl) + ' 기운이 ' + (zhiFav ? '지지' : '천간') + '에 받쳐 주는 달' });
+    }
+    if (ganUnfav) w -= 0.6;
+    if (zhiUnfav) w -= 0.8;
+    if (ganUnfav || zhiUnfav) {
+      var unfEl = zhiUnfav ? m.zhiEl : m.ganEl;
+      neg.push({ w: -(ganUnfav ? 0.6 : 0) - (zhiUnfav ? 0.8 : 0), key: 'unfav:' + unfEl, text: '기운을 누르는 ' + elLabel(unfEl) + ' 기운이 ' + (zhiUnfav ? '지지' : '천간') + '에 들어온 달' });
+    }
 
     pos.sort(function (a, b) { return b.w - a.w; });
     neg.sort(function (a, b) { return a.w - b.w; });
+    var goodText = joinTop(pos, 2) || '무난하게 흘러가는 달';
+    var badText = joinTop(neg, 2) || '특별히 조심할 기운은 적은 달';
 
     return {
       idx: m.idx, label: m.label, gz: m.gz, ko: m.ko, gan: m.gan, zhi: m.zhi,
@@ -442,10 +463,9 @@
       mainRel: main.type,
       score: Math.round(w * 100) / 100,
       pos: pos, neg: neg,
-      goodText: pos.length ? pos.slice(0, 2).map(function (x) { return x.text; }).join(' · ') : '무난하게 흘러가는 달',
-      badText: neg.length ? neg.slice(0, 2).map(function (x) { return x.text; }).join(' · ') : '특별히 조심할 기운은 적은 달',
-      goodTop: pos.length ? pos[0].text : '무난하게 흘러가는 달',
-      badTop: neg.length ? neg[0].text : '특별히 조심할 기운은 적은 달',
+      goodText: goodText, badText: badText,
+      goodTop: pos.length ? joinTop(pos, 1) : '무난하게 흘러가는 달',
+      badTop: neg.length ? joinTop(neg, 1) : '특별히 조심할 기운은 적은 달',
       tier: 'mid'
     };
   }
@@ -478,15 +498,16 @@
   };
   function yearRelLine(type, dayZhi) {
     var dz = dayZhi + '(' + ZHI_ANIMAL[dayZhi] + ')';
+    var wa = josa(ZHI_ANIMAL[dayZhi], '와', '과');
     switch (type) {
-      case 'chung': return '정미년 지지 미(未)가 내 일지 ' + dz + '와 충(沖)이 걸려 옮기거나 바꾸는 일이 생기기 쉬우니, 큰 결정은 문서와 숫자로 확인하시오.';
-      case 'yukhap': return '정미년 지지 미(未)가 내 일지 ' + dz + '와 육합(六合)이 걸려 사람과 일이 잘 맞아떨어지는 해요.';
-      case 'samhap': return '정미년 지지 미(未)가 내 일지 ' + dz + '와 삼합(三合)의 한 식구라 같은 결의 사람과 일이 모이오.';
-      case 'hyung': return '정미년 지지 미(未)가 내 일지 ' + dz + '와 형(刑)이 걸려 가까운 사람과 부딪히기 쉬우니 말을 고르시오.';
-      case 'pa': return '정미년 지지 미(未)가 내 일지 ' + dz + '와 파(破)가 걸려 예상 밖 지출이 생기니 예비비를 두시오.';
-      case 'hae': return '정미년 지지 미(未)가 내 일지 ' + dz + '와 해(害)가 걸려 은근한 오해가 생기기 쉬우니 확인하는 말을 먼저 하시오.';
+      case 'chung': return '정미년 지지 미(未)가 내 일지 ' + dz + wa + ' 충(沖)이 걸려 옮기거나 바꾸는 일이 생기기 쉬우니, 큰 결정은 문서와 숫자로 확인하시오.';
+      case 'yukhap': return '정미년 지지 미(未)가 내 일지 ' + dz + wa + ' 육합(六合)이 걸려 사람과 일이 잘 맞아떨어지는 해요.';
+      case 'samhap': return '정미년 지지 미(未)가 내 일지 ' + dz + wa + ' 삼합(三合)의 한 식구라 같은 결의 사람과 일이 모이오.';
+      case 'hyung': return '정미년 지지 미(未)가 내 일지 ' + dz + wa + ' 형(刑)이 걸려 가까운 사람과 부딪히기 쉬우니 말을 고르시오.';
+      case 'pa': return '정미년 지지 미(未)가 내 일지 ' + dz + wa + ' 파(破)가 걸려 예상 밖 지출이 생기니 예비비를 두시오.';
+      case 'hae': return '정미년 지지 미(未)가 내 일지 ' + dz + wa + ' 해(害)가 걸려 은근한 오해가 생기기 쉬우니 확인하는 말을 먼저 하시오.';
       case 'same': return '정미년 지지 미(未)는 내 일지와 같은 未라 편하나, 경쟁과 지출이 겹치기 쉬우니 차분히 가시오.';
-      default: return '정미년 지지 미(未)는 내 일지 ' + dz + '와 담백한 결이라 무리 없이 흘러가는 해요.';
+      default: return '정미년 지지 미(未)는 내 일지 ' + dz + wa + ' 담백한 결이라 무리 없이 흘러가는 해요.';
     }
   }
   function buildYear2027(res) {
@@ -496,7 +517,7 @@
     var rels = branchRelationsAll(res.dayZhi, yp.zhi);
     var main = branchMain(rels);
     var text = '2027 정미년(丁未)은 일간 ' + res.dayGan + '(' + res.dayEl + ')에게 ' +
-      (SHISHEN_KO[ss] || '') + '(' + (GROUP_HANJA[group] || '') + ')이 드는 해요. ' +
+      (SHISHEN_KO[ss] || '') + '(' + group + ')이 드는 해요. ' +
       (YEAR_GROUP_LINE[group] || '') + ' ' + yearRelLine(main.type, res.dayZhi);
     return { gz: yp.gz, ko: yp.ko, gan: yp.gan, zhi: yp.zhi, ss: ss, ssKo: SHISHEN_KO[ss] || '', group: group, mainRel: main.type, text: text };
   }
