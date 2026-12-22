@@ -800,7 +800,7 @@
     var term = termText(mo.term);
     var ssName = T('ny.ssname.' + mo.ss, SHISHEN_KO[mo.ss] || '');
     var ssHn = SHISHEN_HANJA[mo.ss] || '';
-    var ssDisp = (ssName === ssHn) ? ssName : (ssName + (L() === 'en' ? ' (' : '(') + ssHn + ')');
+    var ssDisp = (L() !== 'ko' && L() !== 'en') ? ssName : ((ssName === ssHn) ? ssName : (ssName + (L() === 'en' ? ' (' : '(') + ssHn + ')'));
     var ssGroup = T('ny.ssgroup.' + mo.ssGroup, mo.ssGroup);
     var opp = T('ny.ss.' + mo.ssGroup + '.opp', st.opp);
     var cau = T('ny.ss.' + mo.ssGroup + '.cau', st.cau);
