@@ -1,0 +1,122 @@
+/* ============================================================
+   사주 한 장 — 다국어(KO · EN · JA · 中文) 공통 스타일
+   - 상단 언어 바 (조선풍 밤 톤: 쪽빛 바탕 · 금 테두리 · 한지빛 글씨)
+   - 390px 모바일: 상단 바를 두 줄로 접어 언어 바가 링크와 겹치지 않게
+   - JA/ZH: 한국어용 word-break:keep-all 이 줄바꿈을 막지 않도록 보정
+   - EN: 긴 제목·눈썹글씨 크기/자간 보정
+   ============================================================ */
+
+/* ---------- 상단 바: 브랜드 왼쪽 · (링크 + 언어 바) 오른쪽 ---------- */
+.topbar { justify-content: flex-start; }
+.topbar__links { margin-left: auto; }
+.topbar__lang { margin-left: 8px; flex: none; }
+
+/* ---------- 언어 바 ---------- */
+.lang-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 177, 95, .45);
+  background: rgba(9, 15, 38, .74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(216, 177, 95, .08);
+  white-space: nowrap;
+}
+.lang-bar__sep {
+  color: rgba(216, 177, 95, .5);
+  font-size: .6rem;
+  line-height: 1;
+  padding: 0 1px;
+  user-select: none;
+  pointer-events: none;
+}
+.lang-bar__btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(232, 200, 126, .85);
+  font-family: var(--font-sans);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  min-height: 28px;
+  min-width: 26px;
+  padding: 0 5px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, color .15s ease;
+}
+.lang-bar__btn:hover { color: #fbf5e6; }
+.lang-bar__btn.is-active,
+.lang-bar__btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #eed08a, #cfa050);
+  color: #1b1608;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .5), 0 4px 10px -6px rgba(0, 0, 0, .8);
+}
+.lang-bar__btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- 모바일: 두 줄 상단 바 ---------- */
+@media (max-width: 600px) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .topbar__brand { order: 1; }
+  .topbar__lang { order: 2; margin-left: auto; }
+  .topbar__links { order: 3; width: 100%; margin-left: 0; justify-content: flex-end; }
+  body.page-newyear .ny-main { padding-top: 104px; }
+  body.page-home .hero { padding-top: 104px; }
+}
+@media (max-width: 430px) {
+  body.page-home .topbar { row-gap: 6px; }
+  body.page-home .topbar__lang { margin-left: auto; }
+  body.page-home .topbar__links { margin-left: 0; }
+}
+
+/* ---------- 언어별 글꼴·줄바꿈 보정 ---------- */
+html[data-lang="ja"] body {
+  --font-serif: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif KR', serif;
+}
+html[data-lang="zh"] body {
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif KR', serif;
+}
+/* 한국어용 keep-all 이 일본어·중국어의 글자 사이 줄바꿈을 막지 않게 */
+html[data-lang="ja"] body *,
+html[data-lang="zh"] body * { word-break: normal !important; }
+html[data-lang="en"] body * { word-break: normal; overflow-wrap: break-word; }
+
+/* EN: 긴 영문 제목·자간 넓은 눈썹글씨 보정 */
+html[data-lang="en"] .hero__title {
+  font-size: clamp(2.2rem, 12vw, 4.6rem);
+  letter-spacing: .01em;
+  text-indent: 0;
+  line-height: 1.08;
+}
+html[data-lang="en"] .hero__eyebrow,
+html[data-lang="en"] .ny-eyebrow,
+html[data-lang="en"] .themes__eyebrow,
+html[data-lang="en"] .fmt-hub__eyebrow,
+html[data-lang="en"] .ny-banner__eyebrow,
+html[data-lang="en"] .fun-hub .fmt-hub__eyebrow {
+  letter-spacing: .1em;
+  text-indent: .1em;
+}
+html[data-lang="en"] .ny-title {
+  font-size: clamp(1.75rem, 8.2vw, 2.55rem);
+  letter-spacing: .01em;
+}
+html[data-lang="en"] .ny-intro__title,
+html[data-lang="en"] .themes__title,
+html[data-lang="en"] .fmt-hub__title { letter-spacing: .01em; word-break: normal; }
+
+/* JA/ZH: 제목 자간 살짝 줄여 긴 번역이 한 줄에 더 잘 들어가게 */
+html[data-lang="ja"] .ny-title,
+html[data-lang="zh"] .ny-title { letter-spacing: .02em; }
+
+/* 결과 화면 긴 영문 라벨 줄바꿈 */
+html[data-lang="en"] .sec-title,
+html[data-lang="en"] .ny-lock__title,
+html[data-lang="en"] .ny-worry h4 { word-break: normal; }

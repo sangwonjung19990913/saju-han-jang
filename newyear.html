@@ -3,29 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 정미년 달이의 신년사주 — 사주 한 장</title>
-<meta name="description" content="2027 정미년(붉은 양의 해) 신년사주 특집. 달이가 생년월일시 여덟 글자로 2027년의 돈·일·인연과 열두 달의 흐름을 한 장의 두루마리로 읽어 드립니다. 무료, 로그인 없음, 오락·참고용.">
+<title data-i18n="ny.title">2027 정미년 달이의 신년사주 — 사주 한 장</title>
+<meta name="description" content="2027 정미년(붉은 양의 해) 신년사주 특집. 달이가 생년월일시 여덟 글자로 2027년의 돈·일·인연과 열두 달의 흐름을 한 장의 두루마리로 읽어 드립니다. 무료, 로그인 없음, 오락·참고용." data-i18n-content="ny.desc">
 <meta name="theme-color" content="#0a1230">
-<meta property="og:title" content="2027 정미년 달이의 신년사주 — 사주 한 장">
-<meta property="og:description" content="2027년 붉은 양의 해, 내년의 흐름을 달이가 한 장으로 읽어 드리오.">
+<meta property="og:title" content="2027 정미년 달이의 신년사주 — 사주 한 장" data-i18n-content="ny.ogtitle">
+<meta property="og:description" content="2027년 붉은 양의 해, 내년의 흐름을 달이가 한 장으로 읽어 드리오." data-i18n-content="ny.ogdesc">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="newyear.css?v=20261222-lucky1">
-<link rel="stylesheet" href="lucky-items.css?v=20261222-lucky1">
+<link rel="stylesheet" href="newyear.css?v=20261223-i18n1">
+<link rel="stylesheet" href="lucky-items.css?v=20261223-i18n1">
+<link rel="stylesheet" href="i18n.css?v=20261223-i18n1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
+<script src="i18n.js?v=20261223-i18n1" defer></script>
+<script src="i18n-newyear.js?v=20261223-i18n1" defer></script>
 </head>
 <body class="page-newyear">
-<a class="skip-link" href="#newyear-main">신년사주 본문으로 건너뛰기</a>
+<a class="skip-link" href="#newyear-main" data-i18n="ny.skip">신년사주 본문으로 건너뛰기</a>
 
-<nav class="topbar" aria-label="상단 메뉴">
-  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
+<nav class="topbar" aria-label="상단 메뉴" data-i18n-aria-label="common.nav.menu">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span><span data-i18n="common.nav.brand">사주 한 장</span></a>
   <span class="topbar__links">
-    <a class="topbar__link" href="more.html">운세 모음</a>
-    <a class="topbar__link" href="index.html#themes">테마 전체</a>
+    <a class="topbar__link" href="more.html" data-i18n="common.nav.more">운세 모음</a>
+    <a class="topbar__link" href="index.html#themes" data-i18n="common.nav.themes">테마 전체</a>
   </span>
+  <div class="topbar__lang lang-bar" data-lang-bar role="group" aria-label="언어"></div>
 </nav>
 
 <div class="sky-fallback" aria-hidden="true">
@@ -43,82 +47,82 @@
   <!-- ================= 랜딩 ================= -->
   <section id="ny-landing" class="ny-landing" aria-labelledby="ny-title">
     <header class="ny-hero">
-      <p class="ny-eyebrow">2027 정미년 · 신년사주 특집</p>
+      <p class="ny-eyebrow" data-i18n="ny.landing.eyebrow">2027 정미년 · 신년사주 특집</p>
       <div class="ny-hero__lady">
         <div class="ny-speech ny-speech--hero">
-          <span class="ny-speech__name">달이</span>
-          <p id="ny-hero-line">새해가 오시오. 2027년의 바람은 어느 쪽에서 부는지, 내가 당신의 여덟 글자로 읽어 드리겠소.</p>
+          <span class="ny-speech__name" data-i18n="ny.hero.name">달이</span>
+          <p id="ny-hero-line" data-i18n="ny.hero.line">새해가 오시오. 2027년의 바람은 어느 쪽에서 부는지, 내가 당신의 여덟 글자로 읽어 드리겠소.</p>
         </div>
         <div class="mascot mascot--ny-hero" aria-hidden="true"><!-- 조선 아가씨: mascot.js가 그림 3프레임을 채워요 --></div>
       </div>
-      <h1 class="ny-title" id="ny-title">2027 정미년<br>달이의 신년사주</h1>
-      <p class="ny-lede">2027년은 붉은 양의 해, 丁未(정미).<br>내년의 돈과 일, 인연과 열두 달의 흐름을 달이가 한 장의 두루마리로 펼쳐 드리오.</p>
-      <a class="btn btn--gold ny-cta" href="#ny-intro">아래로 내려 먼저 살펴보시오</a>
+      <h1 class="ny-title" id="ny-title" data-i18n-html="ny.hero.title">2027 정미년<br>달이의 신년사주</h1>
+      <p class="ny-lede" data-i18n-html="ny.hero.lede">2027년은 붉은 양의 해, 丁未(정미).<br>내년의 돈과 일, 인연과 열두 달의 흐름을 달이가 한 장의 두루마리로 펼쳐 드리오.</p>
+      <a class="btn btn--gold ny-cta" href="#ny-intro" data-i18n="ny.hero.cta">아래로 내려 먼저 살펴보시오</a>
     </header>
 
     <section class="ny-intro" id="ny-intro" aria-labelledby="ny-intro-title">
-      <p class="ny-eyebrow ny-eyebrow--red">달력이 바뀐다 해서 마음이 바뀌진 않으니</p>
-      <h2 class="ny-intro__title" id="ny-intro-title">2027년은 좀 달라질까요?</h2>
-      <p class="ny-intro__sub">한 해가 저물고 새 달력이 걸려도, 마음에 남는 물음은 그대로이오.</p>
+      <p class="ny-eyebrow ny-eyebrow--red" data-i18n="ny.intro.eyebrow">달력이 바뀐다 해서 마음이 바뀌진 않으니</p>
+      <h2 class="ny-intro__title" id="ny-intro-title" data-i18n="ny.intro.title">2027년은 좀 달라질까요?</h2>
+      <p class="ny-intro__sub" data-i18n="ny.intro.sub">한 해가 저물고 새 달력이 걸려도, 마음에 남는 물음은 그대로이오.</p>
       <ul class="ny-quotes">
-        <li>“내년에는 돈이 좀 모일까?”</li>
-        <li>“이 일, 더 다녀도 될까?”</li>
-        <li>“새 사람이 내년에는 올까?”</li>
-        <li>“열두 달 중, 내가 움직일 달은 언제일까?”</li>
+        <li data-i18n="ny.intro.q1">“내년에는 돈이 좀 모일까?”</li>
+        <li data-i18n="ny.intro.q2">“이 일, 더 다녀도 될까?”</li>
+        <li data-i18n="ny.intro.q3">“새 사람이 내년에는 올까?”</li>
+        <li data-i18n="ny.intro.q4">“열두 달 중, 내가 움직일 달은 언제일까?”</li>
       </ul>
-      <p class="ny-intro__body">생년월일시 여덟 글자에 2027 정미년의 기운을 얹어, 막연한 ‘잘될 거야’ 대신 달력 옆에 두고 꺼내 볼 수 있는 이야기를 적어 드리오.</p>
+      <p class="ny-intro__body" data-i18n="ny.intro.body">생년월일시 여덟 글자에 2027 정미년의 기운을 얹어, 막연한 ‘잘될 거야’ 대신 달력 옆에 두고 꺼내 볼 수 있는 이야기를 적어 드리오.</p>
     </section>
 
     <section class="ny-overview" aria-labelledby="ny-overview-title">
-      <h2 class="ny-overview__title" id="ny-overview-title">2027 정미년, 네 갈래로 읽어 드리오</h2>
+      <h2 class="ny-overview__title" id="ny-overview-title" data-i18n="ny.overview.title">2027 정미년, 네 갈래로 읽어 드리오</h2>
       <ol class="ny-cards">
         <li class="ny-card">
-          <span class="ny-card__top"><span class="ny-card__no">01</span><span class="ny-card__tag">돈</span></span>
-          <h3 class="ny-card__title">들어오는 때, 나가는 때</h3>
-          <p>2027년 내 수입과 지출이 움직이는 자리, 돈 앞에서 조심할 관계를 짚어 드리오.</p>
+          <span class="ny-card__top"><span class="ny-card__no">01</span><span class="ny-card__tag" data-i18n="ny.ov.1.tag">돈</span></span>
+          <h3 class="ny-card__title" data-i18n="ny.ov.1.title">들어오는 때, 나가는 때</h3>
+          <p data-i18n="ny.ov.1.p">2027년 내 수입과 지출이 움직이는 자리, 돈 앞에서 조심할 관계를 짚어 드리오.</p>
         </li>
         <li class="ny-card">
-          <span class="ny-card__top"><span class="ny-card__no">02</span><span class="ny-card__tag">일</span></span>
-          <h3 class="ny-card__title">지금 자리, 새 자리</h3>
-          <p>일에서 기회가 트이는 달과 옮길 때 주의할 점을, 지금 하는 일에 맞춰 읽어 드리오.</p>
+          <span class="ny-card__top"><span class="ny-card__no">02</span><span class="ny-card__tag" data-i18n="ny.ov.2.tag">일</span></span>
+          <h3 class="ny-card__title" data-i18n="ny.ov.2.title">지금 자리, 새 자리</h3>
+          <p data-i18n="ny.ov.2.p">일에서 기회가 트이는 달과 옮길 때 주의할 점을, 지금 하는 일에 맞춰 읽어 드리오.</p>
         </li>
         <li class="ny-card">
-          <span class="ny-card__top"><span class="ny-card__no">03</span><span class="ny-card__tag">인연</span></span>
-          <h3 class="ny-card__title">새 인연, 곁의 인연</h3>
-          <p>혼자라면 다가올 만남, 곁에 사람이 있다면 두 사람 사이에 부는 바람을 살피오.</p>
+          <span class="ny-card__top"><span class="ny-card__no">03</span><span class="ny-card__tag" data-i18n="ny.ov.3.tag">인연</span></span>
+          <h3 class="ny-card__title" data-i18n="ny.ov.3.title">새 인연, 곁의 인연</h3>
+          <p data-i18n="ny.ov.3.p">혼자라면 다가올 만남, 곁에 사람이 있다면 두 사람 사이에 부는 바람을 살피오.</p>
         </li>
         <li class="ny-card">
-          <span class="ny-card__top"><span class="ny-card__no">04</span><span class="ny-card__tag">열두 달 흐름</span></span>
-          <h3 class="ny-card__title">1월부터 12월까지</h3>
-          <p>한 해 총운에서 그치지 않고, 달마다의 간지와 기회·주의를 한 장에 담았소.</p>
+          <span class="ny-card__top"><span class="ny-card__no">04</span><span class="ny-card__tag" data-i18n="ny.ov.4.tag">열두 달 흐름</span></span>
+          <h3 class="ny-card__title" data-i18n="ny.ov.4.title">1월부터 12월까지</h3>
+          <p data-i18n="ny.ov.4.p">한 해 총운에서 그치지 않고, 달마다의 간지와 기회·주의를 한 장에 담았소.</p>
         </li>
       </ol>
     </section>
 
-    <section class="ny-cta-box" aria-label="신년운세 시작">
-      <p class="ny-cta-box__line">생년월일시만 알려주시면 2027년 총운과 첫 세 달의 흐름을 무료로 펼쳐 드리오.</p>
-      <button class="btn btn--gold btn--big" type="button" id="ny-start">내 신년운세 확인하기</button>
-      <p class="ny-cta-box__note">무료 · 로그인 없음 · 결과는 오락·참고용</p>
+    <section class="ny-cta-box" aria-label="신년운세 시작" data-i18n-aria-label="ny.ctabox.label">
+      <p class="ny-cta-box__line" data-i18n="ny.ctabox.line">생년월일시만 알려주시면 2027년 총운과 첫 세 달의 흐름을 무료로 펼쳐 드리오.</p>
+      <button class="btn btn--gold btn--big" type="button" id="ny-start" data-i18n="ny.ctabox.btn">내 신년운세 확인하기</button>
+      <p class="ny-cta-box__note" data-i18n="ny.ctabox.note">무료 · 로그인 없음 · 결과는 오락·참고용</p>
     </section>
   </section>
 
   <!-- ================= 선택형 질문 플로우 ================= -->
-  <section id="ny-flow" class="ny-flow" hidden aria-label="2027 신년사주 질문">
+  <section id="ny-flow" class="ny-flow" hidden aria-label="2027 신년사주 질문" data-i18n-aria-label="ny.flow.label">
     <div class="ny-flow__bar">
-      <button class="ny-back" id="ny-back" type="button">← 뒤로</button>
+      <button class="ny-back" id="ny-back" type="button" data-i18n="ny.flow.back">← 뒤로</button>
       <span class="ny-stepcount" id="ny-stepcount" aria-live="polite">1 / 4</span>
     </div>
 
     <div class="ny-lady">
       <div class="mascot mascot--ny-talk" id="ny-flow-mascot" aria-hidden="true"></div>
       <div class="ny-speech ny-speech--flow">
-        <span class="ny-speech__name">달이</span>
-        <p id="ny-question">2027년, 제일 궁금한 건 무엇이오?</p>
+        <span class="ny-speech__name" data-i18n="ny.hero.name">달이</span>
+        <p id="ny-question" data-i18n="ny.step.q1">2027년, 제일 궁금한 건 무엇이오?</p>
       </div>
     </div>
 
     <div class="panel ny-steppanel">
-      <p class="ny-step__sub" id="ny-step-sub">가장 마음에 걸리는 하나를 고르시오. 거기에 맞춰 풀이를 펴 드리겠소.</p>
+      <p class="ny-step__sub" id="ny-step-sub" data-i18n="ny.step.s1">가장 마음에 걸리는 하나를 고르시오. 거기에 맞춰 풀이를 펴 드리겠소.</p>
 
       <div class="ny-step" data-step="1">
         <div class="ny-choices" id="ny-worry-choices" role="group" aria-labelledby="ny-question"></div>
@@ -131,78 +135,78 @@
       <div class="ny-step" data-step="3" hidden>
         <div class="ny-choices ny-choices--grid" id="ny-job-choices" role="group" aria-labelledby="ny-question"></div>
         <div class="field ny-custom" id="ny-job-custom-wrap" hidden>
-          <label class="field__label" for="ny-job-custom">어떤 일을 하고 계시오? <span class="opt">직접 입력</span></label>
-          <input class="input" id="ny-job-custom" type="text" maxlength="40" placeholder="예: 카페 아르바이트, 번역 프리랜서">
+          <label class="field__label" for="ny-job-custom"><span data-i18n="ny.flow.custom.label">어떤 일을 하고 계시오?</span> <span class="opt" data-i18n="ny.flow.custom.opt">직접 입력</span></label>
+          <input class="input" id="ny-job-custom" type="text" maxlength="40" placeholder="예: 카페 아르바이트, 번역 프리랜서" data-i18n-placeholder="ny.flow.custom.ph">
         </div>
-        <button class="btn btn--primary btn--big ny-next" type="button" id="ny-step3-next" disabled>다음으로</button>
+        <button class="btn btn--primary btn--big ny-next" type="button" id="ny-step3-next" disabled data-i18n="ny.flow.next">다음으로</button>
       </div>
 
       <div class="ny-step" data-step="4" hidden>
-        <form id="ny-form" novalidate autocomplete="off" aria-label="기본 정보 입력">
+        <form id="ny-form" novalidate autocomplete="off" aria-label="기본 정보 입력" data-i18n-aria-label="ny.flow.form.label">
           <div class="field">
-            <label class="field__label" for="ny-name">성함 <span class="opt">필수</span></label>
-            <input class="input" id="ny-name" name="name" type="text" maxlength="16" required aria-required="true" placeholder="성함을 적어주시오">
-            <p class="help">성함이 어찌 되시오? 이름은 밝혀야 하오.</p>
+            <label class="field__label" for="ny-name"><span data-i18n="ny.flow.name.label">성함</span> <span class="opt" data-i18n="ny.flow.name.opt">필수</span></label>
+            <input class="input" id="ny-name" name="name" type="text" maxlength="16" required aria-required="true" placeholder="성함을 적어주시오" data-i18n-placeholder="ny.flow.name.ph">
+            <p class="help" data-i18n="ny.flow.name.help">성함이 어찌 되시오? 이름은 밝혀야 하오.</p>
           </div>
           <div class="field">
-            <span class="field__label" id="ny-gender-label">성별 <span class="opt">선택</span></span>
+            <span class="field__label" id="ny-gender-label"><span data-i18n="ny.flow.gender.label">성별</span> <span class="opt" data-i18n="ny.flow.gender.opt">선택</span></span>
             <div class="chips" role="radiogroup" aria-labelledby="ny-gender-label">
-              <label class="chip"><input type="radio" name="ny-gender" value="none" checked><span>선택 안 함</span></label>
-              <label class="chip"><input type="radio" name="ny-gender" value="f"><span>여</span></label>
-              <label class="chip"><input type="radio" name="ny-gender" value="m"><span>남</span></label>
+              <label class="chip"><input type="radio" name="ny-gender" value="none" checked><span data-i18n="ny.flow.gender.none">선택 안 함</span></label>
+              <label class="chip"><input type="radio" name="ny-gender" value="f"><span data-i18n="ny.flow.gender.f">여</span></label>
+              <label class="chip"><input type="radio" name="ny-gender" value="m"><span data-i18n="ny.flow.gender.m">남</span></label>
             </div>
           </div>
           <div class="field">
-            <span class="field__label" id="ny-cal-label">양력 · 음력</span>
+            <span class="field__label" id="ny-cal-label" data-i18n="ny.flow.cal.label">양력 · 음력</span>
             <div class="chips chips--2" role="radiogroup" aria-labelledby="ny-cal-label">
-              <label class="chip"><input type="radio" name="ny-calendar" value="solar" checked><span>양력</span></label>
-              <label class="chip"><input type="radio" name="ny-calendar" value="lunar"><span>음력</span></label>
+              <label class="chip"><input type="radio" name="ny-calendar" value="solar" checked><span data-i18n="ny.flow.cal.solar">양력</span></label>
+              <label class="chip"><input type="radio" name="ny-calendar" value="lunar"><span data-i18n="ny.flow.cal.lunar">음력</span></label>
             </div>
           </div>
           <div class="field" id="ny-field-solar">
-            <label class="field__label" for="ny-birth-solar">태어난 날 <span class="opt">양력</span></label>
+            <label class="field__label" for="ny-birth-solar"><span data-i18n="ny.flow.birth.label">태어난 날</span> <span class="opt" data-i18n="ny.flow.birth.solaropt">양력</span></label>
             <input class="input input--date" id="ny-birth-solar" name="birth-solar" type="date" min="1900-01-01" max="2100-12-31">
           </div>
           <div class="field" id="ny-field-lunar" hidden>
-            <span class="field__label">태어난 날 <span class="opt">음력</span></span>
+            <span class="field__label"><span data-i18n="ny.flow.birth.label2">태어난 날</span> <span class="opt" data-i18n="ny.flow.birth.lunaropt">음력</span></span>
             <div class="selects">
-              <label class="sr-only" for="ny-lunar-y">음력 해</label>
-              <select class="input select" id="ny-lunar-y"></select><span>년</span>
-              <label class="sr-only" for="ny-lunar-m">음력 달</label>
-              <select class="input select" id="ny-lunar-m"></select><span>월</span>
-              <label class="sr-only" for="ny-lunar-d">음력 날</label>
-              <select class="input select" id="ny-lunar-d"></select><span>일</span>
+              <label class="sr-only" for="ny-lunar-y" data-i18n="ny.flow.lunar.y">음력 해</label>
+              <select class="input select" id="ny-lunar-y"></select><span data-i18n="ny.flow.unit.year">년</span>
+              <label class="sr-only" for="ny-lunar-m" data-i18n="ny.flow.lunar.m">음력 달</label>
+              <select class="input select" id="ny-lunar-m"></select><span data-i18n="ny.flow.unit.month">월</span>
+              <label class="sr-only" for="ny-lunar-d" data-i18n="ny.flow.lunar.d">음력 날</label>
+              <select class="input select" id="ny-lunar-d"></select><span data-i18n="ny.flow.unit.day">일</span>
             </div>
-            <label class="check" for="ny-lunar-leap"><input type="checkbox" id="ny-lunar-leap"><span>윤달이오</span></label>
-            <p class="help">음력 생일은 음력 날짜를 그대로 골라주시오. (예: 음력 1999년 8월 4일)</p>
+            <label class="check" for="ny-lunar-leap"><input type="checkbox" id="ny-lunar-leap"><span data-i18n="ny.flow.leap">윤달이오</span></label>
+            <p class="help" data-i18n="ny.flow.lunar.help">음력 생일은 음력 날짜를 그대로 골라주시오. (예: 음력 1999년 8월 4일)</p>
           </div>
           <div class="field">
-            <label class="field__label" for="ny-hour">태어난 시각</label>
+            <label class="field__label" for="ny-hour" data-i18n="ny.flow.hour.label">태어난 시각</label>
             <div class="select-wrap">
               <select class="input select" id="ny-hour" name="hour"></select>
             </div>
-            <p class="help">몇 시에 태어났는지 알면 더 정확하게 알 수 있소. 모르거든 ‘시간 모름’을 고르시오. (정시 기준)</p>
+            <p class="help" data-i18n="ny.flow.hour.help">몇 시에 태어났는지 알면 더 정확하게 알 수 있소. 모르거든 ‘시간 모름’을 고르시오. (정시 기준)</p>
           </div>
           <p class="form__error" id="ny-form-error" role="alert" hidden></p>
-          <button class="btn btn--gold btn--big" type="submit" id="ny-submit">2027년 두루마리 펼치기</button>
+          <button class="btn btn--gold btn--big" type="submit" id="ny-submit" data-i18n="ny.flow.submit">2027년 두루마리 펼치기</button>
         </form>
       </div>
     </div>
   </section>
 
   <!-- ================= 결과 ================= -->
-  <section id="ny-result-section" class="ny-result-section" hidden aria-live="polite" aria-label="2027 신년사주 결과">
+  <section id="ny-result-section" class="ny-result-section" hidden aria-live="polite" aria-label="2027 신년사주 결과" data-i18n-aria-label="ny.result.label">
     <div id="ny-result" class="result ny-result"></div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p class="site-footer__disclaimer">이 사주 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
-  <p class="site-footer__meta">결과 화면의 오행 소품은 쿠팡 파트너스 제휴 링크(대가성 문구 표시) · 방문 통계 Google Analytics · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
-  <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="feedback.html">의견 보내기</a></p>
+  <p class="site-footer__disclaimer" data-i18n="common.footer.disclaimer">이 사주 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
+  <p class="site-footer__meta" data-i18n="common.footer.meta">결과 화면의 오행 소품은 쿠팡 파트너스 제휴 링크(대가성 문구 표시) · 방문 통계 Google Analytics · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html" data-i18n="common.footer.terms">이용약관</a><a href="privacy.html" data-i18n="common.footer.privacy">개인정보처리방침</a><a href="feedback.html" data-i18n="common.footer.feedback">의견 보내기</a></p>
 </footer>
 
-<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기" data-i18n-aria-label="common.bgm.off"><span class="bgm-btn__hint" hidden data-i18n="common.bgm.hint">탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label" data-i18n="common.bgm.off">풍악 끄기</span></button>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -210,23 +214,23 @@
 <div class="ny-modal" id="ny-paywall-modal" hidden>
   <div class="ny-modal__dim" data-paywall-dismiss></div>
   <div class="ny-modal__card" role="dialog" aria-modal="true" aria-labelledby="ny-paywall-modal-title" aria-describedby="ny-paywall-modal-text">
-    <p class="ny-modal__eyebrow">아직 준비 중이오</p>
-    <h4 class="ny-modal__title" id="ny-paywall-modal-title">4~12월 전체 풀이</h4>
-    <p class="ny-modal__text" id="ny-paywall-modal-text">아직 결제 오픈 준비 중이오. 먼저 눌러 주신 분들의 관심으로 4~12월 전체 풀이를 곧 열어 드릴 것이오.</p>
+    <p class="ny-modal__eyebrow" data-i18n="ny.modal.eyebrow">아직 준비 중이오</p>
+    <h4 class="ny-modal__title" id="ny-paywall-modal-title" data-i18n="ny.modal.title">4~12월 전체 풀이</h4>
+    <p class="ny-modal__text" id="ny-paywall-modal-text" data-i18n="ny.modal.text">아직 결제 오픈 준비 중이오. 먼저 눌러 주신 분들의 관심으로 4~12월 전체 풀이를 곧 열어 드릴 것이오.</p>
     <div class="ny-modal__actions">
-      <a class="btn btn--gold btn--sm" id="ny-paywall-feedback" href="feedback.html">오픈되면 알려 주세요 → 의견 남기기</a>
-      <button class="btn btn--ghost btn--sm" type="button" id="ny-paywall-close">닫기</button>
+      <a class="btn btn--gold btn--sm" id="ny-paywall-feedback" href="feedback.html" data-i18n="ny.modal.feedback">오픈되면 알려 주세요 → 의견 남기기</a>
+      <button class="btn btn--ghost btn--sm" type="button" id="ny-paywall-close" data-i18n="ny.modal.close">닫기</button>
     </div>
   </div>
 </div>
 
 <noscript>
-  <p class="noscript">사주 한 장은 자바스크립트로 계산해요. 브라우저에서 자바스크립트를 켜주세요.</p>
+  <p class="noscript" data-i18n="ny.noscript">사주 한 장은 자바스크립트로 계산해요. 브라우저에서 자바스크립트를 켜주세요.</p>
 </noscript>
 
 <script src="vendor/lunar.js" defer></script>
 <script src="mascot.js" defer></script>
-<script src="lucky-items.js?v=20261222-lucky1" defer></script>
-<script src="newyear.js?v=20261222-lucky1" defer></script>
+<script src="lucky-items.js?v=20261223-i18n1" defer></script>
+<script src="newyear.js?v=20261223-i18n1" defer></script>
 </body>
 </html>

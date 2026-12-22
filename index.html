@@ -3,29 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>사주 한 장 — 달 아래, 여섯 가지 무료 사주</title>
-<meta name="description" content="달 아래, 당신의 여덟 글자를 펼칩니다. 건물주·코인·인연·퇴사·건강·파이어족 사주를 생년월일시로 무료로 한 장씩 읽어보세요. 로그인 없음, 결과 화면에는 오행 소품 쿠팡 파트너스 제휴 링크 포함, 오락·참고용.">
+<title data-i18n="home.title">사주 한 장 — 달 아래, 여섯 가지 무료 사주</title>
+<meta name="description" content="달 아래, 당신의 여덟 글자를 펼칩니다. 건물주·코인·인연·퇴사·건강·파이어족 사주를 생년월일시로 무료로 한 장씩 읽어보세요. 로그인 없음, 결과 화면에는 오행 소품 쿠팡 파트너스 제휴 링크 포함, 오락·참고용." data-i18n-content="home.desc">
 <meta name="theme-color" content="#0a1230">
-<meta property="og:title" content="사주 한 장 — 달 아래, 여섯 가지 무료 사주">
-<meta property="og:description" content="달 아래, 당신의 여덟 글자를 펼칩니다. 무료 사주 한 장.">
+<meta property="og:title" content="사주 한 장 — 달 아래, 여섯 가지 무료 사주" data-i18n-content="home.ogtitle">
+<meta property="og:description" content="달 아래, 당신의 여덟 글자를 펼칩니다. 무료 사주 한 장." data-i18n-content="home.ogdesc">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="newyear.css?v=20261222-3">
+<link rel="stylesheet" href="newyear.css?v=20261223-i18n1">
+<link rel="stylesheet" href="i18n.css?v=20261223-i18n1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
+<script src="i18n.js?v=20261223-i18n1" defer></script>
 </head>
 <body class="page-home">
-<a class="skip-link" href="#themes">무료 사주 테마로 건너뛰기</a>
+<a class="skip-link" href="#themes" data-i18n="home.skip">무료 사주 테마로 건너뛰기</a>
 
-<nav class="topbar" aria-label="상단 메뉴">
-  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span>사주 한 장</a>
+<nav class="topbar" aria-label="상단 메뉴" data-i18n-aria-label="common.nav.menu">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span><span data-i18n="common.nav.brand">사주 한 장</span></a>
   <span class="topbar__links">
-    <a class="topbar__link" href="more.html">운세 모음</a>
-    <a class="topbar__link" href="#fun">재미 운세</a>
-    <a class="topbar__link" href="#themes">테마 전체</a>
+    <a class="topbar__link" href="more.html" data-i18n="common.nav.more">운세 모음</a>
+    <a class="topbar__link" href="#fun" data-i18n="common.nav.fun">재미 운세</a>
+    <a class="topbar__link" href="#themes" data-i18n="common.nav.themes">테마 전체</a>
   </span>
+  <div class="topbar__lang lang-bar" data-lang-bar role="group" aria-label="언어"></div>
 </nav>
 
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -42,23 +45,23 @@
 
 <header class="hero">
   <div class="hero__seal" aria-hidden="true">
-    <svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="사주 한 장 도장">
+    <svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="사주 한 장 도장" data-i18n-aria-label="home.sealAria">
       <rect x="2" y="2" width="60" height="60" rx="10" fill="#b93a2b"/>
       <rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#f5eedc" stroke-width="1.6" opacity=".75"/>
       <text x="32" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#f5eedc" font-family="'AppleMyungjo','Noto Serif KR','Nanum Myeongjo',serif">四柱</text>
       <text x="32" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#f5eedc" font-family="'AppleMyungjo','Noto Serif KR','Nanum Myeongjo',serif">한장</text>
     </svg>
   </div>
-  <p class="hero__eyebrow">달 아래, 여덟 글자</p>
-  <h1 class="hero__title">사주 한 장</h1>
-  <p class="hero__lede">달 아래, 당신의 여덟 글자를 펼칩니다.<br>여섯 가지 테마로 내 팔자의 결을 한 장씩 읽어보세요.</p>
-  <a class="btn btn--gold hero__cta" href="#themes">테마 골라보기</a>
-  <p class="hero__hint">무료 · 로그인 없음</p>
+  <p class="hero__eyebrow" data-i18n="home.hero.eyebrow">달 아래, 여덟 글자</p>
+  <h1 class="hero__title" data-i18n="home.hero.title">사주 한 장</h1>
+  <p class="hero__lede" data-i18n-html="home.hero.lede">달 아래, 당신의 여덟 글자를 펼칩니다.<br>여섯 가지 테마로 내 팔자의 결을 한 장씩 읽어보세요.</p>
+  <a class="btn btn--gold hero__cta" href="#themes" data-i18n="home.hero.cta">테마 골라보기</a>
+  <p class="hero__hint" data-i18n="home.hero.hint">무료 · 로그인 없음</p>
   <div class="mascot mascot--home" id="hero-mascot" aria-hidden="true"><!-- 조선 아가씨: mascot.js가 그림 3프레임을 채워요 --></div>
   <div class="mascot-bubble" id="mascot-bubble">
-    <button type="button" class="mascot-bubble__go" id="mascot-go" aria-label="오늘의 운세 보겠소 — 테마 고르기">
-      <span class="mascot-bubble__text" id="mascot-text">오늘의 운세를 한번 보시겠소?</span>
-      <span class="mascot-bubble__cta" aria-hidden="true">보겠소 →</span>
+    <button type="button" class="mascot-bubble__go" id="mascot-go" aria-label="오늘의 운세 보겠소 — 테마 고르기" data-i18n-aria-label="home.mascot.aria">
+      <span class="mascot-bubble__text" id="mascot-text" data-i18n="home.mascot.0">오늘의 운세를 한번 보시겠소?</span>
+      <span class="mascot-bubble__cta" aria-hidden="true" data-i18n="home.mascot.cta">보겠소 →</span>
     </button>
   </div>
   <div class="hero__cue" aria-hidden="true"><span></span></div>
@@ -69,95 +72,95 @@
     <a class="ny-banner__link" href="newyear.html">
       <span class="ny-banner__seal" aria-hidden="true"><b>2027</b><em>未</em></span>
       <span class="ny-banner__body">
-        <span class="ny-banner__eyebrow">2027 정미년 · 신년사주 특집</span>
-        <span class="ny-banner__title" id="ny-banner-title">2027 정미년 신년사주 — 달이가 읽어 주는 내년의 흐름</span>
-        <span class="ny-banner__sub">붉은 양의 해, 돈·일·인연과 열두 달의 흐름을 한 장으로</span>
-        <span class="ny-banner__cta">신년사주 보러 가기 →</span>
+        <span class="ny-banner__eyebrow" data-i18n="home.banner.eyebrow">2027 정미년 · 신년사주 특집</span>
+        <span class="ny-banner__title" id="ny-banner-title" data-i18n="home.banner.title">2027 정미년 신년사주 — 달이가 읽어 주는 내년의 흐름</span>
+        <span class="ny-banner__sub" data-i18n="home.banner.sub">붉은 양의 해, 돈·일·인연과 열두 달의 흐름을 한 장으로</span>
+        <span class="ny-banner__cta" data-i18n="home.banner.cta">신년사주 보러 가기 →</span>
       </span>
     </a>
   </section>
 
   <section class="fmt-hub" aria-labelledby="fmt-hub-title">
-    <p class="fmt-hub__eyebrow">정통사주 · 운세 모음</p>
-    <h2 class="fmt-hub__title" id="fmt-hub-title">오늘의 별과 흐름, 열 해의 운</h2>
+    <p class="fmt-hub__eyebrow" data-i18n="home.hub.eyebrow">정통사주 · 운세 모음</p>
+    <h2 class="fmt-hub__title" id="fmt-hub-title" data-i18n="home.hub.title">오늘의 별과 흐름, 열 해의 운</h2>
     <div class="fmt-hub__grid">
       <a class="fmt-card" href="zodiac.html">
         <span class="fmt-card__seal" aria-hidden="true">星</span>
         <span class="fmt-card__body">
-          <span class="fmt-card__title">별자리 오늘의 운세</span>
-          <span class="fmt-card__sub">열두 별 중 내 별을 고르고, 오늘 하루의 운을 한 장으로. 생일로 바로 찾기.</span>
-          <span class="fmt-card__cta">오늘의 별 보러 가기 →</span>
+          <span class="fmt-card__title" data-i18n="home.fmt.zodiac.title">별자리 오늘의 운세</span>
+          <span class="fmt-card__sub" data-i18n="home.fmt.zodiac.sub">열두 별 중 내 별을 고르고, 오늘 하루의 운을 한 장으로. 생일로 바로 찾기.</span>
+          <span class="fmt-card__cta" data-i18n="home.fmt.zodiac.cta">오늘의 별 보러 가기 →</span>
         </span>
       </a>
       <a class="fmt-card fmt-card--daeun" href="daeun.html">
         <span class="fmt-card__seal" aria-hidden="true">運</span>
         <span class="fmt-card__body">
-          <span class="fmt-card__title">10년 대운 · 평생흐름</span>
-          <span class="fmt-card__sub">만세력으로 읽는 열 해마다의 큰 운과 지금 지나는 대운, 초년~말년.</span>
-          <span class="fmt-card__cta">내 대운 펼쳐 보기 →</span>
+          <span class="fmt-card__title" data-i18n="home.fmt.daeun.title">10년 대운 · 평생흐름</span>
+          <span class="fmt-card__sub" data-i18n="home.fmt.daeun.sub">만세력으로 읽는 열 해마다의 큰 운과 지금 지나는 대운, 초년~말년.</span>
+          <span class="fmt-card__cta" data-i18n="home.fmt.daeun.cta">내 대운 펼쳐 보기 →</span>
         </span>
       </a>
       <a class="fmt-card fmt-card--today" href="today.html">
         <span class="fmt-card__seal" aria-hidden="true">今</span>
         <span class="fmt-card__body">
-          <span class="fmt-card__title">오늘의 흐름</span>
-          <span class="fmt-card__sub">오늘의 간지와 내 일주를 맞대어 십신·합충·총운과 좋은 시간·방향·색까지.</span>
-          <span class="fmt-card__cta">오늘의 흐름 보러 가기 →</span>
+          <span class="fmt-card__title" data-i18n="home.fmt.today.title">오늘의 흐름</span>
+          <span class="fmt-card__sub" data-i18n="home.fmt.today.sub">오늘의 간지와 내 일주를 맞대어 십신·합충·총운과 좋은 시간·방향·색까지.</span>
+          <span class="fmt-card__cta" data-i18n="home.fmt.today.cta">오늘의 흐름 보러 가기 →</span>
         </span>
       </a>
       <a class="fmt-card fmt-card--more" href="more.html">
         <span class="fmt-card__seal" aria-hidden="true">福</span>
         <span class="fmt-card__body">
-          <span class="fmt-card__title">운세 모음</span>
-          <span class="fmt-card__sub">띠별 오늘 · 삼재운 · 운세뽑기 · 혈액형 · 꿈해몽 다섯 갈래를 한곳에.</span>
-          <span class="fmt-card__cta">운세 모음 펼쳐 보기 →</span>
+          <span class="fmt-card__title" data-i18n="home.fmt.more.title">운세 모음</span>
+          <span class="fmt-card__sub" data-i18n="home.fmt.more.sub">띠별 오늘 · 삼재운 · 운세뽑기 · 혈액형 · 꿈해몽 다섯 갈래를 한곳에.</span>
+          <span class="fmt-card__cta" data-i18n="home.fmt.more.cta">운세 모음 펼쳐 보기 →</span>
         </span>
       </a>
       <a class="fmt-card fmt-card--biz fmt-card--wide" href="business.html">
         <span class="fmt-card__seal" aria-hidden="true">業</span>
         <span class="fmt-card__body">
-          <span class="fmt-card__title">사업운 한 장</span>
-          <span class="fmt-card__sub">창업·장사·부업·동업·2027 사업 흐름까지 한 장에.</span>
-          <span class="fmt-card__cta">사업운 보러 가기 →</span>
+          <span class="fmt-card__title" data-i18n="home.fmt.biz.title">사업운 한 장</span>
+          <span class="fmt-card__sub" data-i18n="home.fmt.biz.sub">창업·장사·부업·동업·2027 사업 흐름까지 한 장에.</span>
+          <span class="fmt-card__cta" data-i18n="home.fmt.biz.cta">사업운 보러 가기 →</span>
         </span>
       </a>
     </div>
   </section>
 
   <section class="fun-hub" id="fun" aria-labelledby="fun-hub-title">
-    <p class="fmt-hub__eyebrow">재미로 보는 운세</p>
-    <h2 class="fmt-hub__title" id="fun-hub-title">달이와 한 장, 인연과 운을 보시오</h2>
+    <p class="fmt-hub__eyebrow" data-i18n="home.fun.eyebrow">재미로 보는 운세</p>
+    <h2 class="fmt-hub__title" id="fun-hub-title" data-i18n="home.fun.title">달이와 한 장, 인연과 운을 보시오</h2>
     <div class="fun-grid">
       <a class="fun-card" href="match.html">
         <span class="fun-card__seal fun-card__seal--match" aria-hidden="true">緣</span>
         <span class="fun-card__body">
-          <span class="fun-card__title">둘이 궁합 · 6종</span>
-          <span class="fun-card__sub">연인·부부·우정·형제·남매·자매까지 한 화면에.</span>
-          <span class="fun-card__cta">궁합 보러 가기 →</span>
+          <span class="fun-card__title" data-i18n="home.fun.match.title">둘이 궁합 · 6종</span>
+          <span class="fun-card__sub" data-i18n="home.fun.match.sub">연인·부부·우정·형제·남매·자매까지 한 화면에.</span>
+          <span class="fun-card__cta" data-i18n="home.fun.match.cta">궁합 보러 가기 →</span>
         </span>
       </a>
       <a class="fun-card" href="couple.html">
         <span class="fun-card__seal fun-card__seal--couple" aria-hidden="true">戀</span>
         <span class="fun-card__body">
-          <span class="fun-card__title">연인 깊은 궁합 — 커플 한 장</span>
-          <span class="fun-card__sub">겉궁합·속궁합, 결혼운·권태기 타이밍, 싸울 때 화해법까지 — 썸·커플·예비부부 깊은 궁합.</span>
-          <span class="fun-card__cta">깊은 궁합 보러 가기 →</span>
+          <span class="fun-card__title" data-i18n="home.fun.couple.title">연인 깊은 궁합 — 커플 한 장</span>
+          <span class="fun-card__sub" data-i18n="home.fun.couple.sub">겉궁합·속궁합, 결혼운·권태기 타이밍, 싸울 때 화해법까지 — 썸·커플·예비부부 깊은 궁합.</span>
+          <span class="fun-card__cta" data-i18n="home.fun.couple.cta">깊은 궁합 보러 가기 →</span>
         </span>
       </a>
       <a class="fun-card" href="pastlife.html">
         <span class="fun-card__seal fun-card__seal--past" aria-hidden="true">前</span>
         <span class="fun-card__body">
-          <span class="fun-card__title">전생의 나 — 조선시대 전생 보기</span>
-          <span class="fun-card__sub">일주와 오행으로 찾는 스물두 가지 전생, 남은 버릇과 인연까지.</span>
-          <span class="fun-card__cta">전생 보러 가기 →</span>
+          <span class="fun-card__title" data-i18n="home.fun.pastlife.title">전생의 나 — 조선시대 전생 보기</span>
+          <span class="fun-card__sub" data-i18n="home.fun.pastlife.sub">일주와 오행으로 찾는 스물두 가지 전생, 남은 버릇과 인연까지.</span>
+          <span class="fun-card__cta" data-i18n="home.fun.pastlife.cta">전생 보러 가기 →</span>
         </span>
       </a>
       <a class="fun-card" href="tarot.html">
         <span class="fun-card__seal fun-card__seal--tarot" aria-hidden="true">卜</span>
         <span class="fun-card__body">
-          <span class="fun-card__title">조선 타로 한 장</span>
-          <span class="fun-card__sub">뒤집힌 세 장 중 한 장을 눌러, 메이저 22장을 조선풍으로 읽어 드리오.</span>
-          <span class="fun-card__cta">카드 뒤집어 보기 →</span>
+          <span class="fun-card__title" data-i18n="home.fun.tarot.title">조선 타로 한 장</span>
+          <span class="fun-card__sub" data-i18n="home.fun.tarot.sub">뒤집힌 세 장 중 한 장을 눌러, 메이저 22장을 조선풍으로 읽어 드리오.</span>
+          <span class="fun-card__cta" data-i18n="home.fun.tarot.cta">카드 뒤집어 보기 →</span>
         </span>
       </a>
     </div>
@@ -165,37 +168,37 @@
 
   <section class="themes" id="themes" aria-labelledby="themes-title">
     <header class="themes__head">
-      <p class="themes__eyebrow">무료로 시작하는 나의 사주풀이</p>
-      <h2 class="themes__title" id="themes-title">오늘은 어떤 사주가 궁금한가요?</h2>
-      <p class="themes__sub">마음에 닿는 테마를 고르고, 태어난 날과 시각만 적으면 두루마리 한 장이 펼쳐져요.</p>
+      <p class="themes__eyebrow" data-i18n="home.themes.eyebrow">무료로 시작하는 나의 사주풀이</p>
+      <h2 class="themes__title" id="themes-title" data-i18n="home.themes.title">오늘은 어떤 사주가 궁금한가요?</h2>
+      <p class="themes__sub" data-i18n="home.themes.sub">마음에 닿는 테마를 고르고, 태어난 날과 시각만 적으면 두루마리 한 장이 펼쳐져요.</p>
     </header>
     <div class="tgrid" id="theme-grid"><!-- 테마 카드 6개: app.js가 그려요 --></div>
-    <p class="tnote">모든 사주는 무료이고, 로그인도 없어요. 결과 화면에는 오행 소품 쿠팡 파트너스 제휴 링크가 함께 나와요. 결과는 오락·참고용이에요.</p>
-    <noscript><p class="noscript">테마 카드를 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+    <p class="tnote" data-i18n="home.themes.note">모든 사주는 무료이고, 로그인도 없어요. 결과 화면에는 오행 소품 쿠팡 파트너스 제휴 링크가 함께 나와요. 결과는 오락·참고용이에요.</p>
+    <noscript><p class="noscript" data-i18n="home.themes.noscript">테마 카드를 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
   </section>
 
-  <section class="steps" aria-label="이용 방법">
-    <p class="step"><b>一</b><span><b>테마 고르기</b> — 궁금한 주제의 사주 한 장을 펼쳐요.</span></p>
-    <p class="step"><b>二</b><span><b>생년월일시 적기</b> — 양력·음력, 시간을 몰라도 괜찮아요.</span></p>
-    <p class="step"><b>三</b><span><b>두루마리 펼쳐보기</b> — 네 기둥과 오행, 테마 풀이를 한 장으로 읽고 카드 이미지로도 저장해요.</span></p>
+  <section class="steps" aria-label="이용 방법" data-i18n-aria-label="home.steps.label">
+    <p class="step"><b>一</b><span data-i18n-html="home.steps.1"><b>테마 고르기</b> — 궁금한 주제의 사주 한 장을 펼쳐요.</span></p>
+    <p class="step"><b>二</b><span data-i18n-html="home.steps.2"><b>생년월일시 적기</b> — 양력·음력, 시간을 몰라도 괜찮아요.</span></p>
+    <p class="step"><b>三</b><span data-i18n-html="home.steps.3"><b>두루마리 펼쳐보기</b> — 네 기둥과 오행, 테마 풀이를 한 장으로 읽고 카드 이미지로도 저장해요.</span></p>
   </section>
 
-  <section class="fb-invite" aria-label="의견 보내기">
+  <section class="fb-invite" aria-label="의견 보내기" data-i18n-aria-label="home.fb.label">
     <a class="fb-invite__link" href="feedback.html">
       <span class="fb-invite__seal" aria-hidden="true">書</span>
-      <span class="fb-invite__text">더 나은 한 장을 만들어요</span>
-      <span class="fb-invite__cta" aria-hidden="true">의견 보내기 →</span>
+      <span class="fb-invite__text" data-i18n="home.fb.text">더 나은 한 장을 만들어요</span>
+      <span class="fb-invite__cta" aria-hidden="true" data-i18n="home.fb.cta">의견 보내기 →</span>
     </a>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p class="site-footer__disclaimer">이 사주 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
-  <p class="site-footer__meta">결과 화면의 오행 소품은 쿠팡 파트너스 제휴 링크(대가성 문구 표시) · 방문 통계 Google Analytics · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
-  <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="feedback.html">의견 보내기</a></p>
+  <p class="site-footer__disclaimer" data-i18n="common.footer.disclaimer">이 사주 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
+  <p class="site-footer__meta" data-i18n="common.footer.meta">결과 화면의 오행 소품은 쿠팡 파트너스 제휴 링크(대가성 문구 표시) · 방문 통계 Google Analytics · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html" data-i18n="common.footer.terms">이용약관</a><a href="privacy.html" data-i18n="common.footer.privacy">개인정보처리방침</a><a href="feedback.html" data-i18n="common.footer.feedback">의견 보내기</a></p>
 </footer>
 
-<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기" data-i18n-aria-label="common.bgm.off"><span class="bgm-btn__hint" hidden data-i18n="common.bgm.hint">탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label" data-i18n="common.bgm.off">풍악 끄기</span></button>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -203,6 +206,6 @@
 <script src="themes.js" defer></script>
 <script src="mascot.js" defer></script>
 <script src="scene.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=20261223-i18n1" defer></script>
 </body>
 </html>

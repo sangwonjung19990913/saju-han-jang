@@ -97,6 +97,40 @@
   }
   function isYang(g) { return '甲丙戊庚壬'.indexOf(g) !== -1; }
 
+  /* ---------- 다국어 도우미 (i18n.js) ---------- */
+  function L() { return (window.SajuI18n && window.SajuI18n.getLang) ? window.SajuI18n.getLang() : 'ko'; }
+  function T(key, fallback, vars) {
+    if (window.SajuI18n && window.SajuI18n.t) return window.SajuI18n.t(key, vars, fallback);
+    return fallback;
+  }
+  function elName(el) { return T('ny.el.' + el, el); }
+  function elLabelL(el) {
+    if (L() === 'ko') return el + '(' + WX_HANJA[el] + ')';
+    var nm = elName(el);
+    if (L() === 'en') return nm + ' (' + WX_HANJA[el] + ')';
+    return nm;
+  }
+  function elListL(list) { return list.map(elLabelL).join(L() === 'en' ? ', ' : '·'); }
+  function monthName(m) { return T('ny.monthname.' + m, m + '월', { m: m }); }
+  function monthLabel(m) { return T('ny.month.no', m + '월', { m: m, mn: monthName(m) }); }
+  function pillarLabel(p) {
+    var map = { year: ['ny.res.pillar.label.year', '연주'], month: ['ny.res.pillar.label.month', '월주'], day: ['ny.res.pillar.label.day', '일주'], time: ['ny.res.pillar.label.time', '시주'] };
+    var m = map[p.key] || [null, p.label];
+    return T(m[0], p.label || m[1]);
+  }
+  function hourLabelL(res) {
+    if (res.hour === null || res.hour === undefined) return T('ny.hour.unknown', '시간 모름');
+    var z = res.hourZhi;
+    var zl = (L() === 'en') ? T('ny.zhi.' + z, ZHI_KO[z]) : z;
+    return T('ny.hour.opt', res.hour + '시 (' + ZHI_KO[z] + '시)', { h: res.hour, z: zl });
+  }
+  function termText(term) {
+    if (L() === 'ko') return term.text;
+    var name = T('ny.term.' + term.h, term.dis, { h: term.h });
+    if (!term.month) return T('ny.term.approx', term.text, { name: name });
+    return T('ny.term.from', term.text, { name: name, m: term.month, d: term.day, h: term.hour });
+  }
+
   /* ============================================================
      풍악(고전 음악) BGM + 짧은 연출음 — app.js와 같은 방식 (순수 HTMLAudioElement)
      * audio/pungnyu.mp3 (78초 루프) — 기본 켜짐, localStorage 'saju-bgm' 유지
@@ -215,7 +249,7 @@
         fadeTo(0, 450, function () { try { if (audio) audio.pause(); } catch (e) {} });
       }
       syncBtn();
-      if (!silent) toast(on ? '풍악을 켰어요. 긴장이 감도는 풍악이 흘러요.' : '풍악을 껐어요.');
+      if (!silent) toast(on ? T('common.bgm.toast_on', '풍악을 켰어요. 긴장이 감도는 풍악이 흘러요.') : T('common.bgm.toast_off', '풍악을 껐어요.'));
     }
     function pluck(notes) {
       if (!on || !started || !ctx) return;
@@ -243,9 +277,9 @@
       btn.classList.toggle('is-on', on);
       btn.classList.toggle('is-waiting', on && !started);
       btn.setAttribute('aria-pressed', String(on));
-      btn.setAttribute('aria-label', on ? '풍악 끄기' : '풍악 켜기');
+      btn.setAttribute('aria-label', on ? T('common.bgm.off', '풍악 끄기') : T('common.bgm.on', '풍악 켜기'));
       var lb = btn.querySelector('.bgm-btn__label');
-      if (lb) lb.textContent = on ? '풍악 끄기' : '풍악 켜기';
+      if (lb) lb.textContent = on ? T('common.bgm.off', '풍악 끄기') : T('common.bgm.on', '풍악 켜기');
       var hint = btn.querySelector('.bgm-btn__hint');
       if (hint) hint.hidden = !(on && !started);
     }
@@ -517,39 +551,39 @@
       var s = tbl && tbl[base.h];
       if (s) {
         var mo = s.getMonth(), d = s.getDay(), hr = s.getHour();
-        return { dis: base.dis, text: base.dis + ' ' + mo + '월 ' + d + '일 ' + hr + '시 무렵', month: mo, day: d, hour: hr };
+        return { h: base.h, dis: base.dis, text: base.dis + ' ' + mo + '월 ' + d + '일 ' + hr + '시 무렵', month: mo, day: d, hour: hr };
       }
     } catch (e) {}
-    return { dis: base.dis, text: base.dis + ' 무렵', month: 0, day: 0, hour: 0 };
+    return { h: base.h, dis: base.dis, text: base.dis + ' 무렵', month: 0, day: 0, hour: 0 };
   }
 
   function validateInput(o) {
     if (o.calendar === 'solar') {
-      if (!(o.y >= 1900 && o.y <= 2100)) return '태어난 날을 1900년부터 2100년 사이로 골라주시오.';
+      if (!(o.y >= 1900 && o.y <= 2100)) return T('ny.err.date.range', '태어난 날을 1900년부터 2100년 사이로 골라주시오.');
       var dim = new Date(o.y, o.m, 0).getDate();
-      if (!(o.m >= 1 && o.m <= 12) || !(o.d >= 1 && o.d <= dim)) return '달력에 없는 날짜요. 태어난 날을 다시 확인해 주시오.';
+      if (!(o.m >= 1 && o.m <= 12) || !(o.d >= 1 && o.d <= dim)) return T('ny.err.date.invalid', '달력에 없는 날짜요. 태어난 날을 다시 확인해 주시오.');
     } else {
-      if (!(o.y >= 1900 && o.y <= 2100)) return '음력은 1900년부터 2100년 사이로 골라주시오.';
-      if (!(o.m >= 1 && o.m <= 12)) return '음력 달을 다시 골라주시오.';
+      if (!(o.y >= 1900 && o.y <= 2100)) return T('ny.err.lunar.range', '음력은 1900년부터 2100년 사이로 골라주시오.');
+      if (!(o.m >= 1 && o.m <= 12)) return T('ny.err.lunar.month', '음력 달을 다시 골라주시오.');
       try {
         var ly = LunarYear.fromYear(o.y);
         var lm = ly.getMonth(o.leap ? -o.m : o.m);
         if (!lm) {
           if (o.leap) {
             var leapM = ly.getLeapMonth();
-            if (leapM === 0) return o.y + '년은 윤달이 없는 해요. ‘윤달이오’ 체크를 풀어주시오.';
-            return o.y + '년의 윤달은 윤' + leapM + '월이오. 달을 다시 골라주시오.';
+            if (leapM === 0) return T('ny.err.lunar.noleap', o.y + '년은 윤달이 없는 해요. ‘윤달이오’ 체크를 풀어주시오.', { y: o.y });
+            return T('ny.err.lunar.leapmonth', o.y + '년의 윤달은 윤' + leapM + '월이오. 달을 다시 골라주시오.', { y: o.y, lm: leapM });
           }
-          return '음력 ' + o.y + '년에는 ' + o.m + '월이 없소. 달을 다시 골라주시오.';
+          return T('ny.err.lunar.missing', '음력 ' + o.y + '년에는 ' + o.m + '월이 없소. 달을 다시 골라주시오.', { y: o.y, m: o.m });
         }
         var days = lm.getDayCount();
-        if (o.d < 1) return '음력 날짜를 다시 골라주시오.';
-        if (o.d > days) return '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월은 ' + days + '일까지요. 날짜를 다시 골라주시오.';
+        if (o.d < 1) return T('ny.err.lunar.day', '음력 날짜를 다시 골라주시오.');
+        if (o.d > days) return T('ny.err.lunar.dayrange', '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월은 ' + days + '일까지요. 날짜를 다시 골라주시오.', { y: o.y, l: o.leap ? (L() === 'ko' ? '윤' : T('ny.res.leapchar', '윤')) : '', m: o.m, days: days });
       } catch (e) {
-        return '음력 날짜를 확인하지 못했소. 날짜를 다시 골라주시오.';
+        return T('ny.err.lunar.unknown', '음력 날짜를 확인하지 못했소. 날짜를 다시 골라주시오.');
       }
     }
-    if (o.hour !== null && o.hour !== undefined && !(o.hour >= 0 && o.hour <= 23)) return '태어난 시각을 다시 골라주시오.';
+    if (o.hour !== null && o.hour !== undefined && !(o.hour >= 0 && o.hour <= 23)) return T('ny.err.hour', '태어난 시각을 다시 골라주시오.');
     return null;
   }
 
@@ -590,11 +624,13 @@
     var missing = WX.filter(function (w) { return wxCount[w] === 0; });
 
     var lunarMonth = lunar.getMonth();
+    var wdNum = new Date(solar.getYear(), solar.getMonth() - 1, solar.getDay()).getDay();
     var dates = {
       solarY: solar.getYear(), solarM: solar.getMonth(), solarD: solar.getDay(),
-      lunarY: lunar.getYear(), lunarM: Math.abs(lunarMonth), lunarD: lunar.getDay(), lunarLeap: lunarMonth < 0
+      lunarY: lunar.getYear(), lunarM: Math.abs(lunarMonth), lunarD: lunar.getDay(), lunarLeap: lunarMonth < 0,
+      weekdayN: wdNum
     };
-    var weekday = DAY_KO[new Date(dates.solarY, dates.solarM - 1, dates.solarD).getDay()];
+    var weekday = DAY_KO[wdNum];
 
     var dayGan = ec.getDayGan();
     var dayEl = GAN_WX[dayGan];
@@ -633,6 +669,7 @@
       yearZhi: ec.getYearZhi(), monthZhi: ec.getMonthZhi(), dayZhi: ec.getDayZhi(), timeZhi: timeZhi,
       zodiac: SHENGXIAO[ec.getYearZhi()],
       dates: dates, weekday: weekday, hourLabel: hourLabel,
+      hour: (o.hour === null || o.hour === undefined) ? null : o.hour, hourZhi: timeZhi,
       saeun: saeun, months: months, targetYear: YEAR
     };
   }
@@ -644,13 +681,13 @@
     var maxA = Math.max(after['목'], after['화'], after['토'], after['금'], after['수']);
     var topA = WX.filter(function (w) { return after[w] === maxA; });
     var out = '';
-    if (filled.length) out += '세운 丁未가 비어 있던 ' + filled.map(elLabel).join('·') + ' 기운을 채워 주니, 막혀 있던 자리에 숨통이 트이오. ';
+    if (filled.length) out += T('ny.res.balance.filled', '세운 丁未가 비어 있던 ' + filled.map(elLabel).join('·') + ' 기운을 채워 주니, 막혀 있던 자리에 숨통이 트이오. ', { els: elListL(filled) });
     if (topA.indexOf('화') !== -1 || topA.indexOf('토') !== -1) {
-      out += '丁(정화)과 未(미토)가 보태져 ' + topA.map(elLabel).join('·') + ' 기운이 가장 넉넉해진 한 해라, 기세가 좋은 만큼 절제가 귀하오.';
+      out += T('ny.res.balance.top1', '丁(정화)과 未(미토)가 보태져 ' + topA.map(elLabel).join('·') + ' 기운이 가장 넉넉해진 한 해라, 기세가 좋은 만큼 절제가 귀하오.', { els: elListL(topA) });
     } else {
-      out += '丁(정화)과 未(미토)가 보태져도 ' + topA.map(elLabel).join('·') + ' 기운이 가장 넉넉하니, 타고난 기운을 그대로 살리며 火·土의 숨결을 곁들이시오.';
+      out += T('ny.res.balance.top2', '丁(정화)과 未(미토)가 보태져도 ' + topA.map(elLabel).join('·') + ' 기운이 가장 넉넉하니, 타고난 기운을 그대로 살리며 火·土의 숨결을 곁들이시오.', { els: elListL(topA) });
     }
-    if (res.chars < 8) out += ' (시간을 몰라 여섯 글자로 본 것이오 — 시주가 더해지면 결이 조금 달라질 수 있소.)';
+    if (res.chars < 8) out += T('ny.res.balance.six', ' (시간을 몰라 여섯 글자로 본 것이오 — 시주가 더해지면 결이 조금 달라질 수 있소.)');
     return out;
   }
 
@@ -709,69 +746,86 @@
      결과 HTML (한지 두루마리)
      ============================================================ */
   function pillarHtml(p, idx) {
+    var label = pillarLabel(p);
     if (p.unknown) {
-      return '<div class="pillar pillar--unknown reveal" style="--i:' + idx + '" role="group" aria-label="시주 모름">' +
-        '<span class="pillar__label">시주</span>' +
-        '<div class="glyph glyph--unknown"><span>모름</span></div>' +
+      return '<div class="pillar pillar--unknown reveal" style="--i:' + idx + '" role="group" aria-label="' + esc(T('ny.res.pillar.unknown.aria', '시주 모름')) + '">' +
+        '<span class="pillar__label">' + esc(label) + '</span>' +
+        '<div class="glyph glyph--unknown"><span>' + esc(T('ny.res.pillar.unknown.tag', '모름')) + '</span></div>' +
         '</div>';
     }
     var se = GAN_WX[p.gan], ze = ZHI_WX[p.zhi];
     var isDay = p.key === 'day';
-    var aria = p.label + ' ' + p.gan + p.zhi + ' (천간 ' + se + ', 지지 ' + ze + ')' + (isDay ? ', 일간 ' + GAN_KO[p.gan] + se + ' 나' : '');
+    var gz = p.gan + p.zhi;
+    var aria = T('ny.res.pillar.aria', label + ' ' + gz + ' (천간 ' + se + ', 지지 ' + ze + ')', { label: label, gz: gz, se: elName(se), ze: elName(ze) });
+    if (isDay) aria += T('ny.res.pillar.aria.me', ', 일간 ' + GAN_KO[p.gan] + se + ' 나', { gan: GAN_KO[p.gan] + se });
     return '<div class="pillar' + (isDay ? ' pillar--day' : '') + ' reveal" style="--i:' + idx + '" role="group" aria-label="' + esc(aria) + '">' +
-      '<span class="pillar__label">' + p.label + '</span>' +
+      '<span class="pillar__label">' + esc(label) + '</span>' +
       '<div class="glyph glyph--stem" style="--wx:' + WX_COLOR[se] + '">' +
         '<span class="glyph__char">' + p.gan + '</span>' +
-        '<span class="glyph__tag">' + se + ' ' + WX_HANJA[se] + '</span>' +
-        (isDay ? '<span class="glyph__me">나</span>' : '') +
+        '<span class="glyph__tag">' + elName(se) + ' ' + WX_HANJA[se] + '</span>' +
+        (isDay ? '<span class="glyph__me">' + esc(T('ny.res.pillar.me', '나')) + '</span>' : '') +
       '</div>' +
       '<div class="glyph glyph--branch" style="--wx:' + WX_COLOR[ze] + '">' +
         '<span class="glyph__char">' + p.zhi + '</span>' +
-        '<span class="glyph__tag">' + ze + ' ' + WX_HANJA[ze] + '</span>' +
+        '<span class="glyph__tag">' + elName(ze) + ' ' + WX_HANJA[ze] + '</span>' +
       '</div>' +
       '</div>';
   }
 
   function wxRowsHtml(res) {
+    var uc = T('ny.unit.count', '개');
     return WX.map(function (el, i) {
       var n = res.wxCount[el];
       var w = Math.round((n / 8) * 100);
       return '<div class="wx-row" style="--wx:' + WX_COLOR[el] + '">' +
-        '<div class="wx-row__name">' + el + '<span>' + WX_HANJA[el] + '</span></div>' +
-        '<div class="wx-row__track" role="img" aria-label="' + el + ' ' + n + '개"><div class="wx-row__fill" style="--w:' + w + '%;--i:' + i + '"></div></div>' +
-        '<div class="wx-row__count">' + n + '<span>개</span></div>' +
+        '<div class="wx-row__name">' + esc(elName(el)) + '<span>' + WX_HANJA[el] + '</span></div>' +
+        '<div class="wx-row__track" role="img" aria-label="' + esc(elName(el) + ' ' + n + uc) + '"><div class="wx-row__fill" style="--w:' + w + '%;--i:' + i + '"></div></div>' +
+        '<div class="wx-row__count">' + n + '<span>' + esc(uc) + '</span></div>' +
       '</div>';
     }).join('');
   }
 
   function monthCardHtml(mo) {
     var st = SHISHEN_TEXT[mo.ssGroup] || SHISHEN_TEXT['인성'];
-    return '<article class="ny-month reveal" style="--i:9" aria-label="' + esc(mo.m + '월 ' + mo.gz + ' ' + mo.ko + ' ' + mo.info.kw) + '">' +
+    var kw = T('ny.month.' + mo.m + '.kw', mo.info.kw);
+    var intro = T('ny.month.' + mo.m + '.intro', mo.info.intro || '');
+    var term = termText(mo.term);
+    var ssName = T('ny.ssname.' + mo.ss, SHISHEN_KO[mo.ss] || '');
+    var ssGroup = T('ny.ssgroup.' + mo.ssGroup, mo.ssGroup);
+    var opp = T('ny.ss.' + mo.ssGroup + '.opp', st.opp);
+    var cau = T('ny.ss.' + mo.ssGroup + '.cau', st.cau);
+    var ml = monthLabel(mo.m);
+    return '<article class="ny-month reveal" style="--i:9" aria-label="' + esc(ml + ' ' + mo.gz + ' ' + mo.ko + ' ' + kw) + '">' +
       '<header class="ny-month__head">' +
-        '<span class="ny-month__no">' + mo.m + '월</span>' +
+        '<span class="ny-month__no">' + esc(ml) + '</span>' +
         '<span class="ny-month__gz">' + mo.gz + ' <small>' + mo.ko + '</small></span>' +
-        '<span class="ny-month__kw">' + esc(mo.info.kw) + '</span>' +
+        '<span class="ny-month__kw">' + esc(kw) + '</span>' +
       '</header>' +
-      '<p class="ny-month__term">절기 · ' + esc(mo.term.text) + '부터</p>' +
-      '<span class="ny-month__ten">' + esc(mo.ssKo + '(' + (SHISHEN_HANJA[mo.ss] || '') + ') · ' + mo.ssGroup) + '</span>' +
-      '<p class="ny-month__intro">' + esc(mo.info.intro) + '</p>' +
-      '<p class="ny-month__line ny-month__line--opp"><b>기회</b><span>' + esc(st.opp) + '</span></p>' +
-      '<p class="ny-month__line ny-month__line--cau"><b>주의</b><span>' + esc(st.cau) + '</span></p>' +
+      '<p class="ny-month__term">' + esc(T('ny.res.month.term', '절기 · ' + term + '부터', { term: term })) + '</p>' +
+      '<span class="ny-month__ten">' + esc(ssName + '(' + (SHISHEN_HANJA[mo.ss] || '') + ') · ' + ssGroup) + '</span>' +
+      '<p class="ny-month__intro">' + esc(intro) + '</p>' +
+      '<p class="ny-month__line ny-month__line--opp"><b>' + esc(T('ny.res.month.opp', '기회')) + '</b><span>' + esc(opp) + '</span></p>' +
+      '<p class="ny-month__line ny-month__line--cau"><b>' + esc(T('ny.res.month.cau', '주의')) + '</b><span>' + esc(cau) + '</span></p>' +
     '</article>';
   }
 
   function teaserHtml(mo) {
     var st = SHISHEN_TEXT[mo.ssGroup] || SHISHEN_TEXT['인성'];
-    return '<div class="ny-teaser ny-teaser--locked reveal" style="--i:9" aria-label="' + esc(mo.m + '월 ' + mo.info.kw) + ' — 본문은 잠겨 있소">' +
+    var kw = T('ny.month.' + mo.m + '.kw', mo.info.kw);
+    var teaser = T('ny.month.' + mo.m + '.teaser', mo.info.teaser || '');
+    var opp = T('ny.ss.' + mo.ssGroup + '.opp', st.opp);
+    var cau = T('ny.ss.' + mo.ssGroup + '.cau', st.cau);
+    var aria = T('ny.res.teaser.aria', mo.m + '월 ' + kw + ' — 본문은 잠겨 있소', { m: mo.m, mn: monthName(mo.m), kw: kw });
+    return '<div class="ny-teaser ny-teaser--locked reveal" style="--i:9" aria-label="' + esc(aria) + '">' +
       '<div class="ny-teaser__head">' +
         '<span class="ny-teaser__gz">' + mo.gz + '</span>' +
-        '<span class="ny-teaser__badge">잠금</span>' +
+        '<span class="ny-teaser__badge">' + esc(T('ny.res.teaser.badge', '잠금')) + '</span>' +
       '</div>' +
-      '<span class="ny-teaser__kw">' + esc(mo.m) + '월 — ' + esc(mo.info.kw) + '</span>' +
+      '<span class="ny-teaser__kw">' + esc(T('ny.res.teaser.kw', mo.m + '월 — ' + kw, { m: mo.m, mn: monthName(mo.m), kw: kw })) + '</span>' +
       '<div class="ny-teaser__blur" aria-hidden="true">' +
-        '<p>' + esc(mo.info.teaser) + '</p>' +
-        '<p class="ny-teaser__line"><b class="ny-teaser__tag ny-teaser__tag--opp">기회</b>' + esc(st.opp) + '</p>' +
-        '<p class="ny-teaser__line"><b class="ny-teaser__tag ny-teaser__tag--cau">주의</b>' + esc(st.cau) + '</p>' +
+        '<p>' + esc(teaser) + '</p>' +
+        '<p class="ny-teaser__line"><b class="ny-teaser__tag ny-teaser__tag--opp">' + esc(T('ny.res.month.opp', '기회')) + '</b>' + esc(opp) + '</p>' +
+        '<p class="ny-teaser__line"><b class="ny-teaser__tag ny-teaser__tag--cau">' + esc(T('ny.res.month.cau', '주의')) + '</b>' + esc(cau) + '</p>' +
       '</div>' +
     '</div>';
   }
@@ -781,38 +835,62 @@
     var worry = findById(WORRIES, o.worry) || WORRIES[4];
     var rel = findById(RELATIONS, o.relation) || RELATIONS[0];
     var job = findById(JOBS, o.job) || JOBS[0];
-    var jobLabel = job.id === 'custom' ? (o.jobText ? '직접 입력: ' + o.jobText : '직접 입력') : job.label;
+    var jobLabel = job.id === 'custom'
+      ? (o.jobText ? T('ny.job.custompref', '직접 입력: ' + o.jobText, { x: o.jobText }) : T('ny.job.custom.label', '직접 입력'))
+      : T('ny.job.' + job.id + '.label', job.label);
     var jobCtx = job.id === 'custom'
-      ? JOB_CTX.custom.replace('{x}', o.jobText || '')
-      : JOB_CTX[job.id];
-    var worryText = WX_WORRY[res.dayEl][worry.id];
+      ? T('ny.jobctx.custom', JOB_CTX.custom.replace('{x}', o.jobText || ''), { x: o.jobText || '' })
+      : T('ny.jobctx.' + job.id, JOB_CTX[job.id]);
+    var worryText = T('ny.wxworry.' + res.dayEl + '.' + worry.id, WX_WORRY[res.dayEl][worry.id]);
+    var worryShort = T('ny.worry.' + worry.id + '.short', worry.short);
+    var worryTitle = T('ny.worry.' + worry.id + '.title', worry.title);
+    var worryLabel = T('ny.worry.' + worry.id + '.label', worry.label);
+    var relLabel = T('ny.rel.' + rel.id + '.label', rel.label);
+    var relCtx = T('ny.relctx.' + rel.id, REL_CTX[rel.id]);
+    var dayP1 = T('ny.day.' + res.dayGan + '.p1', day.p1);
+    var dayP2 = T('ny.day.' + res.dayGan + '.p2', day.p2);
+    var dayClose = T('ny.day.' + res.dayGan + '.close', day.close);
+    var nudge = T('ny.nudge.' + worry.id, WORRY_NUDGE[worry.id]);
 
     var d = res.dates;
     var name = (o.name || '').trim();
-    var lunarStr = '음력 ' + d.lunarY + '년 ' + (d.lunarLeap ? '윤' : '') + d.lunarM + '월 ' + d.lunarD + '일';
-    var solarStr = '양력 ' + d.solarY + '년 ' + d.solarM + '월 ' + d.solarD + '일 (' + res.weekday + ')';
-    var bits = [res.hourLabel ? res.hourLabel : '시간 모름'];
-    if (o.gender === 'm') bits.push('남');
-    if (o.gender === 'f') bits.push('여');
+    var wd = T('ny.weekday.' + d.weekdayN, res.weekday);
+    var mnS = monthName(d.solarM), mnL = monthName(d.lunarM);
+    var leapC = d.lunarLeap ? T('ny.res.leapchar', '윤') : '';
+    var lunarStr = T('ny.res.date.lunar', '음력 ' + d.lunarY + '년 ' + (d.lunarLeap ? '윤' : '') + d.lunarM + '월 ' + d.lunarD + '일',
+      { y: d.lunarY, m: d.lunarM, mn: mnL, d: d.lunarD, l: leapC, lw: d.lunarLeap ? T('ny.res.date.leapword', ' (윤달)') : '' });
+    var solarStr = T('ny.res.date.solar', '양력 ' + d.solarY + '년 ' + d.solarM + '월 ' + d.solarD + '일 (' + res.weekday + ')',
+      { y: d.solarY, m: d.solarM, mn: mnS, d: d.solarD, wd: wd });
+    var bits = [hourLabelL(res)];
+    if (o.gender === 'm') bits.push(T('ny.flow.gender.m', '남'));
+    if (o.gender === 'f') bits.push(T('ny.flow.gender.f', '여'));
+    var zodiacL = T('ny.zodiac.' + res.yearZhi, res.zodiac);
+    var zodiacStr = T('ny.res.zodiac', '띠 ' + res.zodiac + ' (' + res.yearZhi + ')', { z: zodiacL, hz: res.yearZhi });
     var mainDate, subDate;
     if (o.calendar === 'lunar') {
       mainDate = lunarStr + ' · ' + bits.join(' · ');
-      subDate = solarStr + ' · 띠 ' + res.zodiac + ' (' + res.yearZhi + ')';
+      subDate = solarStr + ' · ' + zodiacStr;
     } else {
       mainDate = solarStr + ' · ' + bits.join(' · ');
-      subDate = lunarStr + ' · 띠 ' + res.zodiac + ' (' + res.yearZhi + ')';
+      subDate = lunarStr + ' · ' + zodiacStr;
     }
 
     var se = res.saeun;
-    var sePlain = '丁未(정미) — 천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') ' +
-      SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ') · 지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') ' +
-      SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')';
+    var seSsGan = T('ny.ssname.' + se.ssGan, SHISHEN_KO[se.ssGan]);
+    var seSsZhi = T('ny.ssname.' + se.ssZhi, SHISHEN_KO[se.ssZhi]);
+    var seGanEl = elName(GAN_WX[se.gan]), seZhiEl = elName(ZHI_WX[se.zhi]);
+    var sePlain = T('ny.res.saeun.plain',
+      '丁未(정미) — 천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') ' + SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ') · 지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') ' + SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')',
+      { gz: '丁未', ko: GAN_KO[se.gan] + ZHI_KO[se.zhi], g: se.gan, ge: seGanEl, ss: seSsGan, sh: SHISHEN_HANJA[se.ssGan], z: se.zhi, ze: seZhiEl, ssz: seSsZhi, shz: SHISHEN_HANJA[se.ssZhi] });
 
-    var ilganName = GAN_KO[res.dayGan] + res.dayEl + '(' + res.dayGan + WX_HANJA[res.dayEl] + ')';
+    var ilganName = (L() === 'ko')
+      ? (GAN_KO[res.dayGan] + res.dayEl + '(' + res.dayGan + WX_HANJA[res.dayEl] + ')')
+      : (res.dayGan + (L() === 'en' ? ' ' : '') + elName(res.dayEl) + ' (' + res.dayGan + WX_HANJA[res.dayEl] + ')');
+    var ganTag = T('ny.gantag.' + res.dayGan, GAN_TAG[res.dayGan]);
     var pillarsHtml = res.pillars.map(pillarHtml).join('');
 
     var wxRows = wxRowsHtml(res);
-    var closing = day.close + ' ' + WORRY_NUDGE[worry.id];
+    var closing = dayClose + ' ' + nudge;
 
     var m123 = res.months.slice(0, 3).map(monthCardHtml).join('');
     var m412 = res.months.slice(3).map(teaserHtml).join('');
@@ -822,84 +900,83 @@
       '<div class="scroll__rod scroll__rod--top" aria-hidden="true"></div>' +
       '<article class="scroll__paper">' +
         '<header class="result__head reveal" style="--i:0">' +
-          '<p class="result__eyebrow">사주 한 장 · 2027 신년사주</p>' +
-          '<span class="result__theme">2027 정미년 신년사주</span>' +
-          (name ? '<p class="result__who">' + esc(name) + ' 님의 2027</p>' : '') +
+          '<p class="result__eyebrow">' + esc(T('ny.res.eyebrow', '사주 한 장 · 2027 신년사주')) + '</p>' +
+          '<span class="result__theme">' + esc(T('ny.res.theme', '2027 정미년 신년사주')) + '</span>' +
+          (name ? '<p class="result__who">' + esc(T('ny.res.who', name + ' 님의 2027', { name: name })) + '</p>' : '') +
           '<p class="result__date">' + esc(mainDate) + '</p>' +
           '<p class="result__conv">' + esc(subDate) + '</p>' +
         '</header>' +
-        '<div class="pillars" role="group" aria-label="사주 네 기둥: 연주, 월주, 일주, 시주">' + pillarsHtml + '</div>' +
-        '<p class="result__ilgan reveal" style="--i:5">일간 <b>' + ilganName + '</b> <span>— ' + esc(GAN_TAG[res.dayGan]) + '</span></p>' +
+        '<div class="pillars" role="group" aria-label="' + esc(T('ny.res.pillars.aria', '사주 네 기둥: 연주, 월주, 일주, 시주')) + '">' + pillarsHtml + '</div>' +
+        '<p class="result__ilgan reveal" style="--i:5">' + esc(T('ny.res.ilgan', '일간')) + ' <b>' + esc(ilganName) + '</b> <span>— ' + esc(ganTag) + '</span></p>' +
 
         '<div class="ny-saeun reveal" style="--i:6">' +
-          '<span class="ny-saeun__label">2027 세운</span>' +
+          '<span class="ny-saeun__label">' + esc(T('ny.res.saeun.label', '2027 세운')) + '</span>' +
           '<b class="ny-saeun__gz">' + se.gz + '<small>' + GAN_KO[se.gan] + ZHI_KO[se.zhi] + '</small></b>' +
           '<div class="ny-saeun__tags">' +
-            '<span>천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') · ' + SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ')</span>' +
-            '<span>지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') · ' + SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')</span>' +
+            '<span>' + esc(T('ny.res.saeun.tag', '천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') · ' + SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ')', { c: se.gan, we: seGanEl, ss: seSsGan, hn: SHISHEN_HANJA[se.ssGan] })) + '</span>' +
+            '<span>' + esc(T('ny.res.saeun.tagz', '지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') · ' + SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')', { c: se.zhi, we: seZhiEl, ss: seSsZhi, hn: SHISHEN_HANJA[se.ssZhi] })) + '</span>' +
           '</div>' +
         '</div>' +
 
-        '<h3 class="sec-title reveal" style="--i:7">2027 정미년 총운<small>丁未 總運</small></h3>' +
-        '<div class="rblock reveal" style="--i:8"><p>' + esc(day.p1) + '</p></div>' +
-        '<div class="rblock reveal" style="--i:8"><p>' + esc(day.p2) + '</p></div>' +
+        '<h3 class="sec-title reveal" style="--i:7">' + esc(T('ny.res.sec.total', '2027 정미년 총운')) + '<small>' + esc(T('ny.res.sec.total.small', '丁未 總運')) + '</small></h3>' +
+        '<div class="rblock reveal" style="--i:8"><p>' + esc(dayP1) + '</p></div>' +
+        '<div class="rblock reveal" style="--i:8"><p>' + esc(dayP2) + '</p></div>' +
         '<p class="ny-balance reveal" style="--i:9">' + esc(balanceNote(res)) + '</p>' +
 
-        '<h3 class="sec-title reveal" style="--i:9">오행의 균형<small>五行</small></h3>' +
+        '<h3 class="sec-title reveal" style="--i:9">' + esc(T('ny.res.sec.balance', '오행의 균형')) + '<small>' + esc(T('ny.res.sec.balance.small', '五行')) + '</small></h3>' +
         '<div class="wx-list">' + wxRows + '</div>' +
         (window.SAJU_LUCKY ? window.SAJU_LUCKY.html(res, 'newyear') : '') +
 
-        '<h3 class="sec-title reveal" style="--i:9">선택한 고민 맞춤 풀이<small>맞춤</small></h3>' +
+        '<h3 class="sec-title reveal" style="--i:9">' + esc(T('ny.res.sec.worry', '선택한 고민 맞춤 풀이')) + '<small>' + esc(T('ny.res.sec.worry.small', '맞춤')) + '</small></h3>' +
         '<div class="ny-worry reveal" style="--i:9">' +
-          '<span class="ny-worry__pill">궁금한 것 · ' + esc(worry.short) + '</span>' +
-          '<h4>' + esc(worry.title) + '</h4>' +
+          '<span class="ny-worry__pill">' + esc(T('ny.res.worry.pill', '궁금한 것 · ' + worry.short, { short: worryShort })) + '</span>' +
+          '<h4>' + esc(worryTitle) + '</h4>' +
           '<p>' + esc(worryText) + '</p>' +
         '</div>' +
-        '<div class="rblock reveal" style="--i:9"><h4>지금의 관계 · ' + esc(rel.label) + '</h4><p>' + esc(REL_CTX[rel.id]) + '</p></div>' +
-        '<div class="rblock reveal" style="--i:9"><h4>지금 하는 일 · ' + esc(jobLabel) + '</h4><p>' + esc(jobCtx) + '</p></div>' +
-        '<p class="ny-qa reveal" style="--i:9"><b>고른 질문</b> ' + esc(worry.label) + ' <span aria-hidden="true">·</span> <b>세운</b> ' + esc(sePlain) + '</p>' +
+        '<div class="rblock reveal" style="--i:9"><h4>' + esc(T('ny.res.rel.title', '지금의 관계 · ' + rel.label, { label: relLabel })) + '</h4><p>' + esc(relCtx) + '</p></div>' +
+        '<div class="rblock reveal" style="--i:9"><h4>' + esc(T('ny.res.job.title', '지금 하는 일 · ' + jobLabel, { label: jobLabel })) + '</h4><p>' + esc(jobCtx) + '</p></div>' +
+        '<p class="ny-qa reveal" style="--i:9"><b>' + esc(T('ny.res.qa.question', '고른 질문')) + '</b> ' + esc(worryLabel) + ' <span aria-hidden="true">·</span> <b>' + esc(T('ny.res.qa.saeun', '세운')) + '</b> ' + esc(sePlain) + '</p>' +
 
-        '<h3 class="sec-title reveal" style="--i:9">첫 세 달(1~3월) 무료 흐름<small>절기 기준</small></h3>' +
-        '<p class="ny-note reveal" style="--i:9">2027년 1월부터 3월까지, 절기(節氣)로 나눈 달마다의 간지와 기회·주의를 풀어 두었소. 달의 간지는 그 달의 절기가 시작되는 때에 바뀌오.</p>' +
+        '<h3 class="sec-title reveal" style="--i:9">' + esc(T('ny.res.sec.m123', '첫 세 달(1~3월) 무료 흐름')) + '<small>' + esc(T('ny.res.sec.m123.small', '절기 기준')) + '</small></h3>' +
+        '<p class="ny-note reveal" style="--i:9">' + esc(T('ny.res.m123.note', '2027년 1월부터 3월까지, 절기(節氣)로 나눈 달마다의 간지와 기회·주의를 풀어 두었소. 달의 간지는 그 달의 절기가 시작되는 때에 바뀌오.')) + '</p>' +
         '<div class="ny-months">' + m123 + '</div>' +
 
-        '<h3 class="sec-title reveal" style="--i:9">4~12월 흐름<small>4~12월 전체 풀이</small></h3>' +
-        '<p class="ny-note reveal" style="--i:9">4월부터 12월까지, 절기로 나눈 달마다의 간지와 한 줄 제목만 먼저 보여 드리오. 본문 풀이는 흐리게 가려 두었소.</p>' +
+        '<h3 class="sec-title reveal" style="--i:9">' + esc(T('ny.res.sec.m412', '4~12월 흐름')) + '<small>' + esc(T('ny.res.sec.m412.small', '4~12월 전체 풀이')) + '</small></h3>' +
+        '<p class="ny-note reveal" style="--i:9">' + esc(T('ny.res.m412.note', '4월부터 12월까지, 절기로 나눈 달마다의 간지와 한 줄 제목만 먼저 보여 드리오. 본문 풀이는 흐리게 가려 두었소.')) + '</p>' +
         '<div class="ny-paywall reveal" style="--i:9">' +
           '<div class="ny-teasers ny-teasers--locked">' + m412 + '</div>' +
-          '<div class="ny-lock" role="group" aria-label="2027 정미년 4~12월 전체 풀이 잠금 안내">' +
-            '<p class="ny-lock__eyebrow">2027 정미년 · 4~12월</p>' +
-            '<h4 class="ny-lock__title">2027 정미년 4~12월 전체 풀이</h4>' +
-            '<p class="ny-lock__sub">돈·일·인연 들어오는 달 · 조심할 달 · 내 고민 행동 타이밍</p>' +
-            '<p class="ny-lock__price"><s>정가 9,900원</s> <span aria-hidden="true">→</span> <b>런칭 예정 3,900원</b></p>' +
-            '<button class="btn btn--gold btn--sm ny-lock__cta" type="button" id="ny-paywall-cta">3,900원으로 전체 열기</button>' +
-            '<p class="ny-lock__note">아직 결제 전이오. 버튼을 누르면 준비 중 안내를 보여 드리오.</p>' +
+          '<div class="ny-lock" role="group" aria-label="' + esc(T('ny.res.lock.aria', '2027 정미년 4~12월 전체 풀이 잠금 안내')) + '">' +
+            '<p class="ny-lock__eyebrow">' + esc(T('ny.res.lock.eyebrow', '2027 정미년 · 4~12월')) + '</p>' +
+            '<h4 class="ny-lock__title">' + esc(T('ny.res.lock.title', '2027 정미년 4~12월 전체 풀이')) + '</h4>' +
+            '<p class="ny-lock__sub">' + esc(T('ny.res.lock.sub', '돈·일·인연 들어오는 달 · 조심할 달 · 내 고민 행동 타이밍')) + '</p>' +
+            '<p class="ny-lock__price"><s>' + esc(T('ny.res.lock.price.orig', '정가 9,900원')) + '</s> <span aria-hidden="true">→</span> <b>' + esc(T('ny.res.lock.price.now', '런칭 예정 3,900원')) + '</b></p>' +
+            '<button class="btn btn--gold btn--sm ny-lock__cta" type="button" id="ny-paywall-cta">' + esc(T('ny.res.lock.cta', '3,900원으로 전체 열기')) + '</button>' +
+            '<p class="ny-lock__note">' + esc(T('ny.res.lock.note', '아직 결제 전이오. 버튼을 누르면 준비 중 안내를 보여 드리오.')) + '</p>' +
           '</div>' +
         '</div>' +
 
         '<div class="ny-closing reveal" style="--i:9">' +
           '<span class="ny-closing__lady" aria-hidden="true"><span class="mascot mascot--ny-closing"></span></span>' +
           '<div class="ny-closing__bubble">' +
-            '<p class="ny-closing__name">달이 한마디</p>' +
+            '<p class="ny-closing__name">' + esc(T('ny.res.closing.name', '달이 한마디')) + '</p>' +
             '<p>' + esc(closing) + '</p>' +
           '</div>' +
         '</div>' +
 
         '<div class="result__actions reveal" style="--i:9">' +
-          '<button class="btn btn--primary btn--sm" type="button" id="ny-btn-copy">결과 링크 복사</button>' +
-          '<button class="btn btn--gold btn--sm" type="button" id="ny-btn-card">결과 카드 저장</button>' +
+          '<button class="btn btn--primary btn--sm" type="button" id="ny-btn-copy">' + esc(T('ny.res.btn.copy', '결과 링크 복사')) + '</button>' +
+          '<button class="btn btn--gold btn--sm" type="button" id="ny-btn-card">' + esc(T('ny.res.btn.card', '결과 카드 저장')) + '</button>' +
         '</div>' +
         '<div class="result__actions reveal" style="--i:9">' +
-          '<button class="btn btn--ghost btn--sm" type="button" id="ny-btn-again">다시 보기</button>' +
-          '<a class="btn btn--ghost btn--sm" href="index.html">홈으로</a>' +
+          '<button class="btn btn--ghost btn--sm" type="button" id="ny-btn-again">' + esc(T('ny.res.btn.again', '다시 보기')) + '</button>' +
+          '<a class="btn btn--ghost btn--sm" href="index.html">' + esc(T('ny.res.btn.home', '홈으로')) + '</a>' +
         '</div>' +
-        '<p class="ny-disclaimer reveal" style="--i:9">이 풀이는 오락·참고용이오. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
+        '<p class="ny-disclaimer reveal" style="--i:9">' + esc(T('ny.res.disclaimer', '이 풀이는 오락·참고용이오. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.')) + '</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
     '</div>';
   }
-
   /* ============================================================
      카드 이미지 (1080×1350, 순수 canvas)
      ============================================================ */
@@ -950,7 +1027,8 @@
     return lines;
   }
   function drawTag(g, cx, cy, el) {
-    var txt = el + ' ' + WX_HANJA[el];
+    var nm = elName(el);
+    var txt = (nm === WX_HANJA[el]) ? nm : (nm + ' ' + WX_HANJA[el]);
     g.font = '800 22px ' + FONT_SANS;
     var w = g.measureText(txt).width + 26;
     rr(g, cx - w / 2, cy - 16, w, 32, 16);
@@ -975,7 +1053,12 @@
     var worry = findById(WORRIES, o.worry) || WORRIES[4];
     var rel = findById(RELATIONS, o.relation) || RELATIONS[0];
     var job = findById(JOBS, o.job) || JOBS[0];
-    var jobLabel = job.id === 'custom' ? (o.jobText ? '직접 입력: ' + o.jobText : '직접 입력') : job.label;
+    var jobLabel = job.id === 'custom'
+      ? (o.jobText ? T('ny.job.custompref', '직접 입력: ' + o.jobText, { x: o.jobText }) : T('ny.job.custom.label', '직접 입력'))
+      : T('ny.job.' + job.id + '.label', job.label);
+    var dayKey = T('ny.day.' + res.dayGan + '.key', day.key);
+    var worryShort = T('ny.worry.' + worry.id + '.short', worry.short);
+    var relLabel = T('ny.rel.' + rel.id + '.label', rel.label);
 
     /* 1) 쪽빛 밤하늘 */
     var sky = g.createLinearGradient(0, 0, 0, H);
@@ -1090,7 +1173,7 @@
     // 제목 띠 (가운데)
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = '800 30px ' + FONT_SANS;
-    var pillText = '2027 정미년 신년사주';
+    var pillText = T('ny.card.pill', '2027 정미년 신년사주');
     var pillW = g.measureText(pillText).width + 58;
     rr(g, px + pw / 2 - pillW / 2, py + 34, pillW, 52, 26);
     g.fillStyle = '#b93a2b'; g.fill();
@@ -1101,15 +1184,17 @@
     var name = (o.name || '').trim();
     g.fillStyle = '#a97f34';
     g.font = '700 42px ' + FONT_SERIF;
-    g.fillText(name ? name + ' 님의 2027 정미년' : '달 아래, 2027 정미년', px + pw / 2, py + 130);
+    g.fillText(name ? T('ny.card.name', name + ' 님의 2027 정미년', { name: name }) : T('ny.card.noname', '달 아래, 2027 정미년'), px + pw / 2, py + 130);
 
     // 날짜 줄
     var d = res.dates;
+    var wdC = T('ny.weekday.' + d.weekdayN, res.weekday);
+    var leapC = d.lunarLeap ? T('ny.res.leapchar', '윤') : '';
     var dateLine = (o.calendar === 'lunar'
-      ? '음력 ' + d.lunarY + '·' + (d.lunarLeap ? '윤' : '') + d.lunarM + '·' + d.lunarD
-      : '양력 ' + d.solarY + '·' + d.solarM + '·' + d.solarD + ' (' + res.weekday + ')')
-      + (res.hourLabel ? ' · ' + res.hourLabel : ' · 시간 모름')
-      + (o.gender === 'm' ? ' · 남' : o.gender === 'f' ? ' · 여' : '');
+      ? T('ny.card.dateline.lunar', '음력 ' + d.lunarY + '·' + (d.lunarLeap ? '윤' : '') + d.lunarM + '·' + d.lunarD, { y: d.lunarY, m: d.lunarM, d: d.lunarD, l: leapC })
+      : T('ny.card.dateline.solar', '양력 ' + d.solarY + '·' + d.solarM + '·' + d.solarD + ' (' + res.weekday + ')', { y: d.solarY, m: d.solarM, d: d.solarD, wd: wdC }))
+      + ' · ' + hourLabelL(res)
+      + (o.gender === 'm' ? T('ny.card.gender.m', ' · 남') : o.gender === 'f' ? T('ny.card.gender.f', ' · 여') : '');
     g.fillStyle = '#43392a';
     g.font = '600 27px ' + FONT_SANS;
     g.fillText(fitText(g, dateLine, pw - 130), px + pw / 2, py + 180);
@@ -1124,7 +1209,7 @@
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillStyle = '#a97f34';
       g.font = '700 27px ' + FONT_SERIF;
-      g.fillText(p.label, cx, tileY - 22);
+      g.fillText(pillarLabel(p), cx, tileY - 22);
 
       rr(g, tx, tileY, tileW, tileH, 20);
       g.fillStyle = idx === 2 ? '#fffbf2' : 'rgba(255,253,246,0.72)';
@@ -1136,7 +1221,7 @@
       if (p.unknown) {
         g.fillStyle = 'rgba(106,92,68,0.75)';
         g.font = '700 30px ' + FONT_SANS;
-        g.fillText('모름', cx, tileY + tileH / 2);
+        g.fillText(T('ny.card.unknown', '모름'), cx, tileY + tileH / 2);
         return;
       }
       var se = GAN_WX[p.gan], ze = ZHI_WX[p.zhi];
@@ -1166,11 +1251,11 @@
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#b93a2b';
     g.font = '800 22px ' + FONT_SANS;
-    g.fillText('달이의 한 마디', px + pw / 2, py + 574);
+    g.fillText(T('ny.card.word', '달이의 한 마디'), px + pw / 2, py + 574);
 
     g.fillStyle = '#2a2113';
     g.font = '700 31px ' + FONT_SERIF;
-    var lines = wrapLines(g, day.key, 820, 3);
+    var lines = wrapLines(g, dayKey, 820, 3);
     var ly = py + 618;
     lines.forEach(function (line) {
       g.fillText(line, px + pw / 2, ly);
@@ -1178,14 +1263,17 @@
     });
 
     // 고른 질문 · 관계 · 일
-    var ctxLine = '궁금한 것 · ' + worry.short + '   |   관계 · ' + rel.label + '   |   하는 일 · ' + jobLabel;
+    var ctxLine = T('ny.card.ctx', '궁금한 것 · ' + worry.short + '   |   관계 · ' + rel.label + '   |   하는 일 · ' + jobLabel, { w: worryShort, r: relLabel, j: jobLabel });
     g.fillStyle = '#43392a';
     g.font = '600 25px ' + FONT_SANS;
     g.fillText(fitText(g, ctxLine, pw - 120), px + pw / 2, py + 792);
 
     // 세운 십신
     var se2 = res.saeun;
-    var seLine = '일간 ' + GAN_KO[res.dayGan] + res.dayEl + '   ·   2027 ' + se2.gz + ' — ' + SHISHEN_KO[se2.ssGan] + ' · ' + SHISHEN_KO[se2.ssZhi];
+    var se2ssG = T('ny.ssname.' + se2.ssGan, SHISHEN_KO[se2.ssGan]);
+    var se2ssZ = T('ny.ssname.' + se2.ssZhi, SHISHEN_KO[se2.ssZhi]);
+    var dayGanLabel = (L() === 'ko') ? (GAN_KO[res.dayGan] + res.dayEl) : (res.dayGan + (L() === 'en' ? ' ' : '') + elName(res.dayEl));
+    var seLine = T('ny.card.se', '일간 ' + GAN_KO[res.dayGan] + res.dayEl + '   ·   2027 ' + se2.gz + ' — ' + SHISHEN_KO[se2.ssGan] + ' · ' + SHISHEN_KO[se2.ssZhi], { g: dayGanLabel, gz: se2.gz, ss: se2ssG, ssz: se2ssZ });
     g.fillStyle = '#a97f34';
     g.font = '700 25px ' + FONT_SERIF;
     g.fillText(fitText(g, seLine, pw - 120), px + pw / 2, py + 834);
@@ -1203,7 +1291,7 @@
     g.textAlign = 'left';
     g.fillStyle = '#f5eedc';
     g.font = '800 30px ' + FONT_SERIF;
-    g.fillText('사주 한 장', 110, 1304);
+    g.fillText(T('common.nav.brand', '사주 한 장'), 110, 1304);
 
     g.textAlign = 'right';
     g.fillStyle = 'rgba(245,238,220,0.82)';
@@ -1213,7 +1301,7 @@
     g.textAlign = 'center';
     g.fillStyle = 'rgba(245,238,220,0.62)';
     g.font = '500 20px ' + FONT_SANS;
-    g.fillText('오락·참고용 · 의료·법률·투자 같은 중요한 결정의 근거가 아니에요', W / 2, 1331);
+    g.fillText(T('ny.card.footer', '오락·참고용 · 의료·법률·투자 같은 중요한 결정의 근거가 아니에요'), W / 2, 1331);
 
     return cv;
   }
@@ -1235,31 +1323,31 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 1500);
-    toast('카드 이미지를 저장했어요!');
+    toast(T('ny.toast.card.ok', '카드 이미지를 저장했어요!'));
   }
 
   function saveCard() {
     if (!state.res || !state.o) return;
     var cv;
     try { cv = renderCard(state.res, state.o); }
-    catch (e) { toast('카드를 만들지 못했어요. 다시 한 번 눌러주세요.'); return; }
+    catch (e) { toast(T('ny.toast.card.fail', '카드를 만들지 못했어요. 다시 한 번 눌러주세요.')); return; }
     var filename = 'saju-han-jang_newyear_' + dateStamp() + '.png';
     var btn = $('ny-btn-card');
     if (btn) btn.disabled = true;
 
     function handleBlob(blob) {
       if (btn) btn.disabled = false;
-      if (!blob) { toast('카드를 만들지 못했어요. 다시 한 번 눌러주세요.'); return; }
+      if (!blob) { toast(T('ny.toast.card.fail', '카드를 만들지 못했어요. 다시 한 번 눌러주세요.')); return; }
       var file = null;
       var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
       try { file = new File([blob], filename, { type: 'image/png' }); } catch (e) { file = null; }
       if (file && touch && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
         navigator.share({
           files: [file],
-          title: '2027 정미년 달이의 신년사주 — 사주 한 장',
-          text: '2027 정미년 신년사주 · 사주 한 장'
+          title: T('ny.share.title', '2027 정미년 달이의 신년사주 — 사주 한 장'),
+          text: T('ny.share.text', '2027 정미년 신년사주 · 사주 한 장')
         }).then(function () {
-          toast('공유 창을 열었어요!');
+          toast(T('ny.toast.card.share', '공유 창을 열었어요!'));
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return;
           downloadBlob(blob, filename);
@@ -1280,7 +1368,7 @@
       }
     } catch (e) {
       if (btn) btn.disabled = false;
-      toast('카드를 만들지 못했어요. 다시 한 번 눌러주세요.');
+      toast(T('ny.toast.card.fail', '카드를 만들지 못했어요. 다시 한 번 눌러주세요.'));
     }
   }
 
@@ -1308,6 +1396,12 @@
     3: [523.25, 783.99],
     4: [659.25, 783.99]
   };
+  function stepQ(n) { return T('ny.step.q' + n, STEP_Q[n]); }
+  function stepSub(n) { return T('ny.step.s' + n, STEP_SUB[n]); }
+  function topOffset() {
+    var tb = document.querySelector('.topbar');
+    return (tb && tb.offsetHeight ? tb.offsetHeight : 56) + 6;
+  }
 
   function showErr(msg) {
     var el = $('ny-form-error');
@@ -1322,13 +1416,13 @@
   function scrollToFlow() {
     var el = $('ny-flow');
     if (!el) return;
-    var y = el.getBoundingClientRect().top + window.scrollY - 62;
+    var y = el.getBoundingClientRect().top + window.scrollY - topOffset();
     try { window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' }); } catch (e) {}
   }
   function scrollToResult() {
     var el = $('ny-result-section');
     if (!el) return;
-    var y = el.getBoundingClientRect().top + window.scrollY - 62;
+    var y = el.getBoundingClientRect().top + window.scrollY - topOffset();
     try { window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' }); } catch (e) {}
   }
 
@@ -1337,13 +1431,14 @@
     $('ny-result-section').hidden = true;
     $('ny-landing').hidden = false;
     document.body.classList.remove('has-result');
-    markTalk(HERO_LINE);
+    markTalk(T('ny.hero.line', HERO_LINE));
   }
 
-  function renderChoices(container, items, selectedId, onPick) {
+  function renderChoices(container, items, selectedId, onPick, prefix) {
     container.innerHTML = items.map(function (it) {
       var sel = selectedId === it.id;
-      return '<button type="button" class="ny-choice' + (sel ? ' is-selected' : '') + '" data-val="' + esc(it.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + esc(it.label) + '</button>';
+      var lb = prefix ? T(prefix + '.' + it.id + '.label', it.label) : it.label;
+      return '<button type="button" class="ny-choice' + (sel ? ' is-selected' : '') + '" data-val="' + esc(it.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + esc(lb) + '</button>';
     }).join('');
     container.onclick = function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest('.ny-choice') : null;
@@ -1381,11 +1476,11 @@
     for (var i = 0; i < steps.length; i++) {
       steps[i].hidden = (parseInt(steps[i].getAttribute('data-step'), 10) !== n);
     }
-    $('ny-question').textContent = STEP_Q[n];
-    $('ny-step-sub').textContent = STEP_SUB[n];
+    $('ny-question').textContent = stepQ(n);
+    $('ny-step-sub').textContent = stepSub(n);
     $('ny-stepcount').textContent = n + ' / 4';
     showErr('');
-    markTalk(STEP_Q[n]);
+    markTalk(stepQ(n));
     Bgm.pluck(STEP_CHIME[n]);
     if (window.SajuMascot) { try { window.SajuMascot.greet(); } catch (e) {} }
     scrollToFlow();
@@ -1411,15 +1506,15 @@
     renderChoices($('ny-worry-choices'), WORRIES, flow.worry, function (val) {
       flow.worry = val;
       goStep(2);
-    });
+    }, 'ny.worry');
     renderChoices($('ny-rel-choices'), RELATIONS, flow.relation, function (val) {
       flow.relation = val;
       goStep(3);
-    });
+    }, 'ny.rel');
     renderChoices($('ny-job-choices'), JOBS, flow.job, function (val) {
       flow.job = val;
       updateStep3UI();
-    });
+    }, 'ny.job');
     updateStep3UI();
     goStep(flow.step || 1);
   }
@@ -1427,12 +1522,15 @@
   function buildHourSelect() {
     var sel = $('ny-hour');
     if (!sel) return;
-    var html = '<option value="">시간 모름 · 시주 빼고 보기</option>';
+    var cur = sel.value;
+    var html = '<option value="">' + esc(T('ny.hour.select.unknown', '시간 모름 · 시주 빼고 보기')) + '</option>';
     for (var h = 0; h < 24; h++) {
       var z = ZHI_ORDER[Math.floor(((h + 1) % 24) / 2)];
-      html += '<option value="' + h + '">' + h + '시 (' + ZHI_KO[z] + '시)</option>';
+      var zl = (L() === 'en') ? T('ny.zhi.' + z, ZHI_KO[z]) : z;
+      html += '<option value="' + h + '">' + esc(T('ny.hour.opt', h + '시 (' + ZHI_KO[z] + '시)', { h: h, z: zl })) + '</option>';
     }
     sel.innerHTML = html;
+    if (cur !== '' && sel.querySelector('option[value="' + cur + '"]')) sel.value = cur;
   }
   function buildLunarSelects() {
     var ySel = $('ny-lunar-y'), mSel = $('ny-lunar-m'), dSel = $('ny-lunar-d');
@@ -1461,7 +1559,7 @@
     var o = { calendar: cal, gender: gender, name: name, hour: hour, leap: false, y: 0, m: 0, d: 0 };
     if (cal === 'solar') {
       var p = parseDateStr($('ny-birth-solar').value);
-      if (!p) return { error: '태어난 날(양력)을 골라주시오.' };
+      if (!p) return { error: T('ny.err.solar.required', '태어난 날(양력)을 골라주시오.') };
       o.y = p.y; o.m = p.m; o.d = p.d;
     } else {
       o.y = parseInt($('ny-lunar-y').value, 10);
@@ -1532,9 +1630,15 @@
     });
   }
 
+  function shareQuery(o) {
+    var q = buildQuery(o);
+    if (L() !== 'ko') q = 'lang=' + L() + '&' + q;
+    return q;
+  }
+
   function showResult(res, o, scroll) {
     state.res = res; state.o = o;
-    state.shareUrl = location.origin + location.pathname + '?' + buildQuery(o);
+    state.shareUrl = location.origin + location.pathname + '?' + shareQuery(o);
 
     var resultEl = $('ny-result');
     resultEl.innerHTML = buildResultHtml(res, o);
@@ -1551,21 +1655,43 @@
     resultEl.classList.remove('is-open');
     void resultEl.offsetWidth;
     resultEl.classList.add('is-open');
-    markTalk('여덟 글자, 모두 펼쳐 보았소. 2027년의 문을 여는 한 줄이 있었으면 좋겠구려.');
+    markTalk(T('ny.talk.result', '여덟 글자, 모두 펼쳐 보았소. 2027년의 문을 여는 한 줄이 있었으면 좋겠구려.'));
 
     var btnCopy = $('ny-btn-copy'), btnCard = $('ny-btn-card'), btnAgain = $('ny-btn-again');
     if (btnCopy) btnCopy.addEventListener('click', function () {
-      copyText(state.shareUrl).then(function () { toast('결과 링크를 복사했어요!'); })
-        .catch(function () { toast('링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.'); });
+      copyText(state.shareUrl).then(function () { toast(T('ny.toast.copy.ok', '결과 링크를 복사했어요!')); })
+        .catch(function () { toast(T('ny.toast.copy.fail', '링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.')); });
     });
     if (btnCard) btnCard.addEventListener('click', saveCard);
     if (btnAgain) btnAgain.addEventListener('click', function () {
-      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + (L() !== 'ko' ? '?lang=' + L() : '')); } catch (e) {}
       enterFlow(true);
     });
 
     if (scroll !== false) {
       setTimeout(scrollToResult, 70);
+    }
+  }
+
+  /* ---------- 언어가 바뀌면 화면의 동적 문구를 다시 그린다 ---------- */
+  function refreshFlowLang() {
+    var fl = $('ny-flow');
+    if (!fl || fl.hidden) return;
+    renderChoices($('ny-worry-choices'), WORRIES, flow.worry, function (val) { flow.worry = val; goStep(2); }, 'ny.worry');
+    renderChoices($('ny-rel-choices'), RELATIONS, flow.relation, function (val) { flow.relation = val; goStep(3); }, 'ny.rel');
+    renderChoices($('ny-job-choices'), JOBS, flow.job, function (val) { flow.job = val; updateStep3UI(); }, 'ny.job');
+    $('ny-question').textContent = stepQ(flow.step);
+    $('ny-step-sub').textContent = stepSub(flow.step);
+    updateStep3UI();
+  }
+
+  function onLangChange() {
+    buildHourSelect();
+    Bgm.syncBtn();
+    if ($('ny-landing') && !$('ny-landing').hidden) markTalk(T('ny.hero.line', HERO_LINE));
+    refreshFlowLang();
+    if (state.res && state.o && $('ny-result-section') && !$('ny-result-section').hidden) {
+      showResult(state.res, state.o, false);
     }
   }
 
@@ -1579,6 +1705,8 @@
     bindPaywall();
     buildHourSelect();
     buildLunarSelects();
+
+    if (window.SajuI18n && window.SajuI18n.onChange) window.SajuI18n.onChange(onLangChange);
 
     // 랜딩 CTA
     var startBtn = $('ny-start');
@@ -1598,7 +1726,7 @@
       if (flow.job === 'custom') {
         var t = ($('ny-job-custom').value || '').trim().slice(0, 40);
         if (!t) {
-          toast('어떤 일을 하고 계신지 한 줄 적어주시오.');
+          toast(T('ny.err.job.custom', '어떤 일을 하고 계신지 한 줄 적어주시오.'));
           try { $('ny-job-custom').focus(); } catch (e) {}
           return;
         }
@@ -1626,7 +1754,7 @@
       var o = readForm();
       if (o.error) { showErr(o.error); return; }
       if (!o.name) {
-        showErr('성함이 어찌 되시오? 이름은 밝혀야 하오.');
+        showErr(T('ny.flow.name.help', '성함이 어찌 되시오? 이름은 밝혀야 하오.'));
         try { $('ny-name').focus(); } catch (e) {}
         return;
       }
@@ -1638,10 +1766,10 @@
       o.jobText = flow.job === 'custom' ? (flow.jobText || ($('ny-job-custom').value || '').trim().slice(0, 40)) : '';
       var res;
       try { res = calc(o); } catch (e) {
-        showErr('사주를 계산하지 못했어요. 날짜를 다시 확인해 주세요.');
+        showErr(T('ny.err.calc', '사주를 계산하지 못했어요. 날짜를 다시 확인해 주세요.'));
         return;
       }
-      try { history.pushState(null, '', location.pathname + '?' + buildQuery(o)); } catch (e) {}
+      try { history.pushState(null, '', location.pathname + '?' + shareQuery(o)); } catch (e) {}
       showResult(res, o, true);
       Bgm.pluck([392, 523.25, 659.25, 783.99]);
     });
@@ -1668,7 +1796,7 @@
       }
     }
     showLanding();
-    markTalk(HERO_LINE);
+    markTalk(T('ny.hero.line', HERO_LINE));
   }
 
   window.SajuNewyear = {

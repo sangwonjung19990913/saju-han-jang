@@ -72,6 +72,22 @@
 
   var DEFAULT_EL = '목';
 
+  /* 다국어(i18n.js) — 없으면 한국어 원문 */
+  function tr(key, fallback, vars) {
+    if (window.SajuI18n && window.SajuI18n.t) return window.SajuI18n.t(key, vars, fallback);
+    return fallback;
+  }
+  function curLang() {
+    return (window.SajuI18n && window.SajuI18n.getLang) ? window.SajuI18n.getLang() : 'ko';
+  }
+  function elLabel(el, hanja) {
+    var lang = curLang();
+    if (lang === 'ko') return el + '(' + hanja + ')';
+    var nm = tr('ny.el.' + el, el);
+    if (lang === 'en') return nm + ' (' + hanja + ')';
+    return nm;
+  }
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -90,22 +106,29 @@
     var it = ITEMS[el];
     if (!it) return '';
     var pageName = page === 'newyear' ? 'newyear' : 'saju';
-    var label = el + '(' + it.hanja + ')';
-    return '<section class="lucky reveal" style="--i:8" data-el="' + esc(el) + '" aria-label="부족한 ' + esc(label) + ' 기운 채우는 소품 안내">' +
-      '<p class="lucky__ad">[광고] · 쿠팡 파트너스</p>' +
-      '<h3 class="lucky__title">부족한 ' + esc(label) + ' 기운 채우는 소품</h3>' +
-      '<p class="lucky__lead">' + esc(it.lead) + '</p>' +
+    var label = elLabel(el, it.hanja);
+    var lang = curLang();
+    var lead = tr('lucky.el.' + el + '.lead', it.lead);
+    var desc = tr('lucky.el.' + el + '.desc', it.desc);
+    var alt = tr('lucky.el.' + el + '.alt', it.alt);
+    var ship = tr('lucky.ship', it.ship);
+    var disc = esc(DISCLOSURE);
+    if (lang !== 'ko') disc += '<br><span class="lucky__disc-tr">' + esc(tr('lucky.disc', '')) + '</span>';
+    return '<section class="lucky reveal" style="--i:8" data-el="' + esc(el) + '" aria-label="' + esc(tr('lucky.aria', '부족한 ' + label + ' 기운 채우는 소품 안내', { el: label })) + '">' +
+      '<p class="lucky__ad">' + esc(tr('lucky.ad', '[광고] · 쿠팡 파트너스')) + '</p>' +
+      '<h3 class="lucky__title">' + esc(tr('lucky.title', '부족한 ' + label + ' 기운 채우는 소품', { el: label })) + '</h3>' +
+      '<p class="lucky__lead">' + esc(lead) + '</p>' +
       '<article class="lucky-card">' +
-        '<div class="lucky-card__thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" width="360" height="360" loading="lazy" decoding="async"></div>' +
+        '<div class="lucky-card__thumb"><img src="' + esc(it.img) + '" alt="' + esc(alt) + '" width="360" height="360" loading="lazy" decoding="async"></div>' +
         '<div class="lucky-card__body">' +
           '<h4 class="lucky-card__name">' + esc(it.name) + '</h4>' +
-          '<p class="lucky-card__meta"><b>' + esc(it.price) + '</b> · ' + esc(it.ship) + '</p>' +
-          '<p class="lucky-card__desc">' + esc(it.desc) + '</p>' +
-          '<a class="lucky-card__btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-lucky-el="' + esc(el) + '" data-lucky-page="' + pageName + '">보러 가기 →</a>' +
+          '<p class="lucky-card__meta"><b>' + esc(it.price) + '</b> · ' + esc(ship) + '</p>' +
+          '<p class="lucky-card__desc">' + esc(desc) + '</p>' +
+          '<a class="lucky-card__btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-lucky-el="' + esc(el) + '" data-lucky-page="' + pageName + '">' + esc(tr('lucky.btn', '보러 가기 →')) + '</a>' +
         '</div>' +
       '</article>' +
-      '<p class="lucky__note">가격·재고는 2026년 12월 22일 기준이고 바뀔 수 있어요. 소품은 분위기를 채워 주는 선택지일 뿐, 운을 보장하지는 않아요.</p>' +
-      '<p class="lucky__disc">' + esc(DISCLOSURE) + '</p>' +
+      '<p class="lucky__note">' + esc(tr('lucky.note', '가격·재고는 2026년 12월 22일 기준이고 바뀔 수 있어요. 소품은 분위기를 채워 주는 선택지일 뿐, 운을 보장하지는 않아요.')) + '</p>' +
+      '<p class="lucky__disc">' + disc + '</p>' +
     '</section>';
   }
 

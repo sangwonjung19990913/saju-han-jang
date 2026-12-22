@@ -53,6 +53,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  /* 다국어(i18n.js) — 없으면 한국어 fallback */
+  function tr(key, fallback, vars) {
+    if (window.SajuI18n && window.SajuI18n.t) return window.SajuI18n.t(key, vars, fallback);
+    return fallback;
+  }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function parseDateStr(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
@@ -231,7 +236,7 @@
         fadeTo(0, 450, function () { try { if (audio) audio.pause(); } catch (e) {} });
       }
       syncBtn();
-      if (!silent) toast(on ? '풍악을 켰어요. 긴장이 감도는 풍악이 흘러요.' : '풍악을 껐어요.');
+      if (!silent) toast(on ? tr('common.bgm.toast_on', '풍악을 켰어요. 긴장이 감도는 풍악이 흘러요.') : tr('common.bgm.toast_off', '풍악을 껐어요.'));
     }
     function pluck(notes) {
       // 풍악이 켜져 있을 때만: 가야금 느낌의 짧은 뜯는 소리 (ctx가 없으면 조용히 넘어간다)
@@ -260,9 +265,9 @@
       btn.classList.toggle('is-on', on);
       btn.classList.toggle('is-waiting', on && !started);
       btn.setAttribute('aria-pressed', String(on));
-      btn.setAttribute('aria-label', on ? '풍악 끄기' : '풍악 켜기');
+      btn.setAttribute('aria-label', on ? tr('common.bgm.off', '풍악 끄기') : tr('common.bgm.on', '풍악 켜기'));
       var lb = btn.querySelector('.bgm-btn__label');
-      if (lb) lb.textContent = on ? '풍악 끄기' : '풍악 켜기';
+      if (lb) lb.textContent = on ? tr('common.bgm.off', '풍악 끄기') : tr('common.bgm.on', '풍악 켜기');
       var hint = btn.querySelector('.bgm-btn__hint');
       if (hint) hint.hidden = !(on && !started);
     }
@@ -459,18 +464,21 @@
   function initHome() {
     var grid = $('theme-grid');
     if (!grid) return;
+    var badge = tr('home.themes.badge', '무료');
     grid.innerHTML = window.SAJU_THEMES.map(function (t) {
+      var tName = tr('home.theme.' + t.id + '.name', t.name);
+      var tHook = tr('home.theme.' + t.id + '.hook', t.hook);
       // 제목 앞 단어를 주홍으로 강조: '건물주 사주' → <em>건물주</em> 사주
-      var sp = t.name.lastIndexOf(' ');
-      var main = sp > 0 ? t.name.slice(0, sp) : t.name;
-      var tail = sp > 0 ? t.name.slice(sp) : '';
-      return '<a class="tcard" href="saju.html?t=' + encodeURIComponent(t.id) + '" style="--accent:' + t.accent + '" aria-label="' + esc(t.name + ' — ' + t.hook + ' (무료)') + '">' +
+      var sp = tName.lastIndexOf(' ');
+      var main = sp > 0 ? tName.slice(0, sp) : tName;
+      var tail = sp > 0 ? tName.slice(sp) : '';
+      return '<a class="tcard" href="saju.html?t=' + encodeURIComponent(t.id) + '" style="--accent:' + t.accent + '" aria-label="' + esc(tName + ' — ' + tHook + ' (' + badge + ')') + '">' +
         '<img class="tcard__img" src="' + esc(t.img) + '" alt="' + esc(t.imgAlt) + '" width="720" height="960" loading="lazy" decoding="async">' +
         '<span class="tcard__shade" aria-hidden="true"></span>' +
-        '<span class="tcard__top"><span class="tcard__badge">무료</span><span class="tcard__seal" aria-hidden="true">' + t.seal + '</span></span>' +
+        '<span class="tcard__top"><span class="tcard__badge">' + esc(badge) + '</span><span class="tcard__seal" aria-hidden="true">' + t.seal + '</span></span>' +
         '<span class="tcard__body">' +
           '<span class="tcard__name"><em>' + esc(main) + '</em>' + esc(tail) + '</span>' +
-          '<span class="tcard__hook">' + esc(t.hook) + '</span>' +
+          '<span class="tcard__hook">' + esc(tHook) + '</span>' +
         '</span>' +
         '</a>';
     }).join('');
@@ -1478,12 +1486,15 @@
     if (!bubble) return;
     var goBtn = $('mascot-go');
     var textEl = $('mascot-text');
-    var lines = [
-      '오늘의 운세를 한번 보시겠소?',
-      '태어난 날을 알려주시면 여덟 글자를 펼쳐 보이겠소.',
-      '어떤 사주가 궁금하시오? 건물주도, 코인도 있소.',
-      '마음에 드는 사주를 골라 보시오.'
-    ];
+    function mascotLines() {
+      return [
+        tr('home.mascot.0', '오늘의 운세를 한번 보시겠소?'),
+        tr('home.mascot.1', '태어난 날을 알려주시면 여덟 글자를 펼쳐 보이겠소.'),
+        tr('home.mascot.2', '어떤 사주가 궁금하시오? 건물주도, 코인도 있소.'),
+        tr('home.mascot.3', '마음에 드는 사주를 골라 보시오.')
+      ];
+    }
+    var lines = mascotLines();
     var idx = 0, timer = null;
     var reduce = reduceMotion();
     function typeLine(line, done) {
@@ -1519,6 +1530,12 @@
     } else {
       setTimeout(function () { typeLine(lines[0], next); }, 900);
     }
+    window.addEventListener('saju:langchange', function () {
+      lines = mascotLines();
+      idx = 0;
+      clearInterval(timer); clearTimeout(timer);
+      textEl.textContent = lines[0];
+    });
   }
 
   function initScrim() {
@@ -1533,6 +1550,12 @@
     initMascot();
     Bgm.init();
     initScrim();
+    if (window.SajuI18n && window.SajuI18n.onChange) {
+      window.SajuI18n.onChange(function () {
+        initHome();
+        Bgm.syncBtn();
+      });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
