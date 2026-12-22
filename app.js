@@ -694,6 +694,7 @@
         '<div class="wx-list">' + wxRows + '</div>' +
         '<p class="ohaeng__sum reveal" style="--i:6">' + esc(sumText) + '</p>' +
         '<p class="ohaeng__missing reveal" style="--i:7">' + esc(missText) + '</p>' +
+        (window.SAJU_LUCKY ? window.SAJU_LUCKY.html(res, 'saju') : '') +
 
         '<h3 class="sec-title reveal" style="--i:7">' + esc(theme.name) + ' 풀이<small>한 장</small></h3>' +
         signalHtml +

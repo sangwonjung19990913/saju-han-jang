@@ -626,6 +626,154 @@ body.page-newyear.is-scrolled .scrim { opacity: 1; }
 .ny-teaser__kw { display: block; margin-top: 4px; font-size: .68rem; font-weight: 800; color: var(--cheong); letter-spacing: .04em; }
 .ny-teaser p { margin: 4px 0 0; font-size: .78rem; line-height: 1.62; color: var(--ink-2); word-break: keep-all; }
 
+/* ---------- 4~12월 블러 잠금 + 수요 테스트 카드 ---------- */
+.ny-paywall { position: relative; margin: 0 0 6px; }
+.ny-teaser--locked .ny-teaser__kw {
+  font-family: var(--font-serif);
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: var(--ink);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.ny-teaser__blur {
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  pointer-events: none;
+}
+.ny-teaser__blur p { margin: 4px 0 0; font-size: .76rem; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.ny-teaser__line { display: flex; align-items: flex-start; gap: 4px; }
+.ny-teaser__tag {
+  flex: none;
+  margin-top: 1px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: .56rem;
+  font-weight: 800;
+  line-height: 1.7;
+  color: #fff;
+}
+.ny-teaser__tag--opp { background: var(--cheong); }
+.ny-teaser__tag--cau { background: var(--red-2); }
+
+.ny-lock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: min(88%, 330px);
+  padding: 15px 15px 13px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(216, 177, 95, .62);
+  background: linear-gradient(180deg, #1b2c62 0%, #0e173a 100%);
+  box-shadow: 0 24px 46px -18px rgba(5, 10, 30, .92), inset 0 0 0 1px rgba(216, 177, 95, .16);
+  color: var(--hanji);
+  text-align: center;
+}
+.ny-lock__eyebrow {
+  margin: 0 0 3px;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: var(--gold-2);
+}
+.ny-lock__title {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  color: #fbf5e6;
+  word-break: keep-all;
+}
+.ny-lock__sub {
+  margin: 0 0 9px;
+  font-size: .72rem;
+  line-height: 1.55;
+  color: rgba(245, 238, 220, .82);
+  word-break: keep-all;
+}
+.ny-lock__price { margin: 0 0 10px; font-size: .76rem; color: rgba(245, 238, 220, .75); }
+.ny-lock__price s { opacity: .7; }
+.ny-lock__price b { color: var(--gold-2); font-weight: 800; font-size: .88rem; }
+.ny-lock__cta { width: 100%; }
+.ny-lock__note {
+  margin: 7px 0 0;
+  font-size: .62rem;
+  line-height: 1.5;
+  color: rgba(245, 238, 220, .58);
+  word-break: keep-all;
+}
+
+/* ---------- 결제 전 안내 모달 (실제 결제 없음) ---------- */
+.ny-modal[hidden] { display: none !important; }
+.ny-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ny-modal__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 24, .76);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.ny-modal__card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 360px);
+  padding: 20px 18px 16px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(216, 177, 95, .62);
+  background: linear-gradient(180deg, #1b2c62 0%, #0e173a 100%);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(216, 177, 95, .16);
+  color: var(--hanji);
+  text-align: center;
+}
+.ny-modal__eyebrow {
+  margin: 0 0 4px;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: var(--gold-2);
+}
+.ny-modal__title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #fbf5e6;
+}
+.ny-modal__text {
+  margin: 0 0 15px;
+  font-size: .9rem;
+  line-height: 1.78;
+  color: rgba(245, 238, 220, .93);
+  word-break: keep-all;
+}
+.ny-modal__actions { display: flex; flex-direction: column; gap: 8px; }
+.ny-modal__actions .btn { width: 100%; }
+.ny-modal .btn--ghost {
+  color: var(--hanji);
+  background: rgba(245, 238, 220, .08);
+  border-color: rgba(216, 177, 95, .45);
+}
+body.ny-modal-open { overflow: hidden; }
+
 .ny-closing {
   display: flex;
   align-items: flex-end;

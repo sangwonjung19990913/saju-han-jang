@@ -761,14 +761,18 @@
   }
 
   function teaserHtml(mo) {
-    return '<div class="ny-teaser reveal" style="--i:9">' +
+    var st = SHISHEN_TEXT[mo.ssGroup] || SHISHEN_TEXT['인성'];
+    return '<div class="ny-teaser ny-teaser--locked reveal" style="--i:9" aria-label="' + esc(mo.m + '월 ' + mo.info.kw) + ' — 본문은 잠겨 있소">' +
       '<div class="ny-teaser__head">' +
-        '<span class="ny-teaser__no">' + mo.m + '월</span>' +
         '<span class="ny-teaser__gz">' + mo.gz + '</span>' +
-        '<span class="ny-teaser__badge">추후 공개 예정</span>' +
+        '<span class="ny-teaser__badge">잠금</span>' +
       '</div>' +
-      '<span class="ny-teaser__kw">' + esc(mo.info.kw) + '</span>' +
-      '<p>' + esc(mo.info.teaser) + '</p>' +
+      '<span class="ny-teaser__kw">' + esc(mo.m) + '월 — ' + esc(mo.info.kw) + '</span>' +
+      '<div class="ny-teaser__blur" aria-hidden="true">' +
+        '<p>' + esc(mo.info.teaser) + '</p>' +
+        '<p class="ny-teaser__line"><b class="ny-teaser__tag ny-teaser__tag--opp">기회</b>' + esc(st.opp) + '</p>' +
+        '<p class="ny-teaser__line"><b class="ny-teaser__tag ny-teaser__tag--cau">주의</b>' + esc(st.cau) + '</p>' +
+      '</div>' +
     '</div>';
   }
 
@@ -843,6 +847,7 @@
 
         '<h3 class="sec-title reveal" style="--i:9">오행의 균형<small>五行</small></h3>' +
         '<div class="wx-list">' + wxRows + '</div>' +
+        (window.SAJU_LUCKY ? window.SAJU_LUCKY.html(res, 'newyear') : '') +
 
         '<h3 class="sec-title reveal" style="--i:9">선택한 고민 맞춤 풀이<small>맞춤</small></h3>' +
         '<div class="ny-worry reveal" style="--i:9">' +
@@ -858,9 +863,19 @@
         '<p class="ny-note reveal" style="--i:9">2027년 1월부터 3월까지, 절기(節氣)로 나눈 달마다의 간지와 기회·주의를 풀어 두었소. 달의 간지는 그 달의 절기가 시작되는 때에 바뀌오.</p>' +
         '<div class="ny-months">' + m123 + '</div>' +
 
-        '<h3 class="sec-title reveal" style="--i:9">4~12월 예고<small>추후 공개 예정</small></h3>' +
-        '<p class="ny-note reveal" style="--i:9">4월부터 12월까지는 달의 간지와 큰 흐름만 미리 적어 두었소. 상세한 기회·주의 풀이는 추후 이 페이지에서 열어 드릴 예정이오.</p>' +
-        '<div class="ny-teasers">' + m412 + '</div>' +
+        '<h3 class="sec-title reveal" style="--i:9">4~12월 흐름<small>4~12월 전체 풀이</small></h3>' +
+        '<p class="ny-note reveal" style="--i:9">4월부터 12월까지, 절기로 나눈 달마다의 간지와 한 줄 제목만 먼저 보여 드리오. 본문 풀이는 흐리게 가려 두었소.</p>' +
+        '<div class="ny-paywall reveal" style="--i:9">' +
+          '<div class="ny-teasers ny-teasers--locked">' + m412 + '</div>' +
+          '<div class="ny-lock" role="group" aria-label="2027 정미년 4~12월 전체 풀이 잠금 안내">' +
+            '<p class="ny-lock__eyebrow">2027 정미년 · 4~12월</p>' +
+            '<h4 class="ny-lock__title">2027 정미년 4~12월 전체 풀이</h4>' +
+            '<p class="ny-lock__sub">돈·일·인연 들어오는 달 · 조심할 달 · 내 고민 행동 타이밍</p>' +
+            '<p class="ny-lock__price"><s>정가 9,900원</s> <span aria-hidden="true">→</span> <b>런칭 예정 3,900원</b></p>' +
+            '<button class="btn btn--gold btn--sm ny-lock__cta" type="button" id="ny-paywall-cta">3,900원으로 전체 열기</button>' +
+            '<p class="ny-lock__note">아직 결제 전이오. 버튼을 누르면 준비 중 안내를 보여 드리오.</p>' +
+          '</div>' +
+        '</div>' +
 
         '<div class="ny-closing reveal" style="--i:9">' +
           '<span class="ny-closing__lady" aria-hidden="true"><span class="mascot mascot--ny-closing"></span></span>' +
@@ -1457,6 +1472,66 @@
     return o;
   }
 
+  /* ============================================================
+     4~12월 전체 풀이 — 결제 전 안내 모달 (실제 결제 없음)
+     ============================================================ */
+  var paywallBound = false;
+  var paywallLastFocus = null;
+
+  function openPaywallModal() {
+    var modal = $('ny-paywall-modal');
+    if (!modal) return;
+    paywallLastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('ny-modal-open');
+    var closeBtn = $('ny-paywall-close');
+    if (closeBtn) setTimeout(function () { try { closeBtn.focus(); } catch (e) {} }, 30);
+  }
+
+  function closePaywallModal() {
+    var modal = $('ny-paywall-modal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('ny-modal-open');
+    if (paywallLastFocus && paywallLastFocus.focus) { try { paywallLastFocus.focus(); } catch (e) {} }
+  }
+
+  function bindPaywall() {
+    if (paywallBound) return;
+    paywallBound = true;
+    document.addEventListener('click', function (ev) {
+      var t = ev.target, cta = null, close = null, fb = null, dim = null;
+      while (t && t !== document) {
+        if (t.nodeType === 1) {
+          if (t.id === 'ny-paywall-cta') cta = t;
+          else if (t.id === 'ny-paywall-close') close = t;
+          else if (t.id === 'ny-paywall-feedback') fb = t;
+          else if (t.getAttribute && t.getAttribute('data-paywall-dismiss') !== null) dim = t;
+        }
+        t = t.parentNode;
+      }
+      if (cta) {
+        ev.preventDefault();
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'paywall_cta_click', { product: 'newyear_2027_full', price: 3900 });
+        }
+        openPaywallModal();
+      } else if (close || dim) {
+        closePaywallModal();
+      } else if (fb) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'paywall_feedback_click', { product: 'newyear_2027_full' });
+        }
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        var modal = $('ny-paywall-modal');
+        if (modal && !modal.hidden) closePaywallModal();
+      }
+    });
+  }
+
   function showResult(res, o, scroll) {
     state.res = res; state.o = o;
     state.shareUrl = location.origin + location.pathname + '?' + buildQuery(o);
@@ -1501,6 +1576,7 @@
     var root = $('newyear-main');
     if (!root) return;
 
+    bindPaywall();
     buildHourSelect();
     buildLunarSelects();
 

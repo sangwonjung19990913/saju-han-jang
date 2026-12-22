@@ -12,7 +12,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="newyear.css">
+<link rel="stylesheet" href="newyear.css?v=20261222-lucky1">
+<link rel="stylesheet" href="lucky-items.css?v=20261222-lucky1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
 </head>
@@ -97,7 +98,7 @@
     <section class="ny-cta-box" aria-label="신년운세 시작">
       <p class="ny-cta-box__line">생년월일시만 알려주시면 2027년 총운과 첫 세 달의 흐름을 무료로 펼쳐 드리오.</p>
       <button class="btn btn--gold btn--big" type="button" id="ny-start">내 신년운세 확인하기</button>
-      <p class="ny-cta-box__note">무료 · 로그인 없음 · 광고 없음 · 결과는 오락·참고용</p>
+      <p class="ny-cta-box__note">무료 · 로그인 없음 · 결과는 오락·참고용</p>
     </section>
   </section>
 
@@ -197,7 +198,7 @@
 
 <footer class="site-footer">
   <p class="site-footer__disclaimer">이 사주 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거는 아니에요.</p>
-  <p class="site-footer__meta">광고·제휴 링크 없음 · 방문 통계 Google Analytics · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
+  <p class="site-footer__meta">결과 화면의 오행 소품은 쿠팡 파트너스 제휴 링크(대가성 문구 표시) · 방문 통계 Google Analytics · 사주 계산 lunar-javascript (MIT) · © 사주 한 장</p>
   <p class="site-footer__links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="feedback.html">의견 보내기</a></p>
 </footer>
 
@@ -205,12 +206,27 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- 4~12월 전체 풀이: 결제 전 안내 모달 (실제 결제 없음) -->
+<div class="ny-modal" id="ny-paywall-modal" hidden>
+  <div class="ny-modal__dim" data-paywall-dismiss></div>
+  <div class="ny-modal__card" role="dialog" aria-modal="true" aria-labelledby="ny-paywall-modal-title" aria-describedby="ny-paywall-modal-text">
+    <p class="ny-modal__eyebrow">아직 준비 중이오</p>
+    <h4 class="ny-modal__title" id="ny-paywall-modal-title">4~12월 전체 풀이</h4>
+    <p class="ny-modal__text" id="ny-paywall-modal-text">아직 결제 오픈 준비 중이오. 먼저 눌러 주신 분들의 관심으로 4~12월 전체 풀이를 곧 열어 드릴 것이오.</p>
+    <div class="ny-modal__actions">
+      <a class="btn btn--gold btn--sm" id="ny-paywall-feedback" href="feedback.html">오픈되면 알려 주세요 → 의견 남기기</a>
+      <button class="btn btn--ghost btn--sm" type="button" id="ny-paywall-close">닫기</button>
+    </div>
+  </div>
+</div>
+
 <noscript>
   <p class="noscript">사주 한 장은 자바스크립트로 계산해요. 브라우저에서 자바스크립트를 켜주세요.</p>
 </noscript>
 
 <script src="vendor/lunar.js" defer></script>
 <script src="mascot.js" defer></script>
-<script src="newyear.js?v=20271231" defer></script>
+<script src="lucky-items.js?v=20261222-lucky1" defer></script>
+<script src="newyear.js?v=20261222-lucky1" defer></script>
 </body>
 </html>
