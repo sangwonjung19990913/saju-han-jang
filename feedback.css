@@ -79,9 +79,11 @@
   font-size: .72rem;
   line-height: 1.6;
   color: var(--ink-2);
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
 }
+.feedback__url::-webkit-scrollbar { display: none; }
 .feedback__copy {
   flex: none;
   min-height: 40px;
