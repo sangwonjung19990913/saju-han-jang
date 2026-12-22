@@ -29,9 +29,9 @@
   var GENDER_KO = { f: '여성', m: '남성' };
 
   var STATUS = {
-    crush: { key: 'crush', ko: '썸 · 초기', short: '썸·초기', badge: '썸·초기 궁합' },
+    crush: { key: 'crush', ko: '썸 · 초기', short: '썸·초기', badge: '설렘 궁합' },
     dating: { key: 'dating', ko: '연애 중', short: '연애 중', badge: '연인 궁합' },
-    long: { key: 'long', ko: '결혼 · 장기', short: '결혼·장기', badge: '장기 궁합' }
+    long: { key: 'long', ko: '결혼 · 장기', short: '결혼·장기', badge: '부부 궁합' }
   };
   function statusOf(v) { return STATUS[v] || STATUS.dating; }
 
