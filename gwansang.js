@@ -173,10 +173,10 @@
   };
 
   var TONE = {
-    upper: { tone: '차분한', role: '전략가형' },
-    middle: { tone: '반듯한', role: '개척자형' },
-    lower: { tone: '넉넉한', role: '큰그릇형' },
-    even: { tone: '담담한', role: '균형형' }
+    upper: { tone: '차분한', role: '전략가' },
+    middle: { tone: '반듯한', role: '개척자' },
+    lower: { tone: '넉넉한', role: '큰그릇' },
+    even: { tone: '담담한', role: '균형' }
   };
 
   var GI_TEXT = {
@@ -790,8 +790,10 @@
     g.fillText(res.gi.cardTitle, px + 78, giY + 21);
     g.fillStyle = '#fbf5e6';
     g.font = '700 21px ' + F.FONT_SERIF;
-    var giLines = F.wrapLines(g, res.gi.line, pw - 160, 1);
-    g.fillText(giLines[0] || '', px + 78, giY + 51);
+    var giLines = F.wrapLines(g, res.gi.line, pw - 160, 2);
+    for (var li = 0; li < giLines.length; li++) {
+      g.fillText(giLines[li], px + 78, giY + (giLines.length === 1 ? 51 : 45 + li * 22));
+    }
 
     /* 안내 */
     g.textAlign = 'center';
