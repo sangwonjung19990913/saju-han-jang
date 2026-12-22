@@ -108,6 +108,8 @@ html[data-lang="en"] .ny-title {
   font-size: clamp(1.75rem, 8.2vw, 2.55rem);
   letter-spacing: .01em;
 }
+html[data-lang="en"] .ny-month__no { font-size: 1.02rem; }
+html[data-lang="en"] .ny-month__kw { white-space: normal; }
 html[data-lang="en"] .ny-intro__title,
 html[data-lang="en"] .themes__title,
 html[data-lang="en"] .fmt-hub__title { letter-spacing: .01em; word-break: normal; }

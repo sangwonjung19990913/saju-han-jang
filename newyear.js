@@ -110,9 +110,17 @@
     if (L() === 'en') return nm + ' (' + WX_HANJA[el] + ')';
     return nm;
   }
-  function elListL(list) { return list.map(elLabelL).join(L() === 'en' ? ', ' : '·'); }
+  function elListL(list) {
+    if (L() === 'ko') return list.map(elLabel).join('·');
+    var sep = L() === 'en' ? ' and ' : (L() === 'ja' ? '・' : '、');
+    return list.map(elName).join(sep);
+  }
+  function glyphTag(el) {
+    var nm = elName(el);
+    return nm === WX_HANJA[el] ? nm : nm + ' ' + WX_HANJA[el];
+  }
   function monthName(m) { return T('ny.monthname.' + m, m + '월', { m: m }); }
-  function monthLabel(m) { return T('ny.month.no', m + '월', { m: m, mn: monthName(m) }); }
+  function monthLabel(m) { return T('ny.res.month.no', m + '월', { m: m, mn: monthName(m) }); }
   function pillarLabel(p) {
     var map = { year: ['ny.res.pillar.label.year', '연주'], month: ['ny.res.pillar.label.month', '월주'], day: ['ny.res.pillar.label.day', '일주'], time: ['ny.res.pillar.label.time', '시주'] };
     var m = map[p.key] || [null, p.label];
@@ -757,17 +765,17 @@
     var isDay = p.key === 'day';
     var gz = p.gan + p.zhi;
     var aria = T('ny.res.pillar.aria', label + ' ' + gz + ' (천간 ' + se + ', 지지 ' + ze + ')', { label: label, gz: gz, se: elName(se), ze: elName(ze) });
-    if (isDay) aria += T('ny.res.pillar.aria.me', ', 일간 ' + GAN_KO[p.gan] + se + ' 나', { gan: GAN_KO[p.gan] + se });
+    if (isDay) aria += T('ny.res.pillar.aria.me', ', 일간 ' + GAN_KO[p.gan] + se + ' 나', { gan: (L() === 'ko') ? (GAN_KO[p.gan] + se) : (p.gan + (L() === 'en' ? ' ' : '') + elName(se)) });
     return '<div class="pillar' + (isDay ? ' pillar--day' : '') + ' reveal" style="--i:' + idx + '" role="group" aria-label="' + esc(aria) + '">' +
       '<span class="pillar__label">' + esc(label) + '</span>' +
       '<div class="glyph glyph--stem" style="--wx:' + WX_COLOR[se] + '">' +
         '<span class="glyph__char">' + p.gan + '</span>' +
-        '<span class="glyph__tag">' + elName(se) + ' ' + WX_HANJA[se] + '</span>' +
+        '<span class="glyph__tag">' + glyphTag(se) + '</span>' +
         (isDay ? '<span class="glyph__me">' + esc(T('ny.res.pillar.me', '나')) + '</span>' : '') +
       '</div>' +
       '<div class="glyph glyph--branch" style="--wx:' + WX_COLOR[ze] + '">' +
         '<span class="glyph__char">' + p.zhi + '</span>' +
-        '<span class="glyph__tag">' + elName(ze) + ' ' + WX_HANJA[ze] + '</span>' +
+        '<span class="glyph__tag">' + glyphTag(ze) + '</span>' +
       '</div>' +
       '</div>';
   }
@@ -791,18 +799,20 @@
     var intro = T('ny.month.' + mo.m + '.intro', mo.info.intro || '');
     var term = termText(mo.term);
     var ssName = T('ny.ssname.' + mo.ss, SHISHEN_KO[mo.ss] || '');
+    var ssHn = SHISHEN_HANJA[mo.ss] || '';
+    var ssDisp = (ssName === ssHn) ? ssName : (ssName + (L() === 'en' ? ' (' : '(') + ssHn + ')');
     var ssGroup = T('ny.ssgroup.' + mo.ssGroup, mo.ssGroup);
     var opp = T('ny.ss.' + mo.ssGroup + '.opp', st.opp);
     var cau = T('ny.ss.' + mo.ssGroup + '.cau', st.cau);
     var ml = monthLabel(mo.m);
-    return '<article class="ny-month reveal" style="--i:9" aria-label="' + esc(ml + ' ' + mo.gz + ' ' + mo.ko + ' ' + kw) + '">' +
+    return '<article class="ny-month reveal" style="--i:9" aria-label="' + esc(ml + ' ' + mo.gz + (L() === 'ko' ? ' ' + mo.ko : '') + ' ' + kw) + '">' +
       '<header class="ny-month__head">' +
         '<span class="ny-month__no">' + esc(ml) + '</span>' +
-        '<span class="ny-month__gz">' + mo.gz + ' <small>' + mo.ko + '</small></span>' +
+        '<span class="ny-month__gz">' + mo.gz + (L() === 'ko' ? ' <small>' + mo.ko + '</small>' : '') + '</span>' +
         '<span class="ny-month__kw">' + esc(kw) + '</span>' +
       '</header>' +
       '<p class="ny-month__term">' + esc(T('ny.res.month.term', '절기 · ' + term + '부터', { term: term })) + '</p>' +
-      '<span class="ny-month__ten">' + esc(ssName + '(' + (SHISHEN_HANJA[mo.ss] || '') + ') · ' + ssGroup) + '</span>' +
+      '<span class="ny-month__ten">' + esc(ssDisp + ' · ' + ssGroup) + '</span>' +
       '<p class="ny-month__intro">' + esc(intro) + '</p>' +
       '<p class="ny-month__line ny-month__line--opp"><b>' + esc(T('ny.res.month.opp', '기회')) + '</b><span>' + esc(opp) + '</span></p>' +
       '<p class="ny-month__line ny-month__line--cau"><b>' + esc(T('ny.res.month.cau', '주의')) + '</b><span>' + esc(cau) + '</span></p>' +
@@ -883,9 +893,10 @@
       '丁未(정미) — 천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') ' + SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ') · 지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') ' + SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')',
       { gz: '丁未', ko: GAN_KO[se.gan] + ZHI_KO[se.zhi], g: se.gan, ge: seGanEl, ss: seSsGan, sh: SHISHEN_HANJA[se.ssGan], z: se.zhi, ze: seZhiEl, ssz: seSsZhi, shz: SHISHEN_HANJA[se.ssZhi] });
 
-    var ilganName = (L() === 'ko')
-      ? (GAN_KO[res.dayGan] + res.dayEl + '(' + res.dayGan + WX_HANJA[res.dayEl] + ')')
-      : (res.dayGan + (L() === 'en' ? ' ' : '') + elName(res.dayEl) + ' (' + res.dayGan + WX_HANJA[res.dayEl] + ')');
+    var ilganName;
+    if (L() === 'ko') ilganName = GAN_KO[res.dayGan] + res.dayEl + '(' + res.dayGan + WX_HANJA[res.dayEl] + ')';
+    else if (L() === 'en') ilganName = res.dayGan + ' ' + elName(res.dayEl) + ' (' + res.dayGan + WX_HANJA[res.dayEl] + ')';
+    else ilganName = res.dayGan + elName(res.dayEl);
     var ganTag = T('ny.gantag.' + res.dayGan, GAN_TAG[res.dayGan]);
     var pillarsHtml = res.pillars.map(pillarHtml).join('');
 
@@ -911,7 +922,7 @@
 
         '<div class="ny-saeun reveal" style="--i:6">' +
           '<span class="ny-saeun__label">' + esc(T('ny.res.saeun.label', '2027 세운')) + '</span>' +
-          '<b class="ny-saeun__gz">' + se.gz + '<small>' + GAN_KO[se.gan] + ZHI_KO[se.zhi] + '</small></b>' +
+          '<b class="ny-saeun__gz">' + se.gz + (L() === 'ko' ? '<small>' + GAN_KO[se.gan] + ZHI_KO[se.zhi] + '</small>' : '') + '</b>' +
           '<div class="ny-saeun__tags">' +
             '<span>' + esc(T('ny.res.saeun.tag', '천간 ' + se.gan + '(' + GAN_WX[se.gan] + ') · ' + SHISHEN_KO[se.ssGan] + '(' + SHISHEN_HANJA[se.ssGan] + ')', { c: se.gan, we: seGanEl, ss: seSsGan, hn: SHISHEN_HANJA[se.ssGan] })) + '</span>' +
             '<span>' + esc(T('ny.res.saeun.tagz', '지지 ' + se.zhi + '(' + ZHI_WX[se.zhi] + ') · ' + SHISHEN_KO[se.ssZhi] + '(' + SHISHEN_HANJA[se.ssZhi] + ')', { c: se.zhi, we: seZhiEl, ss: seSsZhi, hn: SHISHEN_HANJA[se.ssZhi] })) + '</span>' +

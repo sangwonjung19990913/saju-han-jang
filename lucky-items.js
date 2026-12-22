@@ -87,6 +87,16 @@
     if (lang === 'en') return nm + ' (' + hanja + ')';
     return nm;
   }
+  /* 가격 표기: 한국어 "22,300원대 / 10,900원" → ₩22,300+ 등 언어별 표기 */
+  function priceL(p) {
+    var lang = curLang();
+    if (lang === 'ko') return p;
+    var plus = /원대/.test(p);
+    var num = p.replace(/원대?/, '');
+    if (lang === 'en') return '₩' + num + (plus ? '+' : '');
+    if (lang === 'ja') return num + 'ウォン' + (plus ? '〜' : '');
+    return num + ' 韩元' + (plus ? '起' : '');
+  }
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -122,7 +132,7 @@
         '<div class="lucky-card__thumb"><img src="' + esc(it.img) + '" alt="' + esc(alt) + '" width="360" height="360" loading="lazy" decoding="async"></div>' +
         '<div class="lucky-card__body">' +
           '<h4 class="lucky-card__name">' + esc(it.name) + '</h4>' +
-          '<p class="lucky-card__meta"><b>' + esc(it.price) + '</b> · ' + esc(ship) + '</p>' +
+          '<p class="lucky-card__meta"><b>' + esc(priceL(it.price)) + '</b> · ' + esc(ship) + '</p>' +
           '<p class="lucky-card__desc">' + esc(desc) + '</p>' +
           '<a class="lucky-card__btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-lucky-el="' + esc(el) + '" data-lucky-page="' + pageName + '">' + esc(tr('lucky.btn', '보러 가기 →')) + '</a>' +
         '</div>' +
