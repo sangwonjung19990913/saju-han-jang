@@ -290,6 +290,7 @@
           '<button class="btn btn--ghost btn--sm" type="button" id="zod-btn-again">다른 별자리 보기</button>' +
           '<a class="btn btn--ghost btn--sm" href="index.html">홈으로</a>' +
         '</div>' +
+        (window.SajuFunnel ? window.SajuFunnel.html('zodiac') : '') +
         '<p class="ny-disclaimer reveal" style="--i:7">이 풀이는 오락·참고용이오. 별자리 운세는 과학적 근거를 주장하지 않으며, 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +

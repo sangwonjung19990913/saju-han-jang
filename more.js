@@ -645,6 +645,12 @@
     for (var i = 0; i < ms.length; i++) window.SajuMascot.attach(ms[i]);
     setTimeout(function () { try { window.SajuMascot.greet(); } catch (e) {} }, 380);
   }
+  /* 결과 바로 아래 "다음으로 보면 딱 맞는 사주" 추천 블록 */
+  function mountNext(id) {
+    var box = document.getElementById(id);
+    if (!box || !window.SajuFunnel) return;
+    window.SajuFunnel.mount(box, 'more');
+  }
 
   /* ============================================================
      화면 동작 — 탭
@@ -770,6 +776,7 @@
     el.hidden = false;
     attachMascots(el);
     F.markTalk(res.mascotLine);
+    mountNext('hm-next-animal');
   }
   function showAnimal(zid, opts) {
     opts = opts || {};
@@ -881,6 +888,7 @@
     '</article>';
     el.hidden = false;
     F.markTalk(focusInfo.mind);
+    mountNext('hm-next-samjae');
   }
   function showSamjae(zid, opts) {
     opts = opts || {};
@@ -982,6 +990,7 @@
     el.hidden = false;
     attachMascots(el);
     F.markTalk(s.mascot);
+    mountNext('hm-next-draw');
     var again = document.getElementById('hm-draw-again');
     if (again) again.addEventListener('click', function () { triggerDraw(); });
   }
@@ -1065,6 +1074,7 @@
     el.hidden = false;
     attachMascots(el);
     F.markTalk(res.mascotLine);
+    mountNext('hm-next-blood');
   }
   function showBlood(typeId, opts) {
     opts = opts || {};
@@ -1154,6 +1164,7 @@
         '<span class="hm-dream-item__meta"><span class="hm-grade hm-grade--' + gcls + '">' + esc(d.g) + '</span><span class="hm-dream-item__cat">' + esc(d.c) + '</span></span>' +
       '</button>';
     }).join('');
+    mountNext('hm-next-dream');
   }
   function openDreamModal(d) {
     var modal = document.getElementById('hm-dream-modal');

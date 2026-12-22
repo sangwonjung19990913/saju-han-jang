@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="newyear.css">
 <link rel="stylesheet" href="more.css?v=20261221-2">
+<link rel="stylesheet" href="funnel.css?v=20261223-1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
 </head>
@@ -78,6 +79,7 @@
       </div>
       <div class="hm-zgrid" id="hm-animal-grid" role="group" aria-label="열두 띠 고르기"><!-- more.js가 그려요 --></div>
       <section id="hm-animal-result" class="hm-result" hidden aria-live="polite" aria-label="띠별 오늘의 운세 결과"></section>
+      <div class="fun-next-saju-mount" id="hm-next-animal" hidden></div>
     </section>
 
     <!-- ================= 2. 삼재운 ================= -->
@@ -96,6 +98,7 @@
       </div>
       <div class="hm-zgrid" id="hm-samjae-grid" role="group" aria-label="열두 띠 고르기"><!-- more.js가 그려요 --></div>
       <section id="hm-samjae-result" class="hm-result" hidden aria-live="polite" aria-label="삼재운 결과"></section>
+      <div class="fun-next-saju-mount" id="hm-next-samjae" hidden></div>
       <details class="hm-details">
         <summary>열두 띠 삼재표 한눈에 보기 (2026 · 2027)</summary>
         <div id="hm-samjae-table" class="hm-stable-wrap"><!-- more.js가 그려요 --></div>
@@ -119,6 +122,7 @@
         <button class="btn btn--gold btn--big hm-draw-btn" type="button" id="hm-draw-btn">오늘의 한 장 뽑기</button>
       </div>
       <section id="hm-draw-result" class="hm-result" hidden aria-live="polite" aria-label="운세뽑기 결과"></section>
+      <div class="fun-next-saju-mount" id="hm-next-draw" hidden></div>
     </section>
 
     <!-- ================= 4. 혈액형 운세 ================= -->
@@ -135,6 +139,7 @@
       </div>
       <section id="hm-blood-result" class="hm-result" hidden aria-live="polite" aria-label="혈액형 운세 결과"></section>
       <p class="hm-inline-note" id="hm-blood-note">혈액형 성격설은 과학적 근거가 없는 오락용 놀이요. 재미와 참고로만 보시오.</p>
+      <div class="fun-next-saju-mount" id="hm-next-blood" hidden></div>
     </section>
 
     <!-- ================= 5. 꿈해몽 ================= -->
@@ -151,6 +156,7 @@
       </div>
       <div class="hm-dream-empty" id="hm-dream-empty" hidden></div>
       <div class="hm-dgrid" id="hm-dream-list"></div>
+      <div class="fun-next-saju-mount" id="hm-next-dream" hidden></div>
       <noscript><p class="noscript">꿈해몽 사전을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
     </section>
   </div>
@@ -187,6 +193,7 @@
 
 <script src="fortune-common.js" defer></script>
 <script src="mascot.js" defer></script>
-<script src="more.js?v=20261221-3" defer></script>
+<script src="funnel.js?v=20261223-1" defer></script>
+<script src="more.js?v=20261223-1" defer></script>
 </body>
 </html>

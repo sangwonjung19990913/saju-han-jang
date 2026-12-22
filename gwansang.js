@@ -450,6 +450,40 @@
   /* ============================================================
      결과 화면 HTML
      ============================================================ */
+  /* 상세 관상 감정서(10p PDF) — 정직한 수요 테스트 카드 */
+  function pdfCardHtml() {
+    return '<div class="gs-pdf reveal" style="--i:8" id="gs-pdf-card">' +
+      '<p class="gs-pdf__kicker">조선 관상 · 상세 감정서</p>' +
+      '<h3 class="gs-pdf__title">내 얼굴 상세 관상 감정서 (10p PDF)</h3>' +
+      '<p class="gs-pdf__desc">삼정·오관·오행·2027 정미년 조언까지 10페이지 맞춤 리포트 · 첫 20명 얼리버드 4,900원 (정가 9,900원)</p>' +
+      '<img class="gs-pdf__cover" src="assets/gwansang_sample_cover.jpg" alt="조선 관상 상세 감정서 표지 미리보기" width="360" height="510" loading="lazy">' +
+      '<div class="gs-pdf__btns">' +
+        '<a class="btn btn--primary btn--sm gs-pdf__btn" href="assets/gwansang_sample_report.pdf" target="_blank" rel="noopener" id="gs-pdf-sample">샘플 PDF 미리보기</a>' +
+        '<button class="btn btn--gold btn--sm gs-pdf__btn" type="button" id="gs-pdf-cta">4,900원으로 신청하기</button>' +
+      '</div>' +
+      '<p class="gs-pdf__note">※ 분석용 사진은 리포트 발송 후 즉시 영구 파기됩니다. (전통 관상학 기반 오락·참고용)</p>' +
+    '</div>';
+  }
+
+  /* 결제 오픈 전 수요 테스트 모달 */
+  var pdfModalPrevFocus = null;
+  function openPdfModal() {
+    var m = $('gs-pdf-modal');
+    if (!m) return;
+    pdfModalPrevFocus = document.activeElement;
+    m.hidden = false;
+    document.body.classList.add('is-modal-open');
+    var fb = $('gs-pdf-feedback');
+    if (fb) setTimeout(function () { try { fb.focus(); } catch (e) {} }, 30);
+  }
+  function closePdfModal() {
+    var m = $('gs-pdf-modal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove('is-modal-open');
+    if (pdfModalPrevFocus && pdfModalPrevFocus.focus) { try { pdfModalPrevFocus.focus(); } catch (e) {} }
+  }
+
   function buildResultHtml(res) {
     var m = res.metrics, sam = res.samjeong;
     var dom = function (k) { return sam.dominant === k ? ' is-dom' : ''; };
@@ -539,12 +573,11 @@
           '<button class="btn btn--ghost btn--sm" type="button" id="gs-btn-again">다른 사진 보기</button>' +
         '</div>' +
         '<div class="result__actions reveal" style="--i:8">' +
-          '<a class="btn btn--primary btn--sm" href="newyear.html" id="gs-link-newyear">관상이랑 같이 2027 신년사주도 보기 →</a>' +
-        '</div>' +
-        '<div class="result__actions reveal" style="--i:8">' +
           '<a class="btn btn--ghost btn--sm" href="index.html#fun">재미 운세 전체</a>' +
           '<a class="btn btn--ghost btn--sm" href="index.html#themes">테마 사주 보기</a>' +
         '</div>' +
+        pdfCardHtml() +
+        (window.SajuFunnel ? window.SajuFunnel.html('gwansang') : '') +
         '<p class="ny-disclaimer reveal" style="--i:8">이 관상은 오락·참고용이오. 사진의 얼굴 비율로 재미 삼아 풀어 드리는 글이며, 외모를 평가하거나 점수를 매기는 글이 아니오. 미래를 단정하지 않으니 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
@@ -1001,6 +1034,16 @@
       resetToUpload();
     });
 
+    var pdfSample = $('gs-pdf-sample');
+    if (pdfSample) pdfSample.addEventListener('click', function () {
+      ga('gwansang_pdf_sample_click', {});
+    });
+    var pdfCta = $('gs-pdf-cta');
+    if (pdfCta) pdfCta.addEventListener('click', function () {
+      ga('gwansang_pdf_cta_click', {});
+      openPdfModal();
+    });
+
     if (scroll !== false) {
       setTimeout(function () {
         try {
@@ -1034,6 +1077,21 @@
   function init() {
     var root = $('gs-main');
     if (!root) return;
+
+    var pdfModal = $('gs-pdf-modal');
+    if (pdfModal) {
+      var pdfClose = $('gs-pdf-modal-close');
+      if (pdfClose) pdfClose.addEventListener('click', closePdfModal);
+      var pdfBackdrop = $('gs-pdf-modal-backdrop');
+      if (pdfBackdrop) pdfBackdrop.addEventListener('click', closePdfModal);
+      var pdfFeedback = $('gs-pdf-feedback');
+      if (pdfFeedback) pdfFeedback.addEventListener('click', function () {
+        ga('gwansang_pdf_feedback_click', {});
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') closePdfModal();
+      });
+    }
 
     var cam = $('gs-camera');
     if (cam) cam.addEventListener('change', function () {

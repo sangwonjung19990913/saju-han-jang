@@ -316,6 +316,166 @@ body.page-gwansang.is-scrolled .scrim { opacity: 1; }
 .gs-gi__line { margin: 6px 0 0; font-family: var(--font-serif); font-size: .88rem; font-weight: 700; line-height: 1.72; color: rgba(251, 245, 230, .94); word-break: keep-all; }
 .gs-gi__tip { margin: 6px 0 0; font-size: .68rem; line-height: 1.5; color: rgba(245, 238, 220, .72); }
 
+/* 상세 관상 감정서(10p PDF) 수요 테스트 카드 */
+.gs-pdf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  grid-template-areas:
+    "kicker cover"
+    "title cover"
+    "desc cover"
+    "btns btns"
+    "note note";
+  gap: 5px 10px;
+  margin: 16px 0 0;
+  padding: 14px 13px 12px;
+  border-radius: 16px;
+  text-align: left;
+  color: var(--hanji);
+  background:
+    radial-gradient(110% 90% at 90% 0%, rgba(216, 177, 95, .26), rgba(216, 177, 95, 0) 60%),
+    linear-gradient(150deg, #1b2d66 0%, #0c1539 62%, #1c2148 100%);
+  border: 1.5px solid rgba(216, 177, 95, .72);
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .95);
+}
+.gs-pdf__kicker {
+  grid-area: kicker;
+  margin: 0;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--gold-2);
+  word-break: keep-all;
+}
+.gs-pdf__title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fbf5e6;
+  word-break: keep-all;
+}
+.gs-pdf__desc {
+  grid-area: desc;
+  margin: 2px 0 0;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: rgba(251, 245, 230, .9);
+  word-break: keep-all;
+}
+.gs-pdf__cover {
+  grid-area: cover;
+  width: 76px;
+  height: auto;
+  align-self: start;
+  margin-top: 2px;
+  border-radius: 8px;
+  border: 1px solid rgba(216, 177, 95, .55);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .9);
+  display: block;
+}
+.gs-pdf__btns {
+  grid-area: btns;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 7px;
+}
+.gs-pdf__btn {
+  min-height: 46px;
+  padding: 0 6px;
+  font-size: .8rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.gs-pdf__note {
+  grid-area: note;
+  margin: 5px 0 0;
+  font-size: .66rem;
+  line-height: 1.55;
+  color: rgba(245, 238, 220, .76);
+  word-break: keep-all;
+}
+
+/* 결제 오픈 전 수요 테스트 모달 */
+body.is-modal-open { overflow: hidden; }
+.gs-pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.gs-pdf-modal[hidden] { display: none; }
+.gs-pdf-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 22, .74);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.gs-pdf-modal__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 360px;
+  padding: 20px 16px 16px;
+  border-radius: 18px;
+  text-align: center;
+  color: var(--hanji);
+  background:
+    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .24), rgba(216, 177, 95, 0) 58%),
+    linear-gradient(150deg, #1b2d66 0%, #0c1539 64%, #1c2148 100%);
+  border: 1.5px solid rgba(216, 177, 95, .7);
+  box-shadow: 0 26px 60px -20px rgba(0, 0, 0, .95);
+}
+.gs-pdf-modal__kicker {
+  margin: 0 0 4px;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--gold-2);
+}
+.gs-pdf-modal__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: #fbf5e6;
+  word-break: keep-all;
+}
+.gs-pdf-modal__text {
+  margin: 9px 0 0;
+  font-size: .82rem;
+  line-height: 1.65;
+  color: rgba(251, 245, 230, .92);
+  word-break: keep-all;
+}
+.gs-pdf-modal__note {
+  margin: 7px 0 0;
+  font-size: .68rem;
+  line-height: 1.55;
+  color: rgba(245, 238, 220, .68);
+  word-break: keep-all;
+}
+.gs-pdf-modal__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.gs-pdf-modal__actions .btn { min-height: 46px; text-decoration: none; font-size: .84rem; padding: 0 8px; }
+.gs-pdf-modal__actions .btn--ghost {
+  color: var(--hanji);
+  background: rgba(255, 253, 246, .08);
+  border-color: rgba(216, 177, 95, .5);
+}
+
 /* 카드 사진 포함 토글 */
 .gs-photo-opt {
   margin: 14px 0 0;

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="newyear.css">
 <link rel="stylesheet" href="tarot.css?v=20261221-2">
+<link rel="stylesheet" href="funnel.css?v=20261223-1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
 </head>
@@ -81,10 +82,10 @@
 
     <noscript><p class="noscript">카드를 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
 
-    <nav class="fun-cross" aria-label="다른 재미 운세">
+    <nav class="fun-cross" aria-label="다음으로 보면 딱 맞는 사주">
+      <a class="fun-cross__card fun-cross__card--main" href="saju.html" data-funnel-to="saju"><b>테마 사주 6종</b><span>건물주·코인·인연·퇴사 등 6종 →</span></a>
       <a class="fun-cross__card" href="match.html"><b>둘이 궁합</b><span>궁합 한 장 보기 →</span></a>
       <a class="fun-cross__card" href="pastlife.html"><b>전생의 나</b><span>조선 전생 보기 →</span></a>
-      <a class="fun-cross__card" href="index.html#fun"><b>재미 운세</b><span>세 가지 한곳에 →</span></a>
     </nav>
   </section>
 
@@ -110,6 +111,7 @@
 
 <script src="fortune-common.js" defer></script>
 <script src="mascot.js" defer></script>
-<script src="tarot.js?v=20261221-2" defer></script>
+<script src="funnel.js?v=20261223-1" defer></script>
+<script src="tarot.js?v=20261223-1" defer></script>
 </body>
 </html>

@@ -401,7 +401,14 @@
     },
     'talk.result': 'All eight characters are unfolded. I hope one line opens the door to your 2027.',
     'share.title': '2027 New Year Saju with Dari — Saju Han Jang',
-    'share.text': '2027 New Year Saju · Saju Han Jang'
+    'share.text': '2027 New Year Saju · Saju Han Jang',
+    funnel: {
+      aria: 'More sajus to read next',
+      kicker: 'Saju Han Jang · What to read next',
+      copy: 'You\'ve seen 2027\'s big flow — now your life, work and bonds',
+      t: { daeun: '10-Year Daeun', business: 'Business Saju', gwansang: 'Joseon Face Reading' },
+      s: { daeun: 'The big flow of ten years →', business: '2027 business flow →', gwansang: 'Face reading from a photo →' }
+    }
   };
 
   var JA = {
@@ -800,7 +807,14 @@
     },
     'talk.result': '八字、すべてひらきました。2027年の扉を開く一行がありますように。',
     'share.title': '2027 丁未年 ダリの新年四柱 — 四柱一枚',
-    'share.text': '2027 丁未年 新年四柱・四柱一枚'
+    'share.text': '2027 丁未年 新年四柱・四柱一枚',
+    funnel: {
+      aria: '次に読むおすすめの四柱',
+      kicker: '四柱一枚 · 次に読むおすすめ',
+      copy: '2027年の大きな流れを見たなら、一生・仕事・ご縁まで',
+      t: { daeun: '10年大運', business: '事業運 一枚', gwansang: '朝鮮観相 一枚' },
+      s: { daeun: '十年ごとの大きな流れ →', business: '2027年の事業の流れ →', gwansang: '写真で見る顔の観相 →' }
+    }
   };
 
   var ZH = {
@@ -1199,7 +1213,14 @@
     },
     'talk.result': '八个字都已展开。愿其中有一句能为你打开 2027 年的门。',
     'share.title': '2027 丁未年 达丽的新年八字 — 四柱一张',
-    'share.text': '2027 新年八字 · 四柱一张'
+    'share.text': '2027 新年八字 · 四柱一张',
+    funnel: {
+      aria: '接下来推荐的八字',
+      kicker: '四柱一张 · 接下来推荐',
+      copy: '看过 2027 年的大走势，再看一生、事业与姻缘',
+      t: { daeun: '10年大运', business: '事业运一张', gwansang: '朝鲜观相一张' },
+      s: { daeun: '十年一段的大走势 →', business: '2027 年事业走势 →', gwansang: '用照片看面相 →' }
+    }
   };
 
   window.SajuI18n.addDict({ en: { ny: EN }, ja: { ny: JA }, zh: { ny: ZH } });

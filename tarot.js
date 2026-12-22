@@ -563,6 +563,7 @@
           '<button class="btn btn--ghost btn--sm" type="button" id="tt-btn-again">카드 다시 뽑기</button>' +
           '<a class="btn btn--ghost btn--sm" href="index.html#fun">재미 운세 전체</a>' +
         '</div>' +
+        (window.SajuFunnel ? window.SajuFunnel.html('tarot') : '') +
         '<p class="ny-disclaimer reveal" style="--i:6">이 타로는 오락·참고용이오. 조선풍 카드 스물두 장과 풀이 문장은 메이저 아르카나의 뜻을 본떠 창작한 오락용이며, 미래를 단정하지 않소. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +

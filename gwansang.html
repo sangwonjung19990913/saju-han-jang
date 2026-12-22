@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="newyear.css?v=20261223-i18n1">
 <link rel="stylesheet" href="tarot.css?v=20261221-2">
-<link rel="stylesheet" href="gwansang.css?v=20261223-gs1">
+<link rel="stylesheet" href="gwansang.css?v=20261223-gs2">
+<link rel="stylesheet" href="funnel.css?v=20261223-1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄. 사진·얼굴 지표는 절대 보내지 않음 -->
 <script async src="analytics.js?v=20261221-2"></script>
 </head>
@@ -105,10 +106,10 @@
 
     <noscript><p class="noscript">관상을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
 
-    <nav class="fun-cross" aria-label="다른 재미 운세">
+    <nav class="fun-cross" aria-label="다음으로 보면 딱 맞는 사주">
+      <a class="fun-cross__card fun-cross__card--main" href="saju.html" data-funnel-to="saju"><b>테마 사주 6종</b><span>건물주·코인·인연·퇴사 등 6종 →</span></a>
       <a class="fun-cross__card" href="match.html"><b>둘이 궁합</b><span>궁합 한 장 보기 →</span></a>
       <a class="fun-cross__card" href="pastlife.html"><b>전생의 나</b><span>조선 전생 보기 →</span></a>
-      <a class="fun-cross__card" href="tarot.html"><b>조선 타로</b><span>카드 뒤집어 보기 →</span></a>
     </nav>
   </section>
 
@@ -126,6 +127,20 @@
 
 <button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
 
+<div class="gs-pdf-modal" id="gs-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="gs-pdf-modal-title" hidden>
+  <div class="gs-pdf-modal__backdrop" id="gs-pdf-modal-backdrop"></div>
+  <div class="gs-pdf-modal__card" role="document">
+    <p class="gs-pdf-modal__kicker">조선 관상 상세 감정서</p>
+    <h2 class="gs-pdf-modal__title" id="gs-pdf-modal-title">결제 오픈 준비 중이에요!</h2>
+    <p class="gs-pdf-modal__text">아직 자동 결제가 열리기 전이오. 관상 감정서를 받아 보고 싶으시면 의향을 남겨 주시오 — 오픈할 때 가장 먼저 안내드리겠소.</p>
+    <p class="gs-pdf-modal__note">※ 지금은 결제도 개인정보 수집도 하지 않소. 의향은 익명 의견 보내기로만 남기실 수 있소.</p>
+    <div class="gs-pdf-modal__actions">
+      <a class="btn btn--gold btn--sm" href="feedback.html" id="gs-pdf-feedback">의향 남기기 →</a>
+      <button class="btn btn--ghost btn--sm" type="button" id="gs-pdf-modal-close">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <noscript>
@@ -134,6 +149,7 @@
 
 <script src="fortune-common.js" defer></script>
 <script src="mascot.js" defer></script>
-<script src="gwansang.js?v=20261223-gs3" defer></script>
+<script src="funnel.js?v=20261223-1" defer></script>
+<script src="gwansang.js?v=20261223-gs4" defer></script>
 </body>
 </html>

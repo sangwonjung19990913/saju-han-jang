@@ -919,11 +919,11 @@
   }
 
   function crossNavHtml() {
-    return '<nav class="fun-cross bz-cross reveal" style="--i:10" aria-label="다른 사주 보기">' +
-      '<a class="fun-cross__card" href="saju.html"><b>테마 사주</b><span>건물주·코인·인연 등 6종 →</span></a>' +
-      '<a class="fun-cross__card" href="daeun.html"><b>10년 대운</b><span>열 해의 큰 흐름 보기 →</span></a>' +
-      '<a class="fun-cross__card" href="newyear.html"><b>2027 신년사주</b><span>정미년 열두 달 흐름 →</span></a>' +
-      '<a class="fun-cross__card" href="match.html"><b>둘이 궁합 · 6종</b><span>연인·부부·우정·형제·남매·자매 →</span></a>' +
+    return '<nav class="fun-cross bz-cross reveal" style="--i:10" aria-label="다음으로 보면 딱 맞는 사주">' +
+      '<a class="fun-cross__card" href="saju.html" data-funnel-to="saju"><b>테마 사주</b><span>건물주·코인·인연 등 6종 →</span></a>' +
+      '<a class="fun-cross__card" href="daeun.html" data-funnel-to="daeun"><b>10년 대운</b><span>열 해의 큰 흐름 보기 →</span></a>' +
+      '<a class="fun-cross__card" href="newyear.html" data-funnel-to="newyear"><b>2027 신년사주</b><span>정미년 열두 달 흐름 →</span></a>' +
+      '<a class="fun-cross__card" href="match.html" data-funnel-to="match"><b>둘이 궁합 · 6종</b><span>연인·부부·우정·형제·남매·자매 →</span></a>' +
     '</nav>';
   }
 

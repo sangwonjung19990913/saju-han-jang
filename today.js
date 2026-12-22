@@ -545,6 +545,7 @@
           '<button class="btn btn--ghost btn--sm" type="button" id="td-btn-again">다시 보기</button>' +
           '<a class="btn btn--ghost btn--sm" href="more.html">운세 모음</a>' +
         '</div>' +
+        (window.SajuFunnel ? window.SajuFunnel.html('today') : '') +
         '<p class="ny-disclaimer reveal" style="--i:9">이 풀이는 오락·참고용이오. 오늘의 간지는 lunar-javascript 만세력 값을 쓰되, 십신·합충 풀이와 문장은 창작한 참고용이며 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +

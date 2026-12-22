@@ -417,6 +417,7 @@
           '<button class="btn btn--ghost btn--sm" type="button" id="pl-btn-again">다시 보기</button>' +
           '<a class="btn btn--ghost btn--sm" href="index.html#fun">재미 운세 전체</a>' +
         '</div>' +
+        (window.SajuFunnel ? window.SajuFunnel.html('pastlife') : '') +
         '<p class="ny-disclaimer reveal" style="--i:7">이 전생 풀이는 오락·참고용이오. 일주·월지·오행은 lunar-javascript 만세력 값으로 계산했으나, 전생 인물과 문장은 창작한 참고용이며 실제 전생을 증명하지 않소. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +

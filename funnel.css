@@ -1,0 +1,127 @@
+/* ============================================================
+   사주 한 장 — "다음으로 보면 딱 맞는 사주" 물꼬 배너 (fun-next-saju)
+   결과 두루마리(한지) 안에 얹는 밤빛·금테 추천 블록 + 추천 카드 3장
+   · 재미 운세 5종(gwansang·pastlife·match·tarot·couple)
+   · 핵심 콘텐츠 6종(newyear·saju·today·more·zodiac·daeun)
+   페이지 CSS(fun-cross 유무)와 무관하게 같은 모양이 나오도록 자체 완결로 둔다.
+   ============================================================ */
+
+.fun-next-saju {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  margin: 18px 0 0;
+  padding: 16px 14px 14px;
+  border-radius: 18px;
+  text-align: center;
+  color: var(--hanji, #f5eedc);
+  background:
+    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .22), rgba(216, 177, 95, 0) 58%),
+    linear-gradient(150deg, #1b2d66 0%, #0c1539 62%, #1c2148 100%);
+  border: 1.5px solid rgba(216, 177, 95, .6);
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .95);
+  box-sizing: border-box;
+}
+.fun-next-saju__kicker {
+  margin: 0;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  color: var(--gold-2, #e8c87e);
+  word-break: keep-all;
+}
+.fun-next-saju__copy {
+  margin: 0;
+  font-family: var(--font-serif, 'Noto Serif KR', serif);
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #fbf5e6;
+  word-break: keep-all;
+}
+.fun-next-saju__cta {
+  margin-top: 3px;
+  min-height: 50px;
+  font-size: .98rem;
+  box-sizing: border-box;
+}
+.fun-next-saju__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* 추천 카드 — fun-cross 와 같은 밤빛·금테 톤 (페이지 CSS 없이도 완결) */
+.fun-next-saju .fun-cross__card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 8px 11px;
+  border-radius: 13px;
+  text-decoration: none;
+  text-align: left;
+  color: var(--hanji, #f5eedc);
+  background: linear-gradient(135deg, #1b2c62 0%, #0e173a 56%, #1d2148 100%);
+  border: 1.5px solid rgba(216, 177, 95, .42);
+  box-shadow: 0 12px 24px -18px rgba(0, 0, 0, .95);
+  transition: transform .18s ease, border-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.fun-next-saju .fun-cross__card b {
+  font-family: var(--font-serif, 'Noto Serif KR', serif);
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1.35;
+  word-break: keep-all;
+  color: #fbf5e6;
+}
+.fun-next-saju .fun-cross__card span {
+  font-size: .63rem;
+  line-height: 1.5;
+  color: rgba(245, 238, 220, .78);
+  word-break: keep-all;
+}
+.fun-next-saju .fun-cross__card:hover { transform: translateY(-2px); border-color: rgba(216, 177, 95, .85); }
+.fun-next-saju .fun-cross__card:focus-visible { outline: 3px solid var(--gold, #d8b15f); outline-offset: 2px; }
+
+/* 대표 추천 카드(첫 카드) — 금테 강조. 정적 fun-cross 에서도 같은 클래스를 쓴다 */
+.fun-cross__card--main,
+.fun-next-saju .fun-cross__card--main {
+  border-color: rgba(216, 177, 95, .82);
+  background:
+    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .26), rgba(216, 177, 95, 0) 60%),
+    linear-gradient(135deg, #24397a 0%, #101c46 58%, #22214a 100%);
+}
+.fun-cross__card--main b,
+.fun-next-saju .fun-cross__card--main b { color: var(--gold-2, #e8c87e); }
+
+/* more.html 의 결과 바로 아래 마운트 */
+.fun-next-saju-mount { width: 100%; display: block; }
+.fun-next-saju-mount[hidden] { display: none; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 380px) {
+  .fun-next-saju { padding: 14px 12px 12px; }
+  .fun-next-saju__copy { font-size: .98rem; }
+  .fun-next-saju__grid { grid-template-columns: 1fr; gap: 6px; }
+  .fun-next-saju .fun-cross__card {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 11px;
+  }
+  .fun-next-saju .fun-cross__card span { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fun-next-saju .fun-cross__card { transition: none !important; }
+  .fun-next-saju .fun-cross__card:hover { transform: none; }
+}

@@ -733,6 +733,7 @@
             '<p>여덟 글자, 모두 펼쳐 보았소. 마음에 드는 한 줄이 있었으면 좋겠구려.</p>' +
           '</div>' +
         '</div>' +
+        (window.SajuFunnel ? window.SajuFunnel.html('saju') : '') +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
