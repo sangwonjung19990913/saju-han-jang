@@ -1,0 +1,130 @@
+/* ============================================================
+   사주 한 장 — 의견 보내기 (feedback.html)
+   정책 페이지(.policy)의 한지 패널 위에 버튼·안내·주소 복사를 얹는다
+   ============================================================ */
+
+.feedback .panel {
+  padding: 30px 22px 26px;
+  text-align: center;
+}
+.feedback .eyebrow { text-align: center; }
+.feedback h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.62rem;
+  letter-spacing: .06em;
+  text-indent: .06em;
+  color: var(--ink);
+}
+.feedback .feedback__lede {
+  margin: 0 auto 20px;
+  max-width: 22em;
+  font-size: .9rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.feedback__go {
+  width: 100%;
+  min-height: 58px;
+  font-size: 1.06rem;
+  border-radius: 16px;
+  text-decoration: none;
+  box-shadow: 0 16px 30px -14px rgba(169, 127, 52, .75), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.feedback__go-arrow { font-size: 1.1em; line-height: 1; }
+.feedback .feedback__note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(140, 108, 52, .38);
+  background: rgba(120, 95, 45, .07);
+  font-size: .8rem;
+  line-height: 1.75;
+  color: #4a3e2b;
+  word-break: keep-all;
+  text-align: left;
+}
+
+.feedback__urlbox {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(120, 95, 45, .32);
+  text-align: left;
+}
+.feedback .feedback__urllabel {
+  margin: 0 0 6px;
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+.feedback__urlrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(120, 95, 45, .3);
+  background: rgba(255, 253, 246, .8);
+}
+.feedback__url {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .72rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.feedback__copy {
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(120, 95, 45, .4);
+  background: rgba(255, 253, 246, .7);
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .18s ease, background .18s ease;
+}
+.feedback__copy:hover { border-color: var(--gold-deep); }
+.feedback__copy:active { transform: translateY(1px); }
+.feedback__copy:focus-visible { outline: 3px solid rgba(216, 177, 95, .85); outline-offset: 2px; }
+.feedback__copy.is-copied { border-color: var(--gold-deep); background: rgba(232, 200, 126, .3); }
+
+.feedback .feedback__privacy {
+  margin: 14px 0 0;
+  font-size: .78rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+  word-break: keep-all;
+  text-align: left;
+}
+.feedback .feedback__privacy a {
+  color: var(--gold-deep);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.feedback .result__actions { margin-top: 18px; }
+.feedback .result__actions .btn { text-decoration: none; }
+
+@media (max-width: 360px) {
+  .feedback .panel { padding: 26px 16px 22px; }
+  .feedback__urlrow { gap: 6px; padding-left: 10px; }
+  .feedback__copy { padding: 0 10px; font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedback__copy { transition: none !important; }
+  .feedback__copy:active { transform: none; }
+}

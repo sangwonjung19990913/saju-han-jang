@@ -5,7 +5,7 @@
 - 라이브: https://sangwonjung19990913.github.io/saju-han-jang/
 - 홈: `index.html` — 3D 히어로 + 무료 테마 카드 6개 (건물주 · 코인 · 인연 · 퇴사 · 건강 · 파이어족)
 - 테마/결과: `saju.html?t=<테마id>` — 생년월일시 입력 → 네 기둥 · 오행 · 테마 전용 풀이 · 카드 이미지 저장
-- 정책: `terms.html` (이용약관) · `privacy.html` (개인정보처리방침)
+- 정책: `terms.html` (이용약관) · `privacy.html` (개인정보처리방침) · `feedback.html` (의견 보내기 — Google Forms)
 
 ## 특징
 
@@ -18,7 +18,7 @@
 - 결과는 한지 두루마리가 펼쳐지는 전환으로 보여주고, 1080×1350 카드 이미지를 순수 canvas로 그려 저장/공유(Web Share API 지원 터치 기기, 그 외에는 다운로드)해요.
 - **테마 카드**: 테마별 조선풍 일러스트(`img/theme-*.jpg`, 720×960)를 풀블리드로 깔고, 아래쪽 그라데이션 위에 주홍 강조 제목·한 줄 훅·“무료” 배지를 올렸어요. 모바일 2열 · 데스크톱 3열.
 - **풍악 BGM**: `audio/pungnyu.mp3`(느리고 긴장감 도는 조선 풍악 78초 — 드문 장구·북, 낮은 거문고 드론, 느린 가야금 트레몰로, 대금, 먼 징; 모노 96kbps). 기본 켜짐이고, iOS Safari 자동재생 제한 때문에 첫 탭·터치·키 입력 안에서 곧바로 `HTMLAudioElement.play()`로 시작해요(페이드·음량은 `audio.volume`, 연출음만 WebAudio). 우하단 “풍악 끄기/켜기” 버튼(상태 localStorage 저장), 말풍선 등장·두루마리 펼침 때 가야금 느낌의 짧은 연출음.
-- 정책 페이지: `terms.html`(이용약관) · `privacy.html`(개인정보처리방침), 모든 페이지 푸터에 링크.
+- 정책 페이지: `terms.html`(이용약관) · `privacy.html`(개인정보처리방침) · `feedback.html`(의견 보내기 — Google Forms로 익명 응답), 모든 페이지 푸터에 링크.
 
 ## 로컬에서 실행
 
@@ -35,6 +35,7 @@ python3 -m http.server 8000
 | `index.html` | 홈 (3D 히어로, 테마 카드 6개, 이용 방법) |
 | `saju.html` | 테마 페이지 + 입력 폼 + 두루마리 결과 |
 | `terms.html` / `privacy.html` | 이용약관 / 개인정보처리방침 |
+| `feedback.html` / `feedback.css` / `feedback.js` | 의견 보내기 (Google Forms 링크·주소 복사) |
 | `styles.css` | 전체 스타일 (쪽빛·한지·단청 팔레트, 반응형, 모션 최소화 대응) |
 | `themes.js` | 테마 6종 정의 + 일간(10종)×테마별 풀이 문장 + 테마별 '열쇠' 문장 규칙 |
 | `app.js` | 사주 계산(lunar-javascript) · 결과 렌더 · 대화형 입력 · 말풍선 타이핑 · URL 공유 · 카드 이미지 canvas 렌더 |
