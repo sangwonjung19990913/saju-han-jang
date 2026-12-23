@@ -487,6 +487,103 @@ body.is-modal-open { overflow: hidden; }
 .gs-photo-opt label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: .8rem; font-weight: 700; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
 .gs-photo-opt input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--red); }
 .gs-photo-opt p { margin: 5px 0 0 26px; font-size: .68rem; line-height: 1.55; color: var(--ink-3); word-break: keep-all; }
+.gs-photo-opt label.gs-photo-opt__line {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(140, 108, 52, .3);
+  font-size: .76rem;
+}
+
+/* ---------- 사진 위 금빛 삼정·오관 선 오버레이 카드 ---------- */
+.gs-ov {
+  margin: 10px 0 14px;
+  padding: 12px 12px 10px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(216, 177, 95, .62);
+  background:
+    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .2), rgba(216, 177, 95, 0) 58%),
+    linear-gradient(160deg, #1b2d66 0%, #0c1539 62%, #1c2148 100%);
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(216, 177, 95, .1);
+}
+.gs-ov__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.gs-ov__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: .86rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fbf5e6;
+  word-break: keep-all;
+}
+.gs-ov__toggle {
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 177, 95, .6);
+  background: rgba(216, 177, 95, .14);
+  color: var(--gold-2);
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gs-ov__toggle[aria-pressed="true"] {
+  background: linear-gradient(180deg, #eed08a, #cfa050);
+  color: #1b1608;
+  border-color: rgba(255, 240, 200, .6);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .8);
+}
+.gs-ov__toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.gs-ov__stage {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 177, 95, .35);
+  background: #0a1230;
+  line-height: 0;
+}
+.gs-ov__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+.gs-ov__privacy {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: rgba(245, 238, 220, .8);
+  word-break: keep-all;
+}
+
+.gs-ov-hint {
+  margin: -2px 0 12px;
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #6a5c44;
+  word-break: keep-all;
+}
+
+/* PDF 카드 — PDF 본문 한국어 전용 안내 한 줄 */
+.gs-pdf__langnote {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-size: .66rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: rgba(232, 200, 126, .86);
+  word-break: keep-all;
+}
 
 .gs-demo-note {
   margin: 0 0 12px;
@@ -503,6 +600,23 @@ body.is-modal-open { overflow: hidden; }
 }
 
 /* ---------- 작은 화면 ---------- */
+@media (max-width: 600px) {
+  /* 상단 바가 두 줄(브랜드·언어 바 + 링크)이 되면 본문을 그만큼 내린다 */
+  body.page-gwansang .gs-main { padding-top: 104px; }
+}
+
+/* ---------- 4개 국어 보정 ---------- */
+html[data-lang="en"] .gs-pdf__btn { font-size: .72rem; white-space: normal; line-height: 1.25; padding: 4px 4px; }
+html[data-lang="en"] .gs-pdf__title { font-size: .94rem; }
+html[data-lang="en"] .gs-ov__title { word-break: normal; }
+html[data-lang="en"] .gs-nickname { font-size: 1.08rem; }
+html[data-lang="en"] .gs-samjeong__seg { font-size: .66rem; }
+html[data-lang="en"] .gs-drop__label { font-size: .94rem; }
+html[data-lang="ja"] .gs-pdf__btn,
+html[data-lang="zh"] .gs-pdf__btn { font-size: .74rem; white-space: normal; line-height: 1.25; padding: 4px 3px; }
+html[data-lang="ja"] .gs-nickname,
+html[data-lang="zh"] .gs-nickname { font-size: 1.02rem; line-height: 1.42; }
+
 @media (max-width: 380px) {
   .topbar__links .topbar__link { padding: 8px 8px; font-size: .7rem; }
   .fun-points li { font-size: .7rem; padding: 4px 9px; }
