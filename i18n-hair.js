@@ -58,7 +58,7 @@
     result: { label: 'One Hair Card result' },
     footer: {
       disclaimer: 'This hair recommendation is for entertainment and reference only. It is a style guide based on measured face ratios — it does not rate or judge appearance and is not medical or cosmetic-procedure advice.',
-      meta: 'Photo measured only on your device · no storage · Face analysis MediaPipe (Apache 2.0) · Visitor analytics Google Analytics · © Saju Han Jang'
+      meta: 'Photo measured only on your device · no storage · Face analysis MediaPipe (Apache 2.0) · Today’s hair styling items are Coupang Partners affiliate links (disclosure shown) · Visitor analytics Google Analytics · © Saju Han Jang'
     },
 
     face: {
@@ -298,7 +298,7 @@
     result: { label: '髪一枚の結果' },
     footer: {
       disclaimer: 'この髪のおすすめは娯楽・参考用です。顔型の測定値をもとにしたスタイル参考ガイドであり、外見を評価したり点数をつけたりするものではなく、医療・美容施術の根拠にもなりません。',
-      meta: '写真は端末内だけで測定・保存なし · 顔分析 MediaPipe (Apache 2.0) · アクセス統計 Google Analytics · © 四柱一枚'
+      meta: '写真は端末内だけで測定・保存なし · 顔分析 MediaPipe (Apache 2.0) · 今日のヘアアレンジアイテムはCoupangパートナーズ提携リンク（PR表記あり） · アクセス統計 Google Analytics · © 四柱一枚'
     },
 
     face: {
@@ -538,7 +538,7 @@
     result: { label: '发型一张结果' },
     footer: {
       disclaimer: '本发型推荐仅供娱乐与参考。它是根据测得的脸部比例给出的造型参考指南，不评价外貌、不打分，也不作为医疗或美容手术的依据。',
-      meta: '照片只在设备内测量·不保存 · 面部测量 MediaPipe (Apache 2.0) · 访问统计 Google Analytics · © 四柱一张'
+      meta: '照片只在设备内测量·不保存 · 面部测量 MediaPipe (Apache 2.0) · 今日发型造型小物为 Coupang Partners 推广链接（已标注推广说明） · 访问统计 Google Analytics · © 四柱一张'
     },
 
     face: {
