@@ -928,28 +928,11 @@ body.ny-modal-open { overflow: hidden; }
   .fmt-card:hover { transform: none; }
 }
 
-/* ---------- 홈: 사업운 한 장 — 정통사주 2×2 아래 전체 폭 카드 (2×2 균형 유지) ---------- */
+/* ---------- 홈: 사업운 한 장 — 다른 fmt-card와 같은 세로형 카드 (2×3 그리드), 도장만 금갈색 ---------- */
 .fmt-card--wide { grid-column: 1 / -1; }
-.fmt-card--biz {
-  flex-direction: row;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 14px 13px;
-}
 .fmt-card--biz .fmt-card__seal {
-  width: 46px; height: 46px;
-  border-radius: 12px;
-  font-size: 1.3rem;
   background: linear-gradient(180deg, #8a6420, #5f4314);
   box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(40, 25, 5, .9);
-}
-.fmt-card--biz .fmt-card__sub { margin-top: 2px; }
-.fmt-card--biz .fmt-card__cta { margin-top: 4px; }
-@media (max-width: 360px) {
-  .fmt-card--biz { padding: 12px 11px; gap: 10px; }
-  .fmt-card--biz .fmt-card__seal { width: 42px; height: 42px; font-size: 1.2rem; }
-  .fmt-card--biz .fmt-card__sub { font-size: .68rem; }
-  .fmt-card--biz .fmt-card__cta { font-size: .68rem; }
 }
 
 /* ---------- 상단 메뉴 링크 묶음 (운세 모음 · 오늘의 흐름 · 테마 전체) ---------- */
