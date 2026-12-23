@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="hr.title">머리 한 장 — 사진으로 얼굴형에 어울리는 머리 추천 | 사주 한 장</title>
+<meta name="description" content="사진 한 장으로 얼굴형만 재어, 얼굴형에 어울리는 머리 3가지와 피하면 좋을 머리 1가지를 한 장으로 알려 드려요. 세로/가로·턱선 비율을 브라우저 안에서만 측정하고 사진은 서버로 전송되지 않아요. 무료, 로그인 없음, 오락·참고용." data-i18n-content="hr.desc">
+<meta name="theme-color" content="#0a1230">
+<meta property="og:title" content="머리 한 장 — 얼굴형에 어울리는 머리 추천 | 사주 한 장" data-i18n-content="hr.ogtitle">
+<meta property="og:description" content="사진을 올리거나 찍으면 얼굴형만 재어 어울리는 머리 셋과 피하면 좋을 머리 하나를 일러 드리오. 사진은 기기 밖으로 나가지 않소." data-i18n-content="hr.ogdesc">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1333'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b15f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5eedc'/%3E%3Ccircle cx='37' cy='28' r='11' fill='%230b1333'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="newyear.css?v=20261223-i18n1">
+<link rel="stylesheet" href="tarot.css?v=20261221-2">
+<link rel="stylesheet" href="i18n.css?v=20261223-i18n2">
+<link rel="stylesheet" href="hair.css?v=20261223-hr1">
+<link rel="stylesheet" href="funnel.css?v=20261223-1">
+<!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값을 뗀 페이지 경로만 보냄. 사진·얼굴 지표는 절대 보내지 않음 -->
+<script async src="analytics.js?v=20261221-2"></script>
+<script src="i18n.js?v=20261223-i18n3" defer></script>
+<script src="i18n-hair.js?v=20261223-hri18n1" defer></script>
+</head>
+<body class="page-hair">
+<a class="skip-link" href="#hr-main" data-i18n="hr.skip">머리 한 장 본문으로 건너뛰기</a>
+
+<nav class="topbar" aria-label="상단 메뉴" data-i18n-aria-label="common.nav.menu">
+  <a class="topbar__brand" href="index.html"><span class="topbar__seal" aria-hidden="true">四</span><span data-i18n="common.nav.brand">사주 한 장</span></a>
+  <span class="topbar__links">
+    <a class="topbar__link" href="more.html" data-i18n="common.nav.more">운세 모음</a>
+    <a class="topbar__link" href="index.html#fun" data-i18n="common.nav.fun">재미 운세</a>
+  </span>
+  <div class="topbar__lang lang-bar" data-lang-bar role="group" aria-label="언어"></div>
+</nav>
+
+<div class="sky-fallback" aria-hidden="true">
+  <div class="sky-fallback__orb"><div class="sky-fallback__ring"></div><div class="sky-fallback__moon"></div></div>
+  <svg class="sky-fallback__mountains" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 260 C90 190 150 220 220 170 C290 120 330 165 400 120 C470 80 520 150 590 130 C660 110 730 180 800 150 L800 420 L0 420 Z" fill="#1d2c60" opacity=".85"/>
+    <path d="M0 310 C100 250 160 285 250 230 C330 180 390 250 470 210 C560 165 640 240 720 215 C760 205 785 220 800 215 L800 420 L0 420 Z" fill="#121c46"/>
+    <path d="M0 365 C120 320 210 355 320 315 C420 280 500 340 600 320 C690 305 760 340 800 330 L800 420 L0 420 Z" fill="#080e28"/>
+  </svg>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+
+<main id="hr-main" class="hr-main">
+  <!-- ================= 랜딩 ================= -->
+  <section id="hr-landing" class="hr-landing" aria-labelledby="hr-title">
+    <header class="ny-hero">
+      <p class="ny-eyebrow" data-i18n="hr.hero.eyebrow">사주 한 장 · 머리 한 장</p>
+      <div class="ny-hero__lady">
+        <div class="ny-speech ny-speech--hero" id="hr-speech">
+          <span class="ny-speech__name" data-i18n="hr.hero.name">달이</span>
+          <p id="hr-hero-line" data-i18n="hr.hero.line">얼굴형만 알면 어울리는 머리가 보이오. 사진을 올리거나 찍어 보시오 — 얼굴형만 재어, 어울릴 머리 셋과 피하면 좋을 머리 하나를 일러 드리오. 사진은 이 기기 밖으로 나가지 않으니 마음 놓으시오.</p>
+        </div>
+        <div class="mascot mascot--ny-hero" aria-hidden="true"><!-- 조선 아가씨: mascot.js가 그림 3프레임을 채워요 --></div>
+      </div>
+      <h1 class="ny-title" id="hr-title" data-i18n="hr.hero.title">머리 한 장</h1>
+      <p class="ny-lede" data-i18n-html="hr.hero.lede">얼굴의 세로·가로·턱선 비율로 얼굴형만 재어,<br>어울리는 머리 셋과 피하면 좋을 머리 하나를 알려 드리오.</p>
+      <ul class="fun-points" aria-label="머리 한 장에 담기는 것" data-i18n-aria-label="hr.points.aria">
+        <li data-i18n="hr.points.1">사진 찍기·고르기</li>
+        <li data-i18n="hr.points.2">기기 안에서만 측정</li>
+        <li data-i18n="hr.points.3">얼굴형 4가지 판별</li>
+        <li data-i18n="hr.points.4">세로/가로·턱선 비율</li>
+        <li data-i18n="hr.points.5">추천 머리 3 + 피할 1</li>
+        <li data-i18n="hr.points.6">카드 PNG 저장</li>
+      </ul>
+    </header>
+
+    <section class="hr-upload" id="hr-upload" aria-labelledby="hr-upload-title">
+      <h2 class="hr-upload__title" id="hr-upload-title" data-i18n="hr.upload.title">얼굴이 잘 나온 정면 사진 한 장</h2>
+
+      <p class="hr-privacy hr-privacy--top" role="note">
+        <span class="hr-privacy__ico" aria-hidden="true">🔒</span>
+        <span data-i18n-html="hr.privacy.top"><b>올린 사진은 이 기기 밖으로 나가지 않소 · 서버 전송 없음.</b><br>사진은 브라우저 안에서 얼굴형 비율을 재는 데에만 쓰이고, 어디에도 저장·전송되지 않소.</span>
+      </p>
+
+      <div class="hr-drop">
+        <label class="hr-drop__btn hr-drop__btn--cam">
+          <input class="sr-only" type="file" id="hr-camera" accept="image/*" capture="user">
+          <span class="hr-drop__ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5h6l2.6-4h16.8l2.6 4h6a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-18a2 2 0 0 1 2-2Z"/><circle cx="24" cy="27" r="6.8"/></svg>
+          </span>
+          <span class="hr-drop__label" data-i18n="hr.cam.label">사진 찍어 보기</span>
+          <span class="hr-drop__sub" data-i18n="hr.cam.sub">휴대폰 카메라로 바로 촬영</span>
+        </label>
+        <label class="hr-drop__btn hr-drop__btn--file">
+          <input class="sr-only" type="file" id="hr-file" accept="image/*">
+          <span class="hr-drop__ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="19" r="3.2"/><path d="M7 34l10.5-10 7 6.6L32 23l10 10"/></svg>
+          </span>
+          <span class="hr-drop__label" data-i18n="hr.file.label">사진 고르기</span>
+          <span class="hr-drop__sub" data-i18n="hr.file.sub">기기에 있는 사진 올리기</span>
+        </label>
+      </div>
+
+      <p class="hr-privacy hr-privacy--under" role="note" data-i18n="hr.privacy.under">사진은 이 기기 밖으로 나가지 않소 · 서버 전송 없음</p>
+
+      <p class="hr-status" id="hr-status" role="status" aria-live="polite"></p>
+
+      <p class="hr-tips" data-i18n="hr.tips">얼굴이 감지되지 않으면 정면을 바라보고, 밝은 곳에서, 마스크·선글라스·모자를 벗은 사진으로 다시 시도해 보시오.</p>
+    </section>
+
+    <!-- 사진 없이 예시로 보기 — 4가지 얼굴형 맛보기 (기본 화면에 항상 보임) -->
+    <section class="hr-samples" id="hr-samples" aria-labelledby="hr-samples-title">
+      <h2 class="hr-samples__title" id="hr-samples-title" data-i18n="hr.samples.title">사진 없이 예시로 보기</h2>
+      <p class="hr-samples__sub" data-i18n="hr.samples.sub">얼굴형 하나를 고르면 예시 수치로 머리 추천을 미리 보여 드리오.</p>
+      <div class="hr-samples__grid" role="group" aria-label="예시 얼굴형 고르기" data-i18n-aria-label="hr.samples.aria">
+        <button class="hr-sample" type="button" data-shape="oval">
+          <span class="hr-sample__icon" aria-hidden="true" data-icon="oval"></span>
+          <span class="hr-sample__name" data-i18n="hr.shape.oval">계란형</span>
+        </button>
+        <button class="hr-sample" type="button" data-shape="round">
+          <span class="hr-sample__icon" aria-hidden="true" data-icon="round"></span>
+          <span class="hr-sample__name" data-i18n="hr.shape.round">둥근형</span>
+        </button>
+        <button class="hr-sample" type="button" data-shape="square">
+          <span class="hr-sample__icon" aria-hidden="true" data-icon="square"></span>
+          <span class="hr-sample__name" data-i18n="hr.shape.square">각진형</span>
+        </button>
+        <button class="hr-sample" type="button" data-shape="long">
+          <span class="hr-sample__icon" aria-hidden="true" data-icon="long"></span>
+          <span class="hr-sample__name" data-i18n="hr.shape.long">긴형</span>
+        </button>
+      </div>
+      <p class="hr-samples__note" data-i18n="hr.samples.note">※ 예시는 사진 없이 보여 주는 예시 얼굴형·예시 수치(예: 계란형 1.33 / 0.74)이며, 실제 사진 측정값과는 다르오.</p>
+      <p class="hr-samples__note" data-i18n="hr.samples.note2">※ 측정은 실제 얼굴 비율 수치지만, 머리 추천은 스타일 참고 가이드요 · 오락·참고용.</p>
+    </section>
+
+    <noscript><p class="noscript" data-i18n="hr.noscript">머리 추천을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+
+    <nav class="fun-cross" aria-label="다음으로 보면 딱 맞는 사주" data-i18n-aria-label="hr.cross.aria">
+      <a class="fun-cross__card fun-cross__card--main" href="gwansang.html"><b data-i18n="hr.cross.gwansang.title">조선 관상 한 장</b><span data-i18n="hr.cross.gwansang.sub">사진으로 보는 얼굴 관상 →</span></a>
+      <a class="fun-cross__card" href="newyear.html"><b data-i18n="hr.cross.newyear.title">2027 신년사주</b><span data-i18n="hr.cross.newyear.sub">정미년 열두 달 흐름 →</span></a>
+      <a class="fun-cross__card" href="saju.html"><b data-i18n="hr.cross.saju.title">테마 사주 6종</b><span data-i18n="hr.cross.saju.sub">건물주·코인·인연·퇴사 등 6종 →</span></a>
+    </nav>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="hr-result-section" class="hr-result-section" hidden aria-live="polite" aria-label="머리 한 장 결과" data-i18n-aria-label="hr.result.label">
+    <div id="hr-result" class="result hr-result"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__disclaimer" data-i18n="hr.footer.disclaimer">이 머리 추천은 오락·참고용이에요. 얼굴형 측정값을 바탕으로 한 스타일 참고 안내이며, 외모를 평가하거나 점수를 매기는 글이 아니고 의료·미용 시술의 근거도 아니에요.</p>
+  <p class="site-footer__meta" data-i18n="hr.footer.meta">사진은 기기 안에서만 측정·저장 없음 · 얼굴 분석 MediaPipe (Apache 2.0) · 방문 통계 Google Analytics · © 사주 한 장</p>
+  <p class="site-footer__links"><a href="terms.html" data-i18n="common.footer.terms">이용약관</a><a href="privacy.html" data-i18n="common.footer.privacy">개인정보처리방침</a><a href="feedback.html" data-i18n="common.footer.feedback">의견 보내기</a></p>
+</footer>
+
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="true" aria-label="풍악 끄기"><span class="bgm-btn__hint" hidden>탭하면 풍악이 흐르오</span><span class="bgm-btn__ico" aria-hidden="true">♪</span><span class="bgm-btn__label">풍악 끄기</span></button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="fortune-common.js" defer></script>
+<script src="mascot.js" defer></script>
+<script src="funnel.js?v=20261223-3" defer></script>
+<script src="hair.js?v=20261223-hr1" defer></script>
+</body>
+</html>

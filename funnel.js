@@ -15,6 +15,7 @@
     daeun:    { href: 'daeun.html',    title: '10년 대운',       sub: '열 해의 큰 흐름 보기 →' },
     business: { href: 'business.html', title: '사업운 한 장',    sub: '창업·부업·2027 사업 흐름 →' },
     gwansang: { href: 'gwansang.html', title: '조선 관상 한 장', sub: '사진으로 보는 얼굴 관상 →' },
+    hair:     { href: 'hair.html',     title: '머리 한 장',       sub: '얼굴형에 어울리는 머리 추천 →' },
     saju:     { href: 'saju.html',     title: '테마 사주 6종',   sub: '건물주·코인·인연·퇴사 등 6종 →' },
     match:    { href: 'match.html',    title: '둘이 궁합',       sub: '연인·부부·우정 여섯 관계 →' },
     tarot:    { href: 'tarot.html',    title: '조선 타로 한 장', sub: '카드 한 장 뒤집어 보기 →' },
@@ -36,6 +37,11 @@
       copy: '얼굴로 본 기운, 타고난 사주랑 맞춰 보기',
       cta: { to: 'newyear', label: '2027 신년사주 무료 보기 →' },
       cards: ['saju', 'match', 'pastlife']
+    },
+    hair: {
+      copy: '얼굴형에 맞는 머리 골랐다면, 얼굴 관상과 2027 신년사주까지',
+      cta: { to: 'newyear', label: '2027 신년사주 무료 보기 →' },
+      cards: ['gwansang', 'newyear', 'saju']
     },
     pastlife: {
       copy: '이 전생의 기운, 2027년엔 어떻게 흐를까?',
