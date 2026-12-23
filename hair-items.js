@@ -46,7 +46,7 @@
   /* 다국어(i18n.js + i18n-hair.js) — 없으면 한국어 원문 */
   function tr(key, fallback, vars) {
     if (window.SajuI18n && typeof window.SajuI18n.t === 'function') {
-      return window.SajuI18n.t('hr.items.' + key, vars, fallback);
+      return window.SajuI18n.t('hr.' + key, vars, fallback);
     }
     return fallback;
   }
