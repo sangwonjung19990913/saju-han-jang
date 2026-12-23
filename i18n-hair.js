@@ -196,7 +196,7 @@
       btn: 'View on Coupang →',
       ship: 'Rocket Delivery',
       note: 'Prices and stock are as of December 23, 2026 and may change. These items are optional styling aids and do not guarantee any particular result.',
-      disc: 'As part of Coupang Partners, we may receive a certain commission from qualifying purchases.',
+      disc: 'This post is part of Coupang Partners activity, and we receive a certain commission on qualifying purchases.',
       aria: 'Today’s hair styling items (ad)',
       volume_brush: {
         tag: 'Crown & fringe volume',
@@ -436,7 +436,7 @@
       btn: 'Coupangで見る →',
       ship: 'ロケット配送',
       note: '価格・在庫は2026年12月23日時点で、変わることがあります。アイテムはアレンジを助ける選択肢であり、特定の効果を保証するものではありません。',
-      disc: 'Coupangパートナーズ活動の一環として、一定額の手数料を受け取ることがあります。',
+      disc: 'この投稿はCoupangパートナーズ活動の一環として、一定額の手数料を受け取っています。',
       aria: '今日のヘアアレンジアイテム（広告）',
       volume_brush: {
         tag: '頭頂・前髪のボリューム',
@@ -676,7 +676,7 @@
       btn: '在 Coupang 查看 →',
       ship: '火箭配送',
       note: '价格和库存以 2026 年 12 月 23 日为准，可能会变动。这些小物只是帮助造型的选择，并不保证特定效果。',
-      disc: '作为 Coupang Partners 活动的一部分，我们可能会按比例获得一定佣金。',
+      disc: '本帖是 Coupang Partners 活动的一部分，我们会按成交获得一定比例的佣金。',
       aria: '今日发型造型小物（广告）',
       volume_brush: {
         tag: '头顶·刘海蓬松',
