@@ -41,11 +41,11 @@
   function frameHtml(conf, key) {
     var stem = conf.dir === 'img/mascot/themes/'
       ? conf.prefix + (key === 'base' ? '' : '-' + key)
-      : key;
+      : key + '-v3';
     return '<span class="mascot__frame mascot__frame--' + key + '">' +
       '<picture>' +
-        '<source type="image/webp" srcset="' + conf.dir + stem + '.webp' + (conf.key ? '' : '?v=20261223m3') + '">' +
-        '<img src="' + conf.dir + stem + '.png' + (conf.key ? '' : '?v=20261223m3') + '" alt="" draggable="false" decoding="async">' +
+        '<source type="image/webp" srcset="' + conf.dir + stem + '.webp">' +
+        '<img src="' + conf.dir + stem + '.png" alt="" draggable="false" decoding="async">' +
       '</picture>' +
     '</span>';
   }
