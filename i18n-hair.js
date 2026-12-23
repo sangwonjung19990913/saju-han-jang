@@ -189,6 +189,31 @@
 
     btn: { card: 'Save my hair card (PNG)', again: 'Try another photo', funall: 'All fun fortunes', themes: 'See theme saju' },
     toast: { cardfail: 'Could not make the card. Please tap again.' },
+    items: {
+      ad: '[Ad] · Coupang Partners',
+      title: 'Today’s hair styling items',
+      lead: 'Three practical little tools to pair with the hairstyles above. Prices and stock may change.',
+      btn: 'View on Coupang →',
+      ship: 'Rocket Delivery',
+      note: 'Prices and stock are as of December 23, 2026 and may change. These items are optional styling aids and do not guarantee any particular result.',
+      disc: 'As part of Coupang Partners, we may receive a certain commission from qualifying purchases.',
+      aria: 'Today’s hair styling items (ad)',
+      volume_brush: {
+        tag: 'Crown & fringe volume',
+        name: 'GLOSS&GLOW Volume-Pakpak Root Volume Roll Brush No.1, 11 pi',
+        desc: 'An 11 mm roll brush that takes heat from the dryer well. Use it to lift volume at the crown, fringe and part.'
+      },
+      hair_serum: {
+        tag: 'Smooth & glossy finish',
+        name: 'mise en scène Perfect Original Hair Serum 80ml',
+        desc: 'A light hair serum that smooths the strands. Helps calm the ends of a side-volume wave or see-through bangs.'
+      },
+      hair_spray: {
+        tag: 'Volume & fringe hold',
+        name: 'JSOOP Phytocollagen Healing Fixer Hair Spray 200ml',
+        desc: 'A fixing spray that holds the volume you lifted and keeps bangs in place. A light mist is enough to finish.'
+      }
+    },
     disclaimer: 'This hair recommendation is for entertainment and reference only. It is a style guide matched to the face shape measured from your photo\u2019s ratios — it does not rate or judge appearance. Do not use it as a basis for medical or cosmetic procedures.',
 
     status: {
@@ -404,6 +429,31 @@
 
     btn: { card: '私の髪カードを保存 (PNG)', again: '別の写真を見る', funall: 'おみくじ一覧', themes: 'テーマ四柱を見る' },
     toast: { cardfail: 'カードを作れませんでした。もう一度押してください。' },
+    items: {
+      ad: '［広告］・Coupangパートナーズ',
+      title: '今日のヘアアレンジアイテム',
+      lead: 'おすすめのヘアに合わせて使いたい実用的なアイテム3つです。価格・在庫は変わる場合があります。',
+      btn: 'Coupangで見る →',
+      ship: 'ロケット配送',
+      note: '価格・在庫は2026年12月23日時点で、変わることがあります。アイテムはアレンジを助ける選択肢であり、特定の効果を保証するものではありません。',
+      disc: 'Coupangパートナーズ活動の一環として、一定額の手数料を受け取ることがあります。',
+      aria: '今日のヘアアレンジアイテム（広告）',
+      volume_brush: {
+        tag: '頭頂・前髪のボリューム',
+        name: 'グロスアンドグロウ ボリュームパクパク 根元ボリューム ロールブラシ 1号 11パイ',
+        desc: '根元に差し込んでドライヤーの熱を伝えやすい11パイのロールブラシ。頭頂・前髪・分け目のボリュームを立てるのに使います。'
+      },
+      hair_serum: {
+        tag: 'まとまり・ツヤ',
+        name: 'ミジャンセン パーフェクトオリジナル ヘアセラム 80ml',
+        desc: '軽くのばして髪のまとまりを整えるヘアセラム。サイドボリュームのウェーブやシースルーバングの毛先を落ち着かせます。'
+      },
+      hair_spray: {
+        tag: 'ボリューム・前髪キープ',
+        name: 'JSOOP フィトコラーゲン ヒーリングフィクサー ヘアスプレー 200ml',
+        desc: '立てたボリュームと前髪をキープするフィクサースプレー。軽くひと吹きして仕上げるのに良いです。'
+      }
+    },
     disclaimer: 'この髪のおすすめは娯楽・参考用です。写真の顔の比率から測った顔型に合わせてお見せするスタイル案内であり、外見を評価したり点数をつけたりするものではありません。医療・美容施術の根拠として使わないでください。',
 
     status: {
@@ -619,6 +669,31 @@
 
     btn: { card: '保存我的发型卡片 (PNG)', again: '换张照片看看', funall: '全部趣味运势', themes: '查看主题八字' },
     toast: { cardfail: '没能生成卡片，请再按一次。' },
+    items: {
+      ad: '［广告］・Coupang Partners',
+      title: '今日发型造型小物',
+      lead: '搭配上面的推荐发型时可以用到的三件实用小物。价格和库存可能会变动。',
+      btn: '在 Coupang 查看 →',
+      ship: '火箭配送',
+      note: '价格和库存以 2026 年 12 月 23 日为准，可能会变动。这些小物只是帮助造型的选择，并不保证特定效果。',
+      disc: '作为 Coupang Partners 活动的一部分，我们可能会按比例获得一定佣金。',
+      aria: '今日发型造型小物（广告）',
+      volume_brush: {
+        tag: '头顶·刘海蓬松',
+        name: 'GLOSS&GLOW 蓬松根根 发根蓬松卷发梳 1号 11mm',
+        desc: '11 毫米的卷发梳，插在发根处更容易接住吹风机的热量。适合撑起头顶、刘海和发缝的蓬松度。'
+      },
+      hair_serum: {
+        tag: '顺滑·光泽',
+        name: 'mise en scène 完美原版护发精华 80ml',
+        desc: '轻轻一涂就能整理发丝的护发精华。帮侧分卷发和空气刘海发尾收得服帖。'
+      },
+      hair_spray: {
+        tag: '蓬松·刘海定型',
+        name: 'JSOOP 植物胶原 修护定型喷雾 200ml',
+        desc: '固定撑起的蓬松度和刘海的定型喷雾。轻轻一喷就能收尾。'
+      }
+    },
     disclaimer: '本发型推荐仅供娱乐与参考。它是按照片中脸部比例测出的脸型给出的造型参考指南，不评价外貌、不打分。请不要作为医疗或美容手术的依据。',
 
     status: {

@@ -443,6 +443,9 @@
           '<p class="hr-avoid__why"><b>' + esc(T('why.label', '왜')) + '</b>' + esc(res.avoid.why) + '</p>' +
         '</div>' +
 
+        /* 머리 연출 아이템(쿠팡 파트너스 제휴·광고) — 실제 사진 업로드 결과에서만, 예시 보기에는 표시하지 않는다 */
+        (!res.demo && window.SAJU_HAIR_ITEMS ? window.SAJU_HAIR_ITEMS.html(res.shapeKey) : '') +
+
         '<div class="hr-method reveal" style="--i:8">' +
           '<b>' + esc(T('method.title', '측정 방법')) + '</b>' + esc(methodBody) +
         '</div>' +
