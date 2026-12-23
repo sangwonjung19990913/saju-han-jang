@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var FALLBACK_ASPECT = 0.646;
+  var FALLBACK_ASPECT = 0.5478;
   // 테마 인물 프레임 — aspect = 넓이/높이 (img/mascot/themes/*.webp 실제 크기 기준)
   var THEMES = {
     building: { aspect: 0.4558 },
@@ -44,8 +44,8 @@
       : key;
     return '<span class="mascot__frame mascot__frame--' + key + '">' +
       '<picture>' +
-        '<source type="image/webp" srcset="' + conf.dir + stem + '.webp">' +
-        '<img src="' + conf.dir + stem + '.png" alt="" draggable="false" decoding="async">' +
+        '<source type="image/webp" srcset="' + conf.dir + stem + '.webp' + (conf.key ? '' : '?v=20261223m3') + '">' +
+        '<img src="' + conf.dir + stem + '.png' + (conf.key ? '' : '?v=20261223m3') + '" alt="" draggable="false" decoding="async">' +
       '</picture>' +
     '</span>';
   }
