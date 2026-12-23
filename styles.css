@@ -1614,7 +1614,7 @@ form.is-chat #btn-submit { display: none; }
   display: block;
   flex: none;
   height: var(--mh, 220px);
-  width: calc(var(--mh, 220px) * var(--mar, .5478));
+  width: calc(var(--mh, 220px) * var(--mar, .5466));
   pointer-events: none;
   -webkit-user-select: none;
   user-select: none;

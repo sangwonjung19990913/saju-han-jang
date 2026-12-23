@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var FALLBACK_ASPECT = 0.5478;
+  var FALLBACK_ASPECT = 0.5466;
   // 테마 인물 프레임 — aspect = 넓이/높이 (img/mascot/themes/*.webp 실제 크기 기준)
   var THEMES = {
     building: { aspect: 0.4558 },
@@ -41,7 +41,7 @@
   function frameHtml(conf, key) {
     var stem = conf.dir === 'img/mascot/themes/'
       ? conf.prefix + (key === 'base' ? '' : '-' + key)
-      : key + '-v3';
+      : key + '-v4';
     return '<span class="mascot__frame mascot__frame--' + key + '">' +
       '<picture>' +
         '<source type="image/webp" srcset="' + conf.dir + stem + '.webp">' +
