@@ -22,10 +22,11 @@
 <link rel="stylesheet" href="lucky-items.css?v=20261223-i18n1">
 <link rel="stylesheet" href="i18n.css?v=20261223-i18n2">
 <link rel="stylesheet" href="funnel.css?v=20261223-1">
+<link rel="stylesheet" href="auth.css?v=20261224-auth1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
-<script src="i18n.js?v=20261223-i18n4" defer></script>
-<script src="i18n-newyear.js?v=20261223-i18n4" defer></script>
+<script src="i18n.js?v=20261224-i18n5" defer></script>
+<script src="i18n-newyear.js?v=20261224-auth1" defer></script>
 </head>
 <body class="page-newyear">
 <a class="skip-link" href="#newyear-main" data-i18n="ny.skip">신년사주 본문으로 건너뛰기</a>
@@ -224,7 +225,9 @@
     <p class="ny-modal__eyebrow" data-i18n="ny.modal.eyebrow">아직 준비 중이오</p>
     <h4 class="ny-modal__title" id="ny-paywall-modal-title" data-i18n="ny.modal.title">4~12월 전체 풀이</h4>
     <p class="ny-modal__text" id="ny-paywall-modal-text" data-i18n="ny.modal.text">아직 결제 오픈 준비 중이오. 먼저 눌러 주신 분들의 관심으로 4~12월 전체 풀이를 곧 열어 드릴 것이오.</p>
+    <p class="ny-modal__auth" id="ny-paywall-modal-auth" data-i18n="ny.modal.auth">결제가 열리면 Google 로그인으로 구매한 풀이를 어느 기기에서나 「내 기록」에서 다시 볼 수 있게 할 것이오. 지금 로그인해 두면 이 결과도 저장해 둘 수 있소.</p>
     <div class="ny-modal__actions">
+      <button class="btn btn--gold btn--sm" type="button" id="ny-paywall-login" data-i18n="ny.modal.login">Google 로그인하고 이 결과 저장하기</button>
       <a class="btn btn--gold btn--sm" id="ny-paywall-feedback" href="feedback.html" data-i18n="ny.modal.feedback">오픈되면 알려 주세요 → 의견 남기기</a>
       <button class="btn btn--ghost btn--sm" type="button" id="ny-paywall-close" data-i18n="ny.modal.close">닫기</button>
     </div>
@@ -238,7 +241,9 @@
 <script src="vendor/lunar.js" defer></script>
 <script src="mascot.js?v=20261223m5" defer></script>
 <script src="lucky-items.js?v=20261223-i18n2" defer></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="auth.js?v=20261224-auth1" defer></script>
 <script src="funnel.js?v=20261223-2" defer></script>
-<script src="newyear.js?v=20261223-i18n4" defer></script>
+<script src="newyear.js?v=20261224-auth1" defer></script>
 </body>
 </html>

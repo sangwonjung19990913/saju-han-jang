@@ -936,6 +936,31 @@
     section.hidden = false;
     document.body.classList.add('has-result');
 
+    // 「내 기록에 저장」 막대 — Google 로그인(선택)으로 Supabase user_results 에 저장
+    try {
+      if (window.HanjangAuth && window.HanjangAuth.mountSaveBar) {
+        var saySave = String(res.say || '');
+        if (saySave.length > 110) saySave = saySave.slice(0, 110) + '…';
+        var relTitle = '둘이 궁합 · ' + res.relKo;
+        window.HanjangAuth.mountSaveBar(resultEl, {
+          service: 'match',
+          resultCode: res.rel,
+          title: relTitle,
+          name: res.who || '',
+          payload: {
+            v: 1,
+            url: 'match.html?' + buildQuery(o),
+            title: relTitle,
+            name: res.who || '',
+            summary: res.total + '점 / 100 · ' + res.grade.name + (saySave ? ' — ' + saySave : ''),
+            rel: res.rel,
+            relKo: res.relKo,
+            lang: 'ko'
+          }
+        });
+      }
+    } catch (e) {}
+
     if (window.SajuMascot) {
       var ms = resultEl.querySelectorAll('.mascot');
       for (var i = 0; i < ms.length; i++) window.SajuMascot.attach(ms[i]);

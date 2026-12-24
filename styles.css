@@ -1817,6 +1817,12 @@ body.layout-narrow:not(.page-saju) .bgm-btn { left: 12px; right: auto; }
 body.layout-narrow:not(.page-saju) .bgm-btn__hint { left: 0; right: auto; }
 body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 92px; width: min(56vw, 236px); }
 
+/* ---------- 좁은 화면: 두루마리 막대 끝 장식이 화면 밖으로 넘지 않게 ---------- */
+@media (max-width: 420px) {
+  .scroll__rod::before { left: -4px; }
+  .scroll__rod::after { right: -4px; }
+}
+
 /* ---------- 모션 최소화 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

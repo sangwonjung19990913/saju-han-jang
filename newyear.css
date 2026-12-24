@@ -711,6 +711,13 @@ body.page-newyear.is-scrolled .scrim { opacity: 1; }
   color: rgba(245, 238, 220, .58);
   word-break: keep-all;
 }
+.ny-lock__auth {
+  margin: 4px 0 0;
+  font-size: .66rem;
+  line-height: 1.5;
+  color: rgba(232, 200, 126, .86);
+  word-break: keep-all;
+}
 
 /* ---------- 결제 전 안내 모달 (실제 결제 없음) ---------- */
 .ny-modal[hidden] { display: none !important; }
@@ -759,10 +766,17 @@ body.page-newyear.is-scrolled .scrim { opacity: 1; }
   color: #fbf5e6;
 }
 .ny-modal__text {
-  margin: 0 0 15px;
+  margin: 0 0 8px;
   font-size: .9rem;
   line-height: 1.78;
   color: rgba(245, 238, 220, .93);
+  word-break: keep-all;
+}
+.ny-modal__auth {
+  margin: 0 0 15px;
+  font-size: .74rem;
+  line-height: 1.6;
+  color: rgba(232, 200, 126, .9);
   word-break: keep-all;
 }
 .ny-modal__actions { display: flex; flex-direction: column; gap: 8px; }

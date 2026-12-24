@@ -963,6 +963,7 @@
             '<p class="ny-lock__price"><s>' + esc(T('ny.res.lock.price.orig', '정가 9,900원')) + '</s> <span aria-hidden="true">→</span> <b>' + esc(T('ny.res.lock.price.now', '런칭 예정 3,900원')) + '</b></p>' +
             '<button class="btn btn--gold btn--sm ny-lock__cta" type="button" id="ny-paywall-cta">' + esc(T('ny.res.lock.cta', '3,900원으로 전체 열기')) + '</button>' +
             '<p class="ny-lock__note">' + esc(T('ny.res.lock.note', '아직 결제 전이오. 버튼을 누르면 준비 중 안내를 보여 드리오.')) + '</p>' +
+            '<p class="ny-lock__auth">' + esc(T('ny.res.lock.auth', '결제가 열리면 Google 로그인 후 구매해 어느 기기에서나 「내 기록」에서 다시 열람할 수 있소.')) + '</p>' +
           '</div>' +
         '</div>' +
 
@@ -1610,12 +1611,13 @@
     if (paywallBound) return;
     paywallBound = true;
     document.addEventListener('click', function (ev) {
-      var t = ev.target, cta = null, close = null, fb = null, dim = null;
+      var t = ev.target, cta = null, close = null, fb = null, dim = null, login = null;
       while (t && t !== document) {
         if (t.nodeType === 1) {
           if (t.id === 'ny-paywall-cta') cta = t;
           else if (t.id === 'ny-paywall-close') close = t;
           else if (t.id === 'ny-paywall-feedback') fb = t;
+          else if (t.id === 'ny-paywall-login') login = t;
           else if (t.getAttribute && t.getAttribute('data-paywall-dismiss') !== null) dim = t;
         }
         t = t.parentNode;
@@ -1626,6 +1628,20 @@
           window.gtag('event', 'paywall_cta_click', { product: 'newyear_2027_full', price: 3900 });
         }
         openPaywallModal();
+      } else if (login) {
+        /* 「Google 로그인하고 이 결과 저장하기」 — 결제 전에 로그인해 두면 구매 후 어느 기기에서나 내 기록에서 재열람 */
+        ev.preventDefault();
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'paywall_login_click', { product: 'newyear_2027_full' });
+        }
+        closePaywallModal();
+        if (window.HanjangAuth) {
+          if (window.HanjangAuth.isSignedIn()) {
+            window.HanjangAuth.saveCurrent();
+          } else {
+            window.HanjangAuth.ensureLoginForSave('newyear', '2027_newyear');
+          }
+        }
       } else if (close || dim) {
         closePaywallModal();
       } else if (fb) {
@@ -1658,6 +1674,32 @@
     $('ny-flow').hidden = true;
     $('ny-result-section').hidden = false;
     document.body.classList.add('has-result');
+
+    // 「내 기록에 저장」 막대 — Google 로그인(선택)으로 Supabase user_results 에 저장
+    try {
+      if (window.HanjangAuth && window.HanjangAuth.mountSaveBar) {
+        var daySave = DAY_READINGS[res.dayGan] || DAY_READINGS['甲'];
+        var sumSave = T('ny.day.' + res.dayGan + '.p1', daySave.p1) || '';
+        if (sumSave.length > 110) sumSave = sumSave.slice(0, 110) + '…';
+        var worrySave = findById(WORRIES, o.worry) || WORRIES[4];
+        var nyTitle = T('ny.res.theme', '2027 정미년 신년사주');
+        window.HanjangAuth.mountSaveBar(resultEl, {
+          service: 'newyear',
+          resultCode: '2027_newyear',
+          title: nyTitle,
+          name: o.name || '',
+          payload: {
+            v: 1,
+            url: 'newyear.html?' + shareQuery(o),
+            title: nyTitle,
+            name: o.name || '',
+            summary: sumSave,
+            worry: T('ny.worry.' + worrySave.id + '.short', worrySave.short),
+            lang: L()
+          }
+        });
+      }
+    } catch (e) {}
 
     if (window.SajuMascot) {
       var rms = resultEl.querySelectorAll('.mascot');

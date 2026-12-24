@@ -1,6 +1,7 @@
 /* 사주 한 장 — 다국어(KO · EN · JA · 中文) 공통 모듈
  *
- * - 선택 언어: URL ?lang=en|ja|zh|ko (우선) → localStorage 'saju_lang' → 'ko'
+ * - 선택 언어 순서: URL ?lang=en|ja|zh|ko (우선) → localStorage 'saju_lang' →
+ *   브라우저 설정 언어 자동 감지(ko→ko, ja→ja, zh→zh, 그 외→en) → 'ko'
  * - 정적 문구: HTML 에 data-i18n(텍스트) / data-i18n-html(HTML) /
  *   data-i18n-aria-label·placeholder·content·alt·title(속성) 을 붙이면 apply() 가 바꾼다.
  *   한국어 원문은 첫 적용 때 요소에 기억해 두었다가 되돌린다.
@@ -199,6 +200,26 @@
     if (typeof fn === 'function' && listeners.indexOf(fn) === -1) listeners.push(fn);
   }
 
+  /* ---------- 브라우저(폰) 설정 언어 자동 감지 ----------
+   * URL ?lang= 도 저장된 선택도 없을 때만 쓴다.
+   * ko → 한국어, ja → 일본어, zh → 중국어, en → 영어, 그 밖의 언어 → 영어.
+   * 브라우저 설정 언어만 읽는다(IP·외부 호출 없음, 개인정보 안전).
+   * 한 번 언어 버튼을 누르면 localStorage 의 선택이 우선한다. */
+  function detectLang() {
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) {
+        for (var i = 0; i < navigator.languages.length; i++) list.push(navigator.languages[i]);
+      }
+      if (navigator.language) list.push(navigator.language);
+    } catch (e) {}
+    for (var k = 0; k < list.length; k++) {
+      var primary = String(list[k] || '').toLowerCase().split('-')[0];
+      if (primary === 'ko' || primary === 'ja' || primary === 'zh' || primary === 'en') return primary;
+    }
+    return list.length ? 'en' : 'ko';
+  }
+
   /* ---------- 시작 ---------- */
   function init() {
     if (inited) return;
@@ -207,7 +228,7 @@
     try { qLang = normCode(new URLSearchParams(location.search).get('lang')); } catch (e) {}
     var stored = '';
     try { stored = normCode(localStorage.getItem(LS_KEY)); } catch (e) {}
-    current = qLang || stored || 'ko';
+    current = qLang || stored || detectLang() || 'ko';
     if (qLang) { try { localStorage.setItem(LS_KEY, qLang); } catch (e) {} }
     var root = document.documentElement;
     root.lang = HTML_LANG[current];

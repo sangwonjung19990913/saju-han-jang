@@ -749,6 +749,32 @@
     resultEl.innerHTML = buildResultHtml(res, theme, o);
     resultEl.hidden = false;
     document.body.classList.add('has-result');
+
+    // 「내 기록에 저장」 막대 — Google 로그인(선택)으로 Supabase user_results 에 저장
+    try {
+      if (window.HanjangAuth && window.HanjangAuth.mountSaveBar) {
+        var rdSave = theme.readings[res.dayGan] || theme.readings['甲'];
+        var sumSave = firstSentence(rdSave.s1 || '');
+        if (sumSave.length > 110) sumSave = sumSave.slice(0, 110) + '…';
+        var whoSave = (o.name || '').trim();
+        window.HanjangAuth.mountSaveBar(resultEl, {
+          service: 'saju',
+          resultCode: theme.id,
+          title: theme.name,
+          name: whoSave,
+          payload: {
+            v: 1,
+            url: 'saju.html?' + buildQuery(theme.id, o),
+            title: theme.name,
+            name: whoSave,
+            summary: sumSave,
+            hook: theme.hook || '',
+            dayGan: res.dayGan,
+            lang: 'ko'
+          }
+        });
+      }
+    } catch (e) {}
     if (window.SajuMascot) {
       var rms = resultEl.querySelectorAll('.mascot');
       for (var r = 0; r < rms.length; r++) window.SajuMascot.attach(rms[r]);
