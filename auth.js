@@ -125,6 +125,13 @@
     readyPromise = c.auth.getSession().then(function (r) {
       user = (r && r.data && r.data.session && r.data.session.user) ? r.data.session.user : null;
       authResolved = true;
+      if (!user) {
+        var h = '';
+        try { h = location.hash || ''; } catch (e) {}
+        if (/error_description=|error_code=/.test(h)) {
+          setTimeout(function () { toast(tr('err.oauth', 'Google 로그인이 완료되지 않았어요. 다시 시도해 주세요.')); }, 300);
+        }
+      }
       cleanUrlHash();
       try { c.auth.onAuthStateChange(function (ev, session) {
         user = session ? session.user : null;
@@ -772,6 +779,7 @@
             'save.records_btn': 'My records',
             'save.account': 'Google account',
             'err.login': 'Could not start Google sign-in. Please try again in a moment.',
+            'err.oauth': 'Google sign-in was not completed. Please try again.',
             'records.eyebrow': 'Saju Han Jang · My records',
             'records.title': 'My saved readings',
             'records.loading': 'Loading…',
@@ -824,6 +832,7 @@
             'save.records_btn': 'マイ記録',
             'save.account': 'Google アカウント',
             'err.login': 'Google ログインを開始できませんでした。しばらくしてからもう一度お試しください。',
+            'err.oauth': 'Google ログインが完了しませんでした。もう一度お試しください。',
             'records.eyebrow': 'サジュハンジャン · マイ記録',
             'records.title': '保存した結果',
             'records.loading': '読み込み中…',
@@ -875,6 +884,7 @@
             'save.records_btn': '我的记录',
             'save.account': 'Google 账号',
             'err.login': '无法开始 Google 登录，请稍后再试。',
+            'err.oauth': 'Google 登录未完成，请再试一次。',
             'records.eyebrow': '四柱一张 · 我的记录',
             'records.title': '我保存的结果',
             'records.loading': '加载中…',
