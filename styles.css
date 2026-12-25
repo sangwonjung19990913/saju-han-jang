@@ -1663,7 +1663,7 @@ form.is-chat #btn-submit { display: none; }
 .hero { --mascot-h: clamp(190px, 28vh, 275px); }
 .mascot--home {
   position: absolute;
-  right: 2px;
+  right: 8px; /* 390px 뷰포트에서 mascotBob 회전(-.9deg~.9deg) 시 오른쪽 1~2px 가로 넘침 방지 */
   bottom: 6px;
   z-index: 3;
   --mh: var(--mascot-h);
