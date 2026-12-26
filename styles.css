@@ -1675,6 +1675,13 @@ body.layout-mid .mascot--home { right: 4%; bottom: 24px; }
 body.layout-wide .hero { --mascot-h: clamp(270px, 44vh, 430px); }
 body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
 
+/* 좁은 화면(390px): 달이 인사 모션(mascotGreet, ±5°)이 회전할 때 몸통 여백이 오른쪽으로 8px 밀려
+   로드 직후 1초 남짓 scrollWidth가 398px까지 늘었다 돌아오던 가로 넘침을 히어로 가로 클립으로 막는다.
+   (overflow-x: clip 이라 세로 스크롤·고정 요소에는 영향 없음) */
+@media (max-width: 600px) {
+  .hero { overflow-x: clip; }
+}
+
 /* 테마 페이지 우하단: 두루마리 결과가 열렸을 때 넓은 화면에서는 화면 구석에 남아 있고,
    좌은 화면에서는 결과 두루마리 안의 '아가씨 한마디'(result__lady)로 보인다 */
 .mascot--saju {

@@ -48,10 +48,12 @@
 @media (max-width: 600px) {
   .topbar { flex-wrap: wrap; row-gap: 6px; }
   .topbar__auth { margin-left: 8px; }
+  /* 홈·신년사주: 1줄 브랜드+언어, 2줄 링크들+Google 로그인 (칩이 혼자 3번째 줄로 떨어져
+     신년사주 상단 바가 136px로 두꺼워지며 히어로 눈썹글씨를 가리던 문제 해결) */
   body.page-home .topbar__auth,
-  body.page-newyear .topbar__auth { order: 3; margin-left: 6px; }
+  body.page-newyear .topbar__auth { order: 4; margin-left: 0; }
   body.page-home .topbar__links,
-  body.page-newyear .topbar__links { order: 4; }
+  body.page-newyear .topbar__links { order: 3; width: auto; margin-left: auto; }
   body.page-home .topbar__lang,
   body.page-newyear .topbar__lang { order: 2; margin-left: auto; }
   body.page-match .topbar__auth { margin-left: auto; }

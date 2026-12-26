@@ -508,8 +508,8 @@ html[data-lang="zh"] .hr-shape-name { font-size: 1.34rem; }
 
 /* ---------- 작은 화면 ---------- */
 @media (max-width: 600px) {
-  /* 상단 바가 두 줄(브랜드·언어 바 + 링크)이 되면 본문을 그만큼 내린다 */
-  body.page-hair .hr-main { padding-top: 104px; }
+  /* 상단 바가 두 줄(브랜드·언어 바 + 링크)이 되면 본문을 그만큼 내린다 (언어 버튼 40px로 커진 110px 바 기준) */
+  body.page-hair .hr-main { padding-top: 124px; }
 }
 @media (max-width: 380px) {
   .hr-hero-card { grid-template-columns: 92px minmax(0, 1fr); }

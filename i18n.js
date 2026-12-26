@@ -18,6 +18,15 @@
   var SHORT = { ko: 'KO', en: 'EN', ja: 'JA', zh: '中' };
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var LS_KEY = 'saju_lang';
+  var OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN' };
+
+  /* 공유 미리보기 언어 신호(og:locale)를 지금 언어에 맞춰 갱신 */
+  function syncOgLocale(code) {
+    try {
+      var m = document.querySelector('meta[property="og:locale"]');
+      if (m) m.setAttribute('content', OG_LOCALE[code] || 'ko_KR');
+    } catch (e) {}
+  }
 
   var DICT = { ko: {}, en: {}, ja: {}, zh: {} };
   var current = 'ko';
@@ -181,6 +190,7 @@
     var root = document.documentElement;
     root.lang = HTML_LANG[code];
     root.setAttribute('data-lang', code);
+    syncOgLocale(code);
     apply(document);
     syncBars();
     if (changed) {
@@ -233,6 +243,7 @@
     var root = document.documentElement;
     root.lang = HTML_LANG[current];
     root.setAttribute('data-lang', current);
+    syncOgLocale(current);
     buildBars();
     apply(document);
   }
@@ -278,7 +289,8 @@
         'nav.fun': 'Fun',
         'nav.themes': 'All Themes',
         'footer.disclaimer': 'This saju reading is for entertainment and reference only. It is not a basis for important decisions such as medical, legal or investment matters.',
-        'footer.meta': 'Five-element items and hair styling items on result pages are Coupang Partners affiliate links (disclosure shown) · Visitor analytics Google Analytics · Saju calculation lunar-javascript (MIT) · © Saju Han Jang',
+        'footer.meta': 'Five-element items and hair styling items on result pages are Coupang Partners affiliate links (disclosure shown) · Google sign-in (optional) saves readings to My records via Supabase · Visitor analytics Google Analytics · Saju calculation lunar-javascript (MIT) · © Saju Han Jang',
+        'ogalt': 'Saju Han Jang — Joseon-style free saju, face reading, hair guide and 2027 New Year fortune (night sky, full moon and hanok illustration)',
         'footer.terms': 'Terms of Service',
         'footer.privacy': 'Privacy Policy',
         'footer.feedback': 'Send Feedback',
@@ -412,7 +424,8 @@
         'nav.fun': 'お楽しみ',
         'nav.themes': 'テーマ一覧',
         'footer.disclaimer': 'この占いは娯楽・参考のためのものです。医療・法律・投資など重要な判断の根拠にはなりません。',
-        'footer.meta': '結果画面の五行グッズ・ヘアアレンジアイテムはCoupangパートナーズ提携リンク（PR表記あり）・アクセス解析 Google Analytics・四柱計算 lunar-javascript (MIT)・© 四柱一枚',
+        'footer.meta': '結果画面の五行グッズ・ヘアアレンジアイテムはCoupangパートナーズ提携リンク（PR表記あり）・Google ログイン（任意）で「マイ記録」保存時は Supabase・アクセス解析 Google Analytics・四柱計算 lunar-javascript (MIT)・© 四柱一枚',
+        'ogalt': '四柱一枚 — 朝鮮風の無料四柱・観相・ヘア・2027新年運勢（夜空・満月・韓屋のイラスト）',
         'footer.terms': '利用規約',
         'footer.privacy': 'プライバシーポリシー',
         'footer.feedback': 'ご意見を送る',
@@ -546,7 +559,8 @@
         'nav.fun': '趣味占卜',
         'nav.themes': '全部主题',
         'footer.disclaimer': '本命理内容仅供娱乐与参考，不作为医疗、法律、投资等重要决定的依据。',
-        'footer.meta': '结果页面的五行好物、发型造型小物为 Coupang Partners 推广链接（已标注推广说明）· 访问统计 Google Analytics · 八字计算 lunar-javascript (MIT) · © 四柱一张',
+        'footer.meta': '结果页面的五行好物、发型造型小物为 Coupang Partners 推广链接（已标注推广说明）· Google 登录（可选）的「我的记录」保存使用 Supabase · 访问统计 Google Analytics · 八字计算 lunar-javascript (MIT) · © 四柱一张',
+        'ogalt': '四柱一张 — 朝鲜风免费八字、观相、发型与2027新年运势（夜空、满月、韩屋插画）',
         'footer.terms': '使用条款',
         'footer.privacy': '隐私政策',
         'footer.feedback': '发送反馈',
