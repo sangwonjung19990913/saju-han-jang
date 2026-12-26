@@ -7,6 +7,11 @@ body.page-match .scrim { opacity: .58; }
 body.page-match.is-scrolled .scrim { opacity: 1; }
 
 .mt-main { padding-top: 70px; padding-bottom: 18px; }
+/* 600px 이하: 상단 바가 두 줄(브랜드·링크 / Google 로그인)이 되면 본문을 그만큼 내린다
+   (상단 바 96px인데 본문 70px이면 히어로 눈썹글씨 80px가 바 뒤에 가려짐) */
+@media (max-width: 600px) {
+  body.page-match .mt-main { padding-top: 110px; }
+}
 .mt-landing, .mt-result-section { width: 100%; max-width: 560px; }
 .mt-landing { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
