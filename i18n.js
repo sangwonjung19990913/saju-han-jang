@@ -28,6 +28,39 @@
     } catch (e) {}
   }
 
+  /* 상단 바 실제 높이를 CSS 변수(--topbar-h)에 반영한다.
+     좁은 화면(320px EN 등)에서 상단 바가 3줄로 늘어나도 본문 padding-top 이
+     그만큼 내려가 눈썹글씨·첫 제목을 가리지 않게 한다. */
+  function syncTopbarHeight() {
+    try {
+      var bar = document.querySelector('nav.topbar');
+      if (!bar) return;
+      var h = Math.round(bar.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+    } catch (e) {}
+  }
+  var topbarRO = null, topbarWatched = false;
+  function watchTopbar() {
+    syncTopbarHeight();
+    try {
+      var bar = document.querySelector('nav.topbar');
+      if (bar && typeof ResizeObserver !== 'undefined') {
+        if (!topbarRO) topbarRO = new ResizeObserver(function () { syncTopbarHeight(); });
+        topbarRO.disconnect();
+        topbarRO.observe(bar);
+      }
+      if (!topbarWatched) {
+        topbarWatched = true;
+        window.addEventListener('resize', syncTopbarHeight);
+        window.addEventListener('orientationchange', syncTopbarHeight);
+        window.addEventListener('load', syncTopbarHeight);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(syncTopbarHeight).catch(function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
   var DICT = { ko: {}, en: {}, ja: {}, zh: {} };
   var current = 'ko';
   var listeners = [];
@@ -74,7 +107,7 @@
     }
     // 페이지별 사전이 늦게(뒤의 defer 스크립트로) 합쳐지면 곧바로 다시 적용
     if (inited) {
-      try { apply(document); syncBars(); } catch (e) {}
+      try { apply(document); syncBars(); syncTopbarHeight(); } catch (e) {}
     }
   }
 
@@ -193,6 +226,7 @@
     syncOgLocale(code);
     apply(document);
     syncBars();
+    syncTopbarHeight();
     if (changed) {
       for (var i = 0; i < listeners.length; i++) {
         try { listeners[i](code, prev); } catch (e) {}
@@ -246,6 +280,7 @@
     syncOgLocale(current);
     buildBars();
     apply(document);
+    watchTopbar();
   }
 
   window.SajuI18n = {
@@ -267,7 +302,7 @@
     init();
     // 뒤의 defer 스크립트가 사전을 더할 수 있으니 DOMContentLoaded 에 한 번 더 맞춘다
     document.addEventListener('DOMContentLoaded', function () {
-      try { apply(document); syncBars(); } catch (e) {}
+      try { apply(document); syncBars(); syncTopbarHeight(); } catch (e) {}
     });
   }
 
@@ -302,7 +337,7 @@
       },
       home: {
         title: 'Saju Han Jang — Six Free Saju Readings Under the Moon',
-        desc: 'Under the moon, your eight characters unfold. Read six free saju themes — building owner, crypto, love, quitting, health and FIRE — one scroll at a time from your birth date and time. No login. Result pages include Coupang Partners affiliate links for five-element items and hair styling items. For entertainment and reference only.',
+        desc: 'Under the moon, your eight characters unfold. Read six free saju themes — building owner, crypto, love, quitting, health and FIRE — one scroll at a time from your birth date and time. No login required — optional Google sign-in saves a result to My records. Result pages include Coupang Partners affiliate links for five-element items and hair styling items. For entertainment and reference only.',
         ogtitle: 'Saju Han Jang — Six Free Saju Readings Under the Moon',
         ogdesc: 'Under the moon, your eight characters unfold. One free saju scroll.',
         skip: 'Skip to the free saju themes',
@@ -311,7 +346,7 @@
         'hero.title': 'Saju Han Jang',
         'hero.lede': 'Under the moon, your eight characters unfold.<br>Read the weave of your chart through six themes, one scroll at a time.',
         'hero.cta': 'Choose a theme',
-        'hero.hint': 'Free · No login',
+        'hero.hint': 'Free · No login required',
         'mascot.aria': "Let's see today's fortune — choose a theme",
         'mascot.cta': "Let's see →",
         'mascot.0': "Shall we take a look at today's fortune?",
@@ -372,7 +407,7 @@
         'themes.title': 'Which saju are you curious about today?',
         'themes.sub': 'Pick a theme that calls to you, enter just your birth date and time, and a scroll unfolds.',
         'themes.badge': 'Free',
-        'themes.note': 'Every reading is free, with no login. Result pages include Coupang Partners affiliate links for five-element items and hair styling items. Results are for entertainment and reference only.',
+        'themes.note': 'Every reading is free, and no login is required. If you like, sign in with Google to save a result to My records. Result pages include Coupang Partners affiliate links for five-element items and hair styling items. Results are for entertainment and reference only.',
         'themes.noscript': 'Please enable JavaScript in your browser to see the theme cards.',
         'theme.building.name': 'Landlord Saju',
         'theme.building.hook': 'Is there a building tucked into my chart?',
@@ -437,7 +472,7 @@
       },
       home: {
         title: '四柱一枚 — 月の下、六つの無料四柱占い',
-        desc: '月の下、あなたの八字がひらきます。不動産オーナー・コイン・ご縁・退職・健康・FIREの六つのテーマを、生年月日と時刻だけで無料で一枚ずつ。ログイン不要。結果画面には五行グッズ・ヘアアレンジアイテムのCoupangパートナーズ提携リンクが含まれます。娯楽・参考用。',
+        desc: '月の下、あなたの八字がひらきます。不動産オーナー・コイン・ご縁・退職・健康・FIREの六つのテーマを、生年月日と時刻だけで無料で一枚ずつ。ログインは必須ではなく、Google ログインは結果を「マイ記録」に保存するときだけ任意で使えます。結果画面には五行グッズ・ヘアアレンジアイテムのCoupangパートナーズ提携リンクが含まれます。娯楽・参考用。',
         ogtitle: '四柱一枚 — 月の下、六つの無料四柱占い',
         ogdesc: '月の下、あなたの八字をひらきます。無料の四柱占い一枚。',
         skip: '無料の占いテーマへスキップ',
@@ -446,7 +481,7 @@
         'hero.title': '四柱一枚',
         'hero.lede': '月の下、あなたの八字をひらきます。<br>六つのテーマで、自分の命式を一枚ずつ読んでみてください。',
         'hero.cta': 'テーマを選ぶ',
-        'hero.hint': '無料・ログイン不要',
+        'hero.hint': '無料・ログイン不要（任意）',
         'mascot.aria': '今日の運勢を見てみる — テーマを選ぶ',
         'mascot.cta': '見てみる →',
         'mascot.0': '今日の運勢、見てみますか？',
@@ -507,7 +542,7 @@
         'themes.title': '今日はどんな占いが気になりますか？',
         'themes.sub': '心に響くテーマを選び、生まれた日と時刻を書くだけで、巻物が一枚ひらきます。',
         'themes.badge': '無料',
-        'themes.note': 'すべての占いは無料で、ログインも不要です。結果画面には五行グッズ・ヘアアレンジアイテムのCoupangパートナーズ提携リンクが一緒に表示されます。結果は娯楽・参考用です。',
+        'themes.note': 'すべての占いは無料で、ログインは必須ではありません。Google ログインで結果を「マイ記録」に保存しておくこともできます。結果画面には五行グッズ・ヘアアレンジアイテムのCoupangパートナーズ提携リンクが一緒に表示されます。結果は娯楽・参考用です。',
         'themes.noscript': 'テーマカードを見るにはブラウザでJavaScriptを有効にしてください。',
         'theme.building.name': '大家 四柱',
         'theme.building.hook': '自分の八字に、建物が一軒入っている？',
@@ -572,7 +607,7 @@
       },
       home: {
         title: '四柱一张 — 月光下的六种免费八字',
-        desc: '月光之下，展开你的八字。房产主、币圈、姻缘、离职、健康、财务自由六种主题，输入出生年月日时即可免费逐张阅读。无需登录。结果页面包含五行好物、发型造型小物的 Coupang Partners 推广链接，仅供娱乐与参考。',
+        desc: '月光之下，展开你的八字。房产主、币圈、姻缘、离职、健康、财务自由六种主题，输入出生年月日时即可免费逐张阅读。无需登录（Google 登录可选，仅用于保存「我的记录」）。结果页面包含五行好物、发型造型小物的 Coupang Partners 推广链接，仅供娱乐与参考。',
         ogtitle: '四柱一张 — 月光下的六种免费八字',
         ogdesc: '月光之下，展开你的八字。免费八字一张。',
         skip: '跳到免费八字主题',
@@ -581,7 +616,7 @@
         'hero.title': '四柱一张',
         'hero.lede': '月光之下，展开你的八字。<br>六种主题，逐张细读你命盘的纹理。',
         'hero.cta': '选择主题',
-        'hero.hint': '免费 · 无需登录',
+        'hero.hint': '免费 · 无需登录（登录可选）',
         'mascot.aria': '要不要看看今天的运势 — 选择主题',
         'mascot.cta': '看看吧 →',
         'mascot.0': '要不要看看今天的运势？',
@@ -642,7 +677,7 @@
         'themes.title': '今天想算哪一种？',
         'themes.sub': '选一个合心意的主题，只填出生日期与时辰，便展开一卷命书。',
         'themes.badge': '免费',
-        'themes.note': '所有八字解读均免费，无需登录。结果页面会附上五行好物、发型造型小物的 Coupang Partners 推广链接。结果仅供娱乐与参考。',
+        'themes.note': '所有八字解读均免费，无需登录即可阅读；也可以选择用 Google 登录把结果存到「我的记录」。结果页面会附上五行好物、发型造型小物的 Coupang Partners 推广链接。结果仅供娱乐与参考。',
         'themes.noscript': '请开启浏览器中的 JavaScript 以查看主题卡片。',
         'theme.building.name': '房产主 八字',
         'theme.building.hook': '我的八字里，藏着一栋房吗？',

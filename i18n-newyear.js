@@ -7,7 +7,7 @@
 
   var EN = {
     title: '2027 New Year Saju with Dari — Saju Han Jang',
-    desc: '2027 Jeongmi (Red Goat) New Year Saju special. Dari reads your 2027 money, work and love, and all twelve months from your eight characters. Free, no login, for entertainment and reference only.',
+    desc: '2027 Jeongmi (Red Goat) New Year Saju special. Dari reads your 2027 money, work and love, and all twelve months from your eight characters. Free, no login required (optional Google sign-in to save to My records), for entertainment and reference only.',
     ogtitle: '2027 New Year Saju with Dari — Saju Han Jang',
     ogdesc: '2027, the year of the red goat — Dari reads the year ahead in one scroll.',
     skip: 'Skip to the New Year Saju',
@@ -37,7 +37,7 @@
     'ctabox.label': 'Start the New Year reading',
     'ctabox.line': 'Just tell me your birth date and time, and I\'ll unroll your 2027 overall reading and the first three months, free.',
     'ctabox.btn': 'See my New Year reading',
-    'ctabox.note': 'Free · No login · For entertainment and reference',
+    'ctabox.note': 'Free · No login required · For entertainment and reference',
     'flow.label': '2027 New Year Saju questions',
     'flow.back': '← Back',
     'flow.custom.label': 'What work do you do?',
@@ -416,7 +416,7 @@
 
   var JA = {
     title: '2027 丁未年 ダリの新年四柱 — 四柱一枚',
-    desc: '2027 丁未年（赤い羊の年）新年四柱特集。ダリが生年月日時から、2027年のお金・仕事・ご縁と十二か月の流れを一枚の巻物に読み解きます。無料・ログイン不要・娯楽参考用。',
+    desc: '2027 丁未年（赤い羊の年）新年四柱特集。ダリが生年月日時から、2027年のお金・仕事・ご縁と十二か月の流れを一枚の巻物に読み解きます。無料・ログイン不要（Google ログインは記録保存用に任意）・娯楽参考用。',
     ogtitle: '2027 丁未年 ダリの新年四柱 — 四柱一枚',
     ogdesc: '2027年、赤い羊の年。来年の流れをダリが一枚に読みます。',
     skip: '新年四柱の本文へスキップ',
@@ -446,7 +446,7 @@
     'ctabox.label': '新年占いを始める',
     'ctabox.line': '生年月日時を教えていただければ、2027年の総運と最初の三か月の流れを無料でひらきます。',
     'ctabox.btn': '自分の新年運を確認する',
-    'ctabox.note': '無料・ログイン不要・結果は娯楽参考用',
+    'ctabox.note': '無料・ログイン不要（任意）・結果は娯楽参考用',
     'flow.label': '2027 新年四柱の質問',
     'flow.back': '← 戻る',
     'flow.custom.label': 'どんな仕事をしていますか？',
@@ -825,7 +825,7 @@
 
   var ZH = {
     title: '2027 丁未年 达丽的新年八字 — 四柱一张',
-    desc: '2027 丁未年（红羊年）新年八字特辑。达丽以你的出生年月日时，把 2027 年的金钱、事业、姻缘与十二个月走势读成一卷命书。免费、无需登录，仅供娱乐参考。',
+    desc: '2027 丁未年（红羊年）新年八字特辑。达丽以你的出生年月日时，把 2027 年的金钱、事业、姻缘与十二个月走势读成一卷命书。免费、无需登录（Google 登录可选，仅用于保存记录），仅供娱乐参考。',
     ogtitle: '2027 丁未年 达丽的新年八字 — 四柱一张',
     ogdesc: '2027 红羊之年，达丽一张为你解读来年走势。',
     skip: '跳到新年八字正文',
@@ -855,7 +855,7 @@
     'ctabox.label': '开始新年运势',
     'ctabox.line': '只要告诉我出生年月日时，就免费为你展开 2027 年总运与头三个月的走势。',
     'ctabox.btn': '查看我的新年运势',
-    'ctabox.note': '免费 · 无需登录 · 结果仅供娱乐参考',
+    'ctabox.note': '免费 · 无需登录（登录可选）· 结果仅供娱乐参考',
     'flow.label': '2027 新年八字提问',
     'flow.back': '← 返回',
     'flow.custom.label': '你在做什么工作？',

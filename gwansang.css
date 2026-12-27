@@ -601,8 +601,9 @@ body.is-modal-open { overflow: hidden; }
 
 /* ---------- 작은 화면 ---------- */
 @media (max-width: 600px) {
-  /* 상단 바가 두 줄(브랜드·언어 바 + 링크)이 되면 본문을 그만큼 내린다 (언어 버튼 40px로 커진 110px 바 기준) */
-  body.page-gwansang .gs-main { padding-top: 124px; }
+  /* 상단 바 실제 높이(--topbar-h, i18n.js가 측정 · 기본 110px) + 14px 여백.
+     320px EN처럼 상단 바가 3줄로 늘어나도(140px) 본문이 그만큼 내려간다. */
+  body.page-gwansang .gs-main { padding-top: calc(var(--topbar-h, 110px) + 14px); }
 }
 
 /* ---------- 4개 국어 보정 ---------- */

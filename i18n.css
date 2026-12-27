@@ -70,8 +70,10 @@
   /* 언어 버튼 터치 영역 26×28 → 40×40 (상단 바가 2줄로 110px이 되므로 본문 여백도 104→124px) */
   .lang-bar { padding: 2px 4px; }
   .lang-bar__btn { min-width: 40px; min-height: 40px; padding: 0 6px; font-size: .68rem; }
-  body.page-newyear .ny-main { padding-top: 124px; }
-  body.page-home .hero { padding-top: 124px; }
+  /* 상단 바 실제 높이(--topbar-h, i18n.js가 측정 · 기본 110px) + 14px 여백.
+     320px EN처럼 상단 바가 3줄로 늘어나도 본문이 그만큼 내려가 가리지 않는다. */
+  body.page-newyear .ny-main { padding-top: calc(var(--topbar-h, 110px) + 14px); }
+  body.page-home .hero { padding-top: calc(var(--topbar-h, 110px) + 14px); }
 }
 /* 384px 이하(작은 폰): EN 브랜드명이 길어 한 줄에 안 들어가므로 버튼 폭만 34px로 줄임 */
 @media (max-width: 384px) {

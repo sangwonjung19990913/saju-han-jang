@@ -670,14 +670,21 @@
     if (o.rev) p.set('r', '1');
     return p.toString();
   }
+  /* 주소에 갈래(q)만 있고 카드 번호(c)가 없어도 갈래는 살린다.
+     ?q=money 처럼 갈래만 붙인 링크가 기본('오늘 전체')으로 열리던 문제를 고침.
+     카드 번호가 없으면 no: null → 그 갈래를 골라 둔 채 카드 세 장만 펼친다. */
   function readQuery() {
     var p = new URLSearchParams(location.search);
-    var cv = p.get('c');
-    if (cv === null || !/^\d{1,2}$/.test(cv)) return null;
-    var no = parseInt(cv, 10);
-    if (!(no >= 0 && no <= 21)) return null;
     var q = p.get('q');
-    return { cat: CAT_BY_ID[q] ? q : 'today', no: no, rev: p.get('r') === '1' };
+    var cat = (q && CAT_BY_ID[q]) ? q : null;
+    var cv = p.get('c');
+    var no = null;
+    if (cv !== null && /^\d{1,2}$/.test(cv)) {
+      var n = parseInt(cv, 10);
+      if (n >= 0 && n <= 21) no = n;
+    }
+    if (cat === null && no === null) return null;
+    return { cat: cat || 'today', no: no, rev: no !== null && p.get('r') === '1' };
   }
 
   /* ============================================================
@@ -834,16 +841,22 @@
     window.addEventListener('scroll', upd, { passive: true });
     upd();
 
-    /* 공유 링크로 들어온 경우 — 같은 카드·방향으로 바로 결과를 펼친다 */
+    /* 공유 링크로 들어온 경우 —
+       카드 번호(c)가 있으면 같은 카드·방향으로 바로 결과를 펼치고,
+       갈래(q)만 있으면 그 갈래를 골라 둔 채 카드 세 장부터 보여준다. */
     var q = readQuery();
-    if (q && !validate(q)) {
+    if (q) {
       state.cat = q.cat;
       state.drawIdx = 0;
       state.deck = deckFor(state.cat, 0);
       var radio = document.querySelector('input[name="tt-cat"][value="' + q.cat + '"]');
       if (radio) radio.checked = true;
       renderStage();
-      showResult(calc(q), q, true);
+      if (q.no !== null && !validate(q)) {
+        showResult(calc(q), q, true);
+        return;
+      }
+      F.markTalk(HERO_LINE);
       return;
     }
 
