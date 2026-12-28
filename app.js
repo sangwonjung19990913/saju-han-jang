@@ -888,7 +888,7 @@
     var form = $('saju-form');
     var chatLog = $('chat-log');
     var steps = form ? Array.prototype.slice.call(form.querySelectorAll('.chat-step')) : [];
-    var chat = { step: 0, started: false, timers: [] };
+    var chat = { step: 0, started: false, timers: [], allowScroll: false };
 
     var CHAT_ASK = {
       start: '오늘의 운세를 한번 보시겠소?',
@@ -911,6 +911,8 @@
     }
     function scrollToSoon(el) {
       if (!el) return;
+      // 첫 로드(resetChat)에는 히어로를 건너뛰지 않도록, 사용자가 대화를 시작한 뒤에만 스크롤한다
+      if (!chat.allowScroll) return;
       setTimeout(function () {
         try { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
       }, 70);
@@ -1083,10 +1085,12 @@
       form.addEventListener('click', function (ev) {
         var btn = ev.target && ev.target.closest ? ev.target.closest('[data-chat]') : null;
         if (!btn) return;
+        chat.allowScroll = true;
         chatAction(btn.getAttribute('data-chat'));
       });
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
+        chat.allowScroll = true;
         if (chat.step <= 0) { chatAction('start'); return; }
         chatAction('next');
       });

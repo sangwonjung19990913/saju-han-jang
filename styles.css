@@ -1775,7 +1775,7 @@ body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
   backdrop-filter: blur(6px);
   box-shadow: 0 10px 22px -12px rgba(60, 45, 20, .4);
   -webkit-tap-highlight-color: transparent;
-  transition: background .2s ease, color .2s ease, transform .15s ease;
+  transition: background .2s ease, color .2s ease, transform .15s ease, opacity .18s ease;
 }
 .bgm-btn:active { transform: scale(.97); }
 .bgm-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -1810,6 +1810,29 @@ body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
 body.layout-narrow:not(.page-saju) .bgm-btn { left: 12px; right: auto; }
 body.layout-narrow:not(.page-saju) .bgm-btn__hint { left: 0; right: auto; }
 body.layout-narrow:not(.page-saju) .mascot-bubble { bottom: 92px; width: min(56vw, 236px); }
+
+/* 풍악 토글이 화면의 버튼·카드를 가리면 잠시 몸을 숨긴다(bgm-tuck.js가 .is-tucked/.is-hint-off를 토글) */
+.bgm-btn.is-tucked { opacity: 0; pointer-events: none; }
+.bgm-btn.is-hint-off .bgm-btn__hint { visibility: hidden; }
+
+@media (max-width: 600px) {
+  /* 좁은 화면에서는 44px 원형 아이콘으로 줄여 화면을 덜 가린다 */
+  .bgm-btn {
+    right: 10px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .bgm-btn__label { display: none; }
+  .bgm-btn__ico { font-size: 1.08rem; }
+  body.layout-narrow:not(.page-saju) .bgm-btn { left: 10px; right: auto; }
+  body.layout-narrow:not(.page-saju) .bgm-btn__hint { left: 0; right: auto; }
+}
 
 /* ---------- 좁은 화면: 두루마리 막대 끝 장식이 화면 밖으로 넘지 않게 ---------- */
 @media (max-width: 420px) {

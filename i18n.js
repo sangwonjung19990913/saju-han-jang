@@ -28,6 +28,29 @@
     } catch (e) {}
   }
 
+  /* 언어별 자기 주소로 canonical·og:url 을 맞춘다 (hreflang alternates 와 짝).
+     ko 는 깨끗한 기본 주소, en/ja/zh 는 ?lang= 코드를 붙인 주소. */
+  function canonicalBase() {
+    var c = document.querySelector('link[rel="canonical"]');
+    if (!c) return location.origin + location.pathname;
+    var b = c.getAttribute('data-canonical-base');
+    if (!b) {
+      b = (c.getAttribute('href') || '').split('?')[0].split('#')[0];
+      if (b) c.setAttribute('data-canonical-base', b);
+    }
+    return b || (location.origin + location.pathname);
+  }
+  function syncAlternateMeta(code) {
+    try {
+      var base = canonicalBase();
+      var url = base + (code === 'ko' ? '' : '?lang=' + encodeURIComponent(code));
+      var c = document.querySelector('link[rel="canonical"]');
+      if (c) c.setAttribute('href', url);
+      var o = document.querySelector('meta[property="og:url"]');
+      if (o) o.setAttribute('content', url);
+    } catch (e) {}
+  }
+
   /* 상단 바 실제 높이를 CSS 변수(--topbar-h)에 반영한다.
      좁은 화면(320px EN 등)에서 상단 바가 3줄로 늘어나도 본문 padding-top 이
      그만큼 내려가 눈썹글씨·첫 제목을 가리지 않게 한다. */
@@ -224,6 +247,7 @@
     root.lang = HTML_LANG[code];
     root.setAttribute('data-lang', code);
     syncOgLocale(code);
+    syncAlternateMeta(code);
     apply(document);
     syncBars();
     syncTopbarHeight();
@@ -278,6 +302,7 @@
     root.lang = HTML_LANG[current];
     root.setAttribute('data-lang', current);
     syncOgLocale(current);
+    syncAlternateMeta(current);
     buildBars();
     apply(document);
     watchTopbar();
