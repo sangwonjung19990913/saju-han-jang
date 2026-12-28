@@ -927,6 +927,13 @@
     '</nav>';
   }
 
+  /* 결과값별 쿠팡 소품 키 — 용신 오행 → 부족한 오행 → 기본 '목' */
+  function affKey(res) {
+    if (res.favEls && res.favEls.length) return res.favEls[0];
+    if (res.wxMissing && res.wxMissing.length) return res.wxMissing[0];
+    return '목';
+  }
+
   function buildResultHtml(res) {
     var p = res.pct;
     var favText = res.favEls.map(elLabel).join('·');
@@ -970,6 +977,7 @@
         '</div>' +
         '<p class="bz-meta reveal" style="--i:3"><b>' + esc(res.strength) + '(' + res.strengthHanja + ')</b> · 용신 <b>' + esc(favText) + '</b> · ' + esc(res.seasonNote) + (res.hourUnknown ? ' (시각을 몰라 여섯 글자와 정오 기준으로 헤아렸소.)' : '') + '</p>' +
 
+        (window.SAJU_AFF ? window.SAJU_AFF.html('business', affKey(res)) : '') +
         '<h3 class="sec-title reveal" style="--i:4">100점 사업운 지표<small>指標</small></h3>' +
         '<div class="mt-score reveal" style="--i:4">' +
           '<span class="mt-score__label">사업운 종합</span>' +

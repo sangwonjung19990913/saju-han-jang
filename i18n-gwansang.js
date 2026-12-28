@@ -296,7 +296,7 @@
     },
     footer: {
       disclaimer: 'This face reading is for entertainment and reference only. It does not judge or score appearance, nor is it a basis for important decisions such as medical, legal or investment matters.',
-      meta: 'Photos analyzed on your device only, never stored · Face analysis MediaPipe (Apache 2.0) · Visitor analytics Google Analytics · © Saju Han Jang'
+      meta: 'Photos analyzed on your device only, never stored · Face analysis MediaPipe (Apache 2.0) · Result-based item guides are Coupang Partners affiliate links (disclosure shown) · Visitor analytics Google Analytics · © Saju Han Jang'
     }
   };
 
@@ -590,7 +590,7 @@
     },
     footer: {
       disclaimer: 'この観相は娯楽・参考のためのものです。外見を評価したり点数をつけたりする文章ではなく、医療・法律・投資など重要な判断の根拠にはなりません。',
-      meta: '写真は端末の中だけで分析・保存なし・顔分析 MediaPipe (Apache 2.0)・アクセス解析 Google Analytics・© 四柱一枚'
+      meta: '写真は端末の中だけで分析・保存なし・顔分析 MediaPipe (Apache 2.0)・結果別グッズ案内はCoupangパートナーズ提携リンク（PR表記あり）・アクセス解析 Google Analytics・© 四柱一枚'
     }
   };
 
@@ -884,7 +884,7 @@
     },
     footer: {
       disclaimer: '本观相解读仅供娱乐与参考，不评价外貌、不打分，也不作为医疗、法律、投资等重要决定的依据。',
-      meta: '照片只在设备内分析·不保存 · 面部分析 MediaPipe (Apache 2.0) · 访问统计 Google Analytics · © 四柱一张'
+      meta: '照片只在设备内分析·不保存 · 面部分析 MediaPipe (Apache 2.0) · 结果专属小物推荐为 Coupang Partners 推广链接（已标注推广说明） · 访问统计 Google Analytics · © 四柱一张'
     }
   };
 

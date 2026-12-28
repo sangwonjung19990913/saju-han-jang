@@ -562,6 +562,13 @@
     '</article>';
   }
 
+  /* 결과값별 쿠팡 소품 키 — 부족한 오행 → 가장 약한 오행 → 기본 '목' */
+  function affKey(res) {
+    if (res.wxMissing && res.wxMissing.length) return res.wxMissing[0];
+    if (res.wxWeak && res.wxWeak.length) return res.wxWeak[0];
+    return '목';
+  }
+
   function buildResultHtml(res, o) {
     var d = res.dates;
     var name = (o.name || '').trim();
@@ -643,6 +650,7 @@
           '<p>' + esc(res.favLabel) + ' 대운마다 이 벗이 되는 기운이 몇 개 들어오는지로 <b>힘을 주는 대운 · 고른 대운 · 다스릴 대운</b>을 나누었소.</p>' +
           '<p class="de-balance__note">신강·신약과 용신은 팔자의 무게를 간단히 헤아린 추정이오. 정통 용신론과는 다를 수 있으니 오락·참고로만 보시오.</p>' +
         '</div>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('daeun', affKey(res)) : '') +
 
         '<h3 class="sec-title reveal" style="--i:7">10년 대운<small>大運</small></h3>' +
         '<p class="ny-note reveal" style="--i:7">' + currentNote + '</p>' +

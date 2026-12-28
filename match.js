@@ -593,6 +593,15 @@
     '</a>';
   }
 
+  /* 결과값별 쿠팡 소품 키 — 궁합 점수대 5단계 */
+  function affBand(total) {
+    if (total >= 85) return 'best';
+    if (total >= 72) return 'good';
+    if (total >= 60) return 'balance';
+    if (total >= 48) return 'real';
+    return 'care';
+  }
+
   function buildResultHtml(res) {
     var A = res.A, B = res.B;
     var timeNote = res.timeRel
@@ -635,6 +644,7 @@
 
         '<h3 class="sec-title reveal" style="--i:6">부딪히는 포인트<small>謹</small></h3>' +
         '<ul class="mt-list mt-list--caution reveal" style="--i:6">' + res.cautions.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('match', affBand(res.total)) : '') +
 
         '<div class="ny-closing mt-lady reveal" style="--i:6">' +
           '<span class="ny-closing__lady" aria-hidden="true"><span class="mascot mascot--ny-closing"></span></span>' +

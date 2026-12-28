@@ -281,6 +281,7 @@
           '<div class="zod-lucky__item"><span>행운의 방향</span><b>' + esc(f.luckyDir) + '</b></div>' +
           '<div class="zod-lucky__item zod-lucky__item--compat"><span>궁합 좋은 별자리</span><b>' + compatHtml + '</b></div>' +
         '</div>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('zodiac', f.sign.el) : '') +
 
         '<div class="result__actions reveal" style="--i:7">' +
           '<button class="btn btn--primary btn--sm" type="button" id="zod-btn-copy">결과 링크 복사</button>' +

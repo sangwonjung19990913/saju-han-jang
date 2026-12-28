@@ -667,6 +667,8 @@
           '<p class="gs-gi__line">' + esc(res.gi.line) + '</p>' +
           '<p class="gs-gi__tip">' + esc(res.gi.tip) + '</p>' +
         '</div>' +
+        /* 결과값별 쿠팡 소품 — 실제 사진 분석 결과(!res.demo)에서만. 예시(미리보기)에는 보이지 않는다. */
+        (!res.demo && window.SAJU_AFF ? window.SAJU_AFF.html('gwansang', res.gi.el) : '') +
 
         '<div class="ny-closing reveal" style="--i:7">' +
           '<span class="ny-closing__lady" aria-hidden="true"><span class="mascot mascot--ny-closing"></span></span>' +

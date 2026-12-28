@@ -1024,6 +1024,13 @@
       '</div>';
   }
 
+  /* 결과값별 쿠팡 소품 키 — 네 케미 지표 중 가장 약한 곳(보완 요소) */
+  function affWeak(res) {
+    var m = res.metrics || [], best = null;
+    for (var i = 0; i < m.length; i++) { if (!best || m[i].value < best.value) best = m[i]; }
+    return best ? best.key : 'talk';
+  }
+
   function buildResultHtml(res) {
     var A = res.A, B = res.B;
     var s = res.surface, n = res.inner, mg = res.marriage, tm = res.timing, fg = res.fight;
@@ -1158,6 +1165,7 @@
 
         '<h3 class="sec-title reveal" style="--i:8">⑥ 연애 케미 4지표<small>指標</small></h3>' +
         metrics +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('couple', affWeak(res)) : '') +
 
         '<h3 class="sec-title reveal" style="--i:9">⑦ 데이트 · 기념일 맞춤 추천<small>約</small></h3>' +
         dateHtml +

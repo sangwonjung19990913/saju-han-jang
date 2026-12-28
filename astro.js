@@ -568,6 +568,13 @@
       '<p class="astro-el__note">태양·달·수성·금성·화성' + (chart.asc ? '과 상승궁' : '') + ' ' + chart.total + '개 천체의 별자리로 셈했소. 서양 4원소와 동양 5행은 서로 다른 틀이지만, 이렇게 견주어 보면 내 사주 오행과 어디가 닮았는지 비교하는 재미가 있소.</p>';
   }
 
+  /* 결과값별 쿠팡 소품 키 — 4원소 중 가장 적은 원소 */
+  function affEl(chart) {
+    var b = chart.balance || [], min = null;
+    for (var i = 0; i < b.length; i++) { if (!min || b[i].count < min.count) min = b[i]; }
+    return min ? min.id : '불';
+  }
+
   function buildResultHtml(chart, city) {
     var inp = chart.input;
     var sun = chart.sun, moon = chart.moon;
@@ -617,6 +624,7 @@
 
         '<h3 class="sec-title reveal" style="--i:4">4원소 균형<small>ELEMENTS</small></h3>' +
         '<div class="astro-elems reveal" style="--i:4">' + balanceHtml(chart) + '</div>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('astro', affEl(chart)) : '') +
 
         '<div class="result__actions reveal" style="--i:5">' +
           '<button class="btn btn--primary btn--sm" type="button" id="astro-btn-copy">결과 링크 복사</button>' +

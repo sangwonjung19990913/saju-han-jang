@@ -532,6 +532,7 @@
           '<div class="td-lucky__item"><span>좋은 방향</span><b>' + esc(res.lucky.dir) + '</b></div>' +
           '<div class="td-lucky__item"><span>좋은 색</span><b><i class="td-swatch" style="background:' + res.lucky.color.hex + '"></i>' + esc(res.lucky.color.name) + '</b></div>' +
         '</div>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('today', res.lucky.helpEl) : '') +
 
         '<h3 class="sec-title reveal" style="--i:8">오늘 간지 한눈에<small>干支</small></h3>' +
         pillarTableHtml(res) +

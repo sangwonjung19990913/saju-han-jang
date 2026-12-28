@@ -349,7 +349,7 @@
         'nav.fun': 'Fun',
         'nav.themes': 'All Themes',
         'footer.disclaimer': 'This saju reading is for entertainment and reference only. It is not a basis for important decisions such as medical, legal or investment matters.',
-        'footer.meta': 'Five-element items and hair styling items on result pages are Coupang Partners affiliate links (disclosure shown) · Google sign-in (optional) saves readings to My records via Supabase · Visitor analytics Google Analytics · Saju calculation lunar-javascript (MIT) · © Saju Han Jang',
+        'footer.meta': 'Five-element items, hair styling items and result-based item guides on result pages are Coupang Partners affiliate links (disclosure shown) · Google sign-in (optional) saves readings to My records via Supabase · Visitor analytics Google Analytics · Saju calculation lunar-javascript (MIT) · © Saju Han Jang',
         'ogalt': 'Saju Han Jang — Joseon-style free saju, face reading, hair guide and 2027 New Year fortune (night sky, full moon and hanok illustration)',
         'footer.terms': 'Terms of Service',
         'footer.privacy': 'Privacy Policy',
@@ -469,6 +469,21 @@
           '금': { lead: 'One place to lay small things neatly — tidying the mind starts there too.', desc: 'Four smooth silver metal trays. Handy for keys, rings and small objects.', alt: 'Four silver oval metal trays' },
           '수': { lead: 'Start with one sip of water. Keep a glass on your desk.', desc: 'A double-walled stainless steel tumbler. Keeps cold water and warm tea for a long while.', alt: 'Dark navy stainless steel insulated tumbler' }
         }
+      },
+      aff: {
+        ad: '[Ad] · Coupang Partners',
+        btn: 'View on Coupang →',
+        note: 'Prices and stock are as of December 2026 and may change. Small items are only a choice to set the mood — they do not guarantee fortune.',
+        disc: 'This post is part of Coupang Partners activity and receives a certain commission from qualifying purchases.',
+        aria: 'A small item picked for your {name} result',
+        ship: { '로켓배송': 'Rocket Delivery', '로켓직구': 'Rocket Direct' },
+        gwansang: {
+          tag: { '木': 'Pine energy · 木', '土': 'Hanji energy · 土', '金': 'Brass energy · 金', '水': 'Moonlight energy · 水' },
+          mok: { title: 'A small item to keep the pine energy (木) close', lead: 'A long face — a tall, neat vertical outline. In 2027, add the energy of keeping documents filed neatly on your desk.', reason: 'Comet A4 file cases, set of 2. Sorting papers into translucent files makes the desk easier on the eyes, like a scholar’s study.' },
+          to: { title: 'A small item to keep the hanji energy (土) close', lead: 'A round face — a generous full-moon countenance. In 2027, add the energy of measuring your household balance.', reason: 'Homeplanet stainless digital kitchen scale, 1 kg. One spare measure each meal keeps the household in balance.' },
+          geum: { title: 'A small item to keep the brass energy (金) close', lead: 'A square face — a straight jawline and a firm frame. In 2027, add the metal energy you keep beside your wallet.', reason: 'RFID-blocking passport and card case, set of 10. Carrying your cards in order keeps the inside of your wallet clear.' },
+          su: { title: 'A small item to keep the moonlight energy (水) close', lead: 'An oval face — a smooth, well-proportioned outline. In 2027, add the slow water energy of a moonlit evening.', reason: 'Senka Perfect Whip cleansing foam, set of 3. Wash away the day’s dust and settle your mind under the moonlight.' }
+        }
       }
     },
     ja: {
@@ -484,7 +499,7 @@
         'nav.fun': 'お楽しみ',
         'nav.themes': 'テーマ一覧',
         'footer.disclaimer': 'この占いは娯楽・参考のためのものです。医療・法律・投資など重要な判断の根拠にはなりません。',
-        'footer.meta': '結果画面の五行グッズ・ヘアアレンジアイテムはCoupangパートナーズ提携リンク（PR表記あり）・Google ログイン（任意）で「マイ記録」保存時は Supabase・アクセス解析 Google Analytics・四柱計算 lunar-javascript (MIT)・© 四柱一枚',
+        'footer.meta': '結果画面の五行グッズ・ヘアアレンジアイテム・結果別グッズ案内はCoupangパートナーズ提携リンク（PR表記あり）・Google ログイン（任意）で「マイ記録」保存時は Supabase・アクセス解析 Google Analytics・四柱計算 lunar-javascript (MIT)・© 四柱一枚',
         'ogalt': '四柱一枚 — 朝鮮風の無料四柱・観相・ヘア・2027新年運勢（夜空・満月・韓屋のイラスト）',
         'footer.terms': '利用規約',
         'footer.privacy': 'プライバシーポリシー',
@@ -604,6 +619,21 @@
           '금': { lead: '小さな物をきちんと置ける場所が一つあれば、心の整理もそこから始まります。', desc: 'なめらかなシルバーのメタルトレイ四枚。鍵や指輪、小さな物を整えて置くのに便利です。', alt: 'シルバーの楕円メタルトレイ四枚' },
           '수': { lead: '水を一口飲むことから。机の上にコップを一つ置いてみてください。', desc: '二重真空ステンレスのタンブラー。冷たい水も温かいお茶も、長く保ってくれます。', alt: '濃紺のステンレス保温タンブラー' }
         }
+      },
+      aff: {
+        ad: '【広告】・Coupangパートナーズ',
+        btn: 'Coupangで見る →',
+        note: '価格・在庫は2026年12月時点のもので、変わる場合があります。グッズは雰囲気を整える選択肢にすぎず、運を保証するものではありません。',
+        disc: '本投稿はCoupangパートナーズ活動の一環として、購入に応じて一定の手数料の提供を受けます。',
+        aria: '{name}の結果に合わせたグッズのご案内',
+        ship: { '로켓배송': 'ロケット配送', '로켓직구': 'ロケット直送' },
+        gwansang: {
+          tag: { '木': '松の気 · 木', '土': '韓紙の気 · 土', '金': '真鍮の気 · 金', '水': '月明かりの気 · 水' },
+          mok: { title: '松の気（木）を身近に置くグッズ', lead: '長型——長く整った縦の輪郭です。2027年は、机の上の書類をきちんと挟んでおく気を足してみてください。', reason: 'コメット A4ファイルケース2個組。書類を半透明のファイルに分けて挟むと、学者の机のように目が楽になります。' },
+          to: { title: '韓紙の気（土）を身近に置くグッズ', lead: '丸型——福々しい満月の顔です。2027年は、暮らしの目方を量る気を足してみてください。', reason: 'ホームプラネット ステンレス デジタル キッチンスケール1kg。朝の一杯、買い物ごとに計量ひとつで暮らしが整います。' },
+          geum: { title: '真鍮の気（金）を身近に置くグッズ', lead: '角型——端正な顎の線と固い骨格です。2027年は、財布のそばに置く金の気を足してみてください。', reason: 'RFID遮断 パスポート・カードケース10種セット。カードをきちんと入れて持ち歩けば、財布の中もすっきりします。' },
+          su: { title: '月明かりの気（水）を身近に置くグッズ', lead: '卵型——なめらかで程よい輪郭です。2027年は、月の出た夜のゆっくりした水の気を足してみてください。', reason: 'センカ パーフェクトホイップ クレンジングフォーム3個。一日の汚れを洗い流し、月明かりの下で心を落ち着けるのに良いです。' }
+        }
       }
     },
     zh: {
@@ -619,7 +649,7 @@
         'nav.fun': '趣味占卜',
         'nav.themes': '全部主题',
         'footer.disclaimer': '本命理内容仅供娱乐与参考，不作为医疗、法律、投资等重要决定的依据。',
-        'footer.meta': '结果页面的五行好物、发型造型小物为 Coupang Partners 推广链接（已标注推广说明）· Google 登录（可选）的「我的记录」保存使用 Supabase · 访问统计 Google Analytics · 八字计算 lunar-javascript (MIT) · © 四柱一张',
+        'footer.meta': '结果页面的五行好物、发型造型小物、结果专属小物推荐为 Coupang Partners 推广链接（已标注推广说明）· Google 登录（可选）的「我的记录」保存使用 Supabase · 访问统计 Google Analytics · 八字计算 lunar-javascript (MIT) · © 四柱一张',
         'ogalt': '四柱一张 — 朝鲜风免费八字、观相、发型与2027新年运势（夜空、满月、韩屋插画）',
         'footer.terms': '使用条款',
         'footer.privacy': '隐私政策',
@@ -738,6 +768,21 @@
           '토': { lead: '手边有一只器物，一天的速度也会稍稍放慢。', desc: '以陶土烧制的马克杯。容量宽裕，适合捧着一杯热茶许久不放。', alt: '棕红色大号陶瓷马克杯' },
           '금': { lead: '有一个能整齐安放小物的地方，内心的整理也从这里开始。', desc: '四只光滑的银色金属托盘。适合把钥匙、戒指等小物摆放整齐。', alt: '四只银色椭圆金属托盘' },
           '수': { lead: '从喝一口水开始。在桌上放一只杯子吧。', desc: '双层真空不锈钢保温杯。冷水与热茶都能长久保持温度。', alt: '深蓝色不锈钢保温杯' }
+        }
+      },
+      aff: {
+        ad: '[广告] · Coupang Partners',
+        btn: '去 Coupang 看看 →',
+        note: '价格与库存以 2026 年 12 月为准，可能发生变动。小物只是营造氛围的选择，并不保证运势。',
+        disc: '本内容为 Coupang Partners 推广活动的一环，并会因相关购买获得一定比例的佣金。',
+        aria: '为你「{name}」结果搭配的小物推荐',
+        ship: { '로켓배송': '火箭配送', '로켓직구': '火箭直购' },
+        gwansang: {
+          tag: { '木': '松之气 · 木', '土': '韩纸之气 · 土', '金': '黄铜之气 · 金', '水': '月光之气 · 水' },
+          mok: { title: '把松之气（木）留在身边的小物', lead: '长型——修长端正的纵向轮廓。2027 年，添一分把桌上文件整齐夹好的气。', reason: 'Comet A4 文件袋 2 个装。把文件分装进半透明文件袋，像学者的书桌一样看着舒心。' },
+          to: { title: '把韩纸之气（土）留在身边的小物', lead: '圆型——圆润富态的满月面相。2027 年，添一分量一量家常分量的气。', reason: 'Homeplanet 不锈钢数显厨房秤 1kg。每餐量一量，日子就过得匀称。' },
+          geum: { title: '把黄铜之气（金）留在身边的小物', lead: '方型——下颌线端正、骨架结实。2027 年，添一分放在钱包旁的金之气。', reason: 'RFID 屏蔽护照·卡包 10 件套。卡片整齐收纳，钱包里也清清爽爽。' },
+          su: { title: '把月光之气（水）留在身边的小物', lead: '鹅蛋型——轮廓光滑匀称。2027 年，添一分月夜缓缓流动的水之气。', reason: '珊珂 Perfect Whip 洁面乳 3 支装。洗去一天的尘埃，在月光下安定心神。' }
         }
       }
     }

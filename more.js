@@ -739,6 +739,10 @@
       '</button>';
     }).join('');
   }
+  /* 결과값별 쿠팡 소품 — 지지 오행(띠) · 삼합 국(삼재) · 등급(뽑기) · 혈액형 */
+  var ZHI_EL = { 子: '수', 丑: '토', 寅: '목', 卯: '목', 辰: '토', 巳: '화', 午: '화', 未: '토', 申: '금', 酉: '금', 戌: '토', 亥: '수' };
+  function affHtml(key) { return window.SAJU_AFF ? window.SAJU_AFF.html('more', key) : ''; }
+
   function renderAnimalResult(res) {
     var el = document.getElementById('hm-animal-result');
     if (!el) return;
@@ -772,6 +776,7 @@
       '<h4 class="hm-h3">행운</h4>' +
       luckyHtml(res.luckyColor, res.luckyNumber) +
       '<p class="hm-note">띠는 해의 지지로 간단히 셈했소. 설날(음력 1월 1일) 전에 태어났다면 한 해 전 띠일 수 있으니 참고하시오. 같은 날 같은 띠는 늘 같은 풀이요.</p>' +
+      affHtml('animal-' + (ZHI_EL[z.zhi] || '목')) +
     '</article>';
     el.hidden = false;
     attachMascots(el);
@@ -885,6 +890,7 @@
         '<p><b>마음가짐</b> ' + esc(focusInfo.mind) + '</p>' +
       '</div>' +
       '<p class="hm-note">삼재는 열두 지지를 삼합(申子辰·寅午戌·巳酉丑·亥卯未)으로 묶어, 그 기운을 누르는 세 해를 순서대로 들삼재·눌삼재·날삼재로 헤아리는 전통 풀이요. 실제의 길흉은 사람마다 다르니 오락·참고로만 보시오.</p>' +
+      affHtml('samjae-' + String(g.el).replace(/\(.*/, '')) +
     '</article>';
     el.hidden = false;
     F.markTalk(focusInfo.mind);
@@ -986,6 +992,7 @@
       '<div class="hm-slip__action"><span>추천 행동</span><p>' + esc(s.action) + '</p></div>' +
       '<button class="btn btn--gold btn--sm hm-draw-again" type="button" id="hm-draw-again">다시 한 장 뽑기</button>' +
       '<p class="hm-note">뽑기는 무작위 놀이요. 오늘의 부적으로 삼아 마음을 다잡는 데만 쓰시오.</p>' +
+      affHtml('draw-' + s.tone) +
     '</article>';
     el.hidden = false;
     attachMascots(el);
@@ -1070,6 +1077,7 @@
       '<h4 class="hm-h3">행운</h4>' +
       luckyHtml(res.luckyColor, res.luckyNumber) +
       '<p class="hm-note">혈액형 성격설은 과학적 근거가 없는 오락용 상징이오. 같은 날 같은 혈액형은 늘 같은 풀이이며, 재미와 참고로만 보시오.</p>' +
+      affHtml('blood-' + t.id) +
     '</article>';
     el.hidden = false;
     attachMascots(el);

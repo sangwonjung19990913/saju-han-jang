@@ -534,6 +534,7 @@
           '<p>' + esc(res.reading) + '</p>' +
           '<span class="tt-reading__from">' + esc(card.name + ' · ' + res.orient + ' 풀이') + '</span>' +
         '</div>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('tarot', res.cat.id) : '') +
 
         '<div class="ny-closing reveal" style="--i:4">' +
           '<span class="ny-closing__lady" aria-hidden="true"><span class="mascot mascot--ny-closing"></span></span>' +

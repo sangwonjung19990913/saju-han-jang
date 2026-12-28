@@ -381,6 +381,7 @@
             '<p><b>' + esc(a.lucky) + '</b> — 전생에 그대의 손때가 묻어 있던 물건이오. 현생에서도 이 물건을 곁에 두면 마음이 가라앉을 것이오.</p>' +
           '</div>' +
         '</div>' +
+        (window.SAJU_AFF ? window.SAJU_AFF.html('pastlife', res.el) : '') +
 
         '<h3 class="sec-title reveal" style="--i:3">전생의 인연<small>緣</small></h3>' +
         '<div class="pl-bonds">' +
