@@ -479,10 +479,10 @@
         ship: { '로켓배송': 'Rocket Delivery', '로켓직구': 'Rocket Direct' },
         gwansang: {
           tag: { '木': 'Pine energy · 木', '土': 'Hanji energy · 土', '金': 'Brass energy · 金', '水': 'Moonlight energy · 水' },
-          mok: { title: 'A small item to keep the pine energy (木) close', lead: 'A long face — a tall, neat vertical outline. In 2027, add the energy of keeping documents filed neatly on your desk.', reason: 'Comet A4 file cases, set of 2. Sorting papers into translucent files makes the desk easier on the eyes, like a scholar’s study.' },
-          to: { title: 'A small item to keep the hanji energy (土) close', lead: 'A round face — a generous full-moon countenance. In 2027, add the energy of measuring your household balance.', reason: 'Homeplanet stainless digital kitchen scale, 1 kg. One spare measure each meal keeps the household in balance.' },
-          geum: { title: 'A small item to keep the brass energy (金) close', lead: 'A square face — a straight jawline and a firm frame. In 2027, add the metal energy you keep beside your wallet.', reason: 'RFID-blocking passport and card case, set of 10. Carrying your cards in order keeps the inside of your wallet clear.' },
-          su: { title: 'A small item to keep the moonlight energy (水) close', lead: 'An oval face — a smooth, well-proportioned outline. In 2027, add the slow water energy of a moonlit evening.', reason: 'Senka Perfect Whip cleansing foam, set of 3. Wash away the day’s dust and settle your mind under the moonlight.' }
+          mok: { title: 'A small item to keep the pine energy (木) close', lead: 'A long face — a tall, neat vertical outline. In 2027, add the scent of wood above your desk.', reason: 'Four 200 ml hinoki object diffusers. When a study-like scent of wood fills the room, the mind settles quietly.' },
+          to: { title: 'A small item to keep the hanji energy (土) close', lead: 'A round face — a generous full-moon countenance. In 2027, add the energy of a vessel within reach.', reason: 'A ceramic mug shaped from earth, 525 ml. Generous enough to hold a warm cup of tea for a long while.' },
+          geum: { title: 'A small item to keep the brass energy (金) close', lead: 'A square face — a straight jawline and a firm frame. In 2027, keep a brass-and-silver item beside your wallet.', reason: 'Four smooth silver metal trays. A place to lay your wallet, keys and rings neatly in order.' },
+          su: { title: 'A small item to keep the moonlight energy (水) close', lead: 'An oval face — a smooth, well-proportioned outline. In 2027, hold the water energy of a moonlit evening in your hand.', reason: 'A double-walled stainless tumbler. On a moonlit evening, a sip of water kept warm or cool for a long while.' }
         }
       }
     },
@@ -629,10 +629,10 @@
         ship: { '로켓배송': 'ロケット配送', '로켓직구': 'ロケット直送' },
         gwansang: {
           tag: { '木': '松の気 · 木', '土': '韓紙の気 · 土', '金': '真鍮の気 · 金', '水': '月明かりの気 · 水' },
-          mok: { title: '松の気（木）を身近に置くグッズ', lead: '長型——長く整った縦の輪郭です。2027年は、机の上の書類をきちんと挟んでおく気を足してみてください。', reason: 'コメット A4ファイルケース2個組。書類を半透明のファイルに分けて挟むと、学者の机のように目が楽になります。' },
-          to: { title: '韓紙の気（土）を身近に置くグッズ', lead: '丸型——福々しい満月の顔です。2027年は、暮らしの目方を量る気を足してみてください。', reason: 'ホームプラネット ステンレス デジタル キッチンスケール1kg。朝の一杯、買い物ごとに計量ひとつで暮らしが整います。' },
-          geum: { title: '真鍮の気（金）を身近に置くグッズ', lead: '角型——端正な顎の線と固い骨格です。2027年は、財布のそばに置く金の気を足してみてください。', reason: 'RFID遮断 パスポート・カードケース10種セット。カードをきちんと入れて持ち歩けば、財布の中もすっきりします。' },
-          su: { title: '月明かりの気（水）を身近に置くグッズ', lead: '卵型——なめらかで程よい輪郭です。2027年は、月の出た夜のゆっくりした水の気を足してみてください。', reason: 'センカ パーフェクトホイップ クレンジングフォーム3個。一日の汚れを洗い流し、月明かりの下で心を落ち着けるのに良いです。' }
+          mok: { title: '松の気（木）を身近に置くグッズ', lead: '長型——長く整った縦の輪郭です。2027年は、机の上に木の香りの気を足してみてください。', reason: 'ヒノキの香りのオブジェディフューザー200mlが四つ。書斎のような木の香りが部屋を満たすと、心が静かに落ち着きます。' },
+          to: { title: '韓紙の気（土）を身近に置くグッズ', lead: '丸型——福々しい満月の顔です。2027年は、手に取れる器の気を足してみてください。', reason: '土から練られた陶器のマグカップ525ml。温かいお茶を長く手に持っていられる、ゆったりした大きさです。' },
+          geum: { title: '真鍮の気（金）を身近に置くグッズ', lead: '角型——端正な顎の線と固い骨格です。2027年は、財布のそばに真鍮・銀色の小物を置いてみてください。', reason: 'なめらかなシルバーのメタルトレイ四枚。財布・鍵・指輪をきちんと置ける場所になります。' },
+          su: { title: '月明かりの気（水）を身近に置くグッズ', lead: '卵型——なめらかで程よい輪郭です。2027年は、月の出た夜の水の気を手に取ってみてください。', reason: '二重真空ステンレスのタンブラー。月の出た夜、水を一口長く保って飲むのに良いです。' }
         }
       }
     },
@@ -779,10 +779,10 @@
         ship: { '로켓배송': '火箭配送', '로켓직구': '火箭直购' },
         gwansang: {
           tag: { '木': '松之气 · 木', '土': '韩纸之气 · 土', '金': '黄铜之气 · 金', '水': '月光之气 · 水' },
-          mok: { title: '把松之气（木）留在身边的小物', lead: '长型——修长端正的纵向轮廓。2027 年，添一分把桌上文件整齐夹好的气。', reason: 'Comet A4 文件袋 2 个装。把文件分装进半透明文件袋，像学者的书桌一样看着舒心。' },
-          to: { title: '把韩纸之气（土）留在身边的小物', lead: '圆型——圆润富态的满月面相。2027 年，添一分量一量家常分量的气。', reason: 'Homeplanet 不锈钢数显厨房秤 1kg。每餐量一量，日子就过得匀称。' },
-          geum: { title: '把黄铜之气（金）留在身边的小物', lead: '方型——下颌线端正、骨架结实。2027 年，添一分放在钱包旁的金之气。', reason: 'RFID 屏蔽护照·卡包 10 件套。卡片整齐收纳，钱包里也清清爽爽。' },
-          su: { title: '把月光之气（水）留在身边的小物', lead: '鹅蛋型——轮廓光滑匀称。2027 年，添一分月夜缓缓流动的水之气。', reason: '珊珂 Perfect Whip 洁面乳 3 支装。洗去一天的尘埃，在月光下安定心神。' }
+          mok: { title: '把松之气（木）留在身边的小物', lead: '长型——修长端正的纵向轮廓。2027 年，在桌上添一分木香之气。', reason: '四瓶 200ml 扁柏香氛摆件。像书房一样的木香充满房间，心也会静静安定下来。' },
+          to: { title: '把韩纸之气（土）留在身边的小物', lead: '圆型——圆润富态的满月面相。2027 年，添一分手边器皿的气。', reason: '以陶土烧制的马克杯 525ml。容量宽裕，适合捧着一杯热茶许久不放。' },
+          geum: { title: '把黄铜之气（金）留在身边的小物', lead: '方型——下颌线端正、骨架结实。2027 年，把黄铜·银色的物件放在钱包旁。', reason: '四只光滑的银色金属托盘。用来整齐安放钱包、钥匙和戒指。' },
+          su: { title: '把月光之气（水）留在身边的小物', lead: '鹅蛋型——轮廓光滑匀称。2027 年，把月夜的水之气握在手里。', reason: '双层真空不锈钢保温杯。月夜里，一口水也能长久保温或保冷。' }
         }
       }
     }

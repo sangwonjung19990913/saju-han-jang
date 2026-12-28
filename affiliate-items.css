@@ -65,6 +65,20 @@
   box-shadow: 0 8px 18px -14px rgba(40, 30, 10, .55);
   min-width: 0;
 }
+.aff-card__thumb {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(120, 95, 45, .18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.aff-card__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 .aff-card__seal {
   flex: none;
   width: 72px;
@@ -161,6 +175,7 @@
 
 @media (max-width: 360px) {
   .aff-card { gap: 9px; padding: 9px; }
+  .aff-card__thumb { width: 82px; height: 82px; }
   .aff-card__seal { width: 60px; height: 60px; }
   .aff-card__seal b { font-size: 1.45rem; }
   .aff-card__name { font-size: .82rem; }
