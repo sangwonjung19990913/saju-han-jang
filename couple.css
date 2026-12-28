@@ -388,7 +388,7 @@ body.page-couple.is-scrolled .scrim { opacity: 1; }
   padding: 6px 9px;
   border-left: 3px solid var(--gold);
   border-radius: 0 8px 8px 0;
-  background: rgba(216, 177, 95, .14);
+  background: rgba(138, 106, 52, .14);
   font-family: var(--font-serif);
   font-size: .8rem;
   font-weight: 700;
@@ -426,15 +426,15 @@ body.page-couple.is-scrolled .scrim { opacity: 1; }
   display: inline-block;
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(216, 177, 95, .45);
-  background: rgba(8, 13, 36, .58);
+  border: 1px solid rgba(34, 28, 18, .16);
+  background: rgba(251, 248, 241, .84);
   font-size: .76rem;
   font-weight: 800;
-  color: var(--gold-2);
+  color: var(--red);
   text-decoration: none;
   word-break: keep-all;
 }
-.cp-more__link:hover { border-color: rgba(216, 177, 95, .85); }
+.cp-more__link:hover { border-color: var(--red); }
 .cp-more__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* ---------- 작은 화면 ---------- */

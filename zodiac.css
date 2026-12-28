@@ -22,8 +22,8 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: .04em;
-  color: #fbf5e6;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, .65), 0 0 36px rgba(216, 177, 95, .22);
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 252, 245, .7), 0 10px 26px rgba(120, 90, 40, .2);
   word-break: keep-all;
 }
 
@@ -51,8 +51,8 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
   font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: .04em;
-  color: #fbf5e6;
-  text-shadow: 0 8px 20px rgba(0, 0, 0, .6);
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 252, 245, .6);
   word-break: keep-all;
 }
 .zod-grid {
@@ -74,12 +74,12 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
   border: 1.5px solid rgba(120, 95, 45, .32);
   background-color: var(--hanji);
   background-image: var(--paper-tex), linear-gradient(180deg, #f8f2e3, #eee3ca);
-  box-shadow: 0 12px 22px -14px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(245, 238, 220, .6);
+  box-shadow: 0 12px 22px -14px rgba(60, 45, 20, 0.22), inset 0 0 0 1px rgba(245, 238, 220, .6);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease;
 }
-.zod-card:hover { transform: translateY(-2px); border-color: var(--gold-deep); box-shadow: 0 16px 26px -14px rgba(0, 0, 0, .95), inset 0 0 0 2px rgba(216, 177, 95, .45); }
+.zod-card:hover { transform: translateY(-2px); border-color: var(--gold-deep); box-shadow: 0 16px 26px -14px rgba(60, 45, 20, 0.23), inset 0 0 0 2px rgba(138, 106, 52, .45); }
 .zod-card:active { transform: translateY(1px); }
 .zod-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .zod-card__sym {
@@ -236,17 +236,17 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
   border-radius: 17px;
   text-decoration: none;
   text-align: left;
-  color: var(--hanji, #f5eedc);
+  color: var(--ink);
   background:
-    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .22), rgba(216, 177, 95, 0) 58%),
-    linear-gradient(135deg, #1b2c62 0%, #0e173a 56%, #1d2148 100%);
-  border: 1.5px solid rgba(216, 177, 95, .6);
-  box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .95);
+    radial-gradient(110% 90% at 88% 0%, rgba(169, 58, 43, .08), rgba(169, 58, 43, 0) 58%),
+    linear-gradient(180deg, #fbf8f1 0%, #f3ecdd 100%);
+  border: 1.5px solid rgba(34, 28, 18, .14);
+  box-shadow: 0 14px 28px -22px rgba(60, 45, 20, .36);
   -webkit-tap-highlight-color: transparent;
   transition: transform .18s ease, border-color .2s ease;
   box-sizing: border-box;
 }
-.zod-astro-link:hover { transform: translateY(-2px); border-color: rgba(216, 177, 95, .9); }
+.zod-astro-link:hover { transform: translateY(-2px); border-color: rgba(169, 58, 43, .5); }
 .zod-astro-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .zod-astro-link__ico {
   flex: none;
@@ -255,9 +255,9 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #2a3f86 0%, #101b46 62%, #070d26 100%);
-  border: 1.5px solid rgba(216, 177, 95, .85);
-  color: #ffd66e;
+  background: radial-gradient(circle at 34% 28%, #fbf5e8 0%, #ecdfc5 62%, #e2d3b4 100%);
+  border: 1.5px solid rgba(122, 90, 38, .6);
+  color: var(--red);
   font-size: 1.35rem;
   line-height: 1;
   font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", sans-serif;
@@ -268,13 +268,13 @@ body.page-zodiac.is-scrolled .scrim { opacity: 1; }
   font-size: .94rem;
   font-weight: 800;
   line-height: 1.4;
-  color: #fbf5e6;
+  color: var(--ink);
   word-break: keep-all;
 }
 .zod-astro-link__body span {
   font-size: .72rem;
   line-height: 1.55;
-  color: rgba(245, 238, 220, .8);
+  color: var(--ink-2);
   word-break: keep-all;
 }
 

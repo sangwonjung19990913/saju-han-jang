@@ -102,8 +102,8 @@
 }
 .feedback__copy:hover { border-color: var(--gold-deep); }
 .feedback__copy:active { transform: translateY(1px); }
-.feedback__copy:focus-visible { outline: 3px solid rgba(216, 177, 95, .85); outline-offset: 2px; }
-.feedback__copy.is-copied { border-color: var(--gold-deep); background: rgba(232, 200, 126, .3); }
+.feedback__copy:focus-visible { outline: 3px solid rgba(138, 106, 52, .85); outline-offset: 2px; }
+.feedback__copy.is-copied { border-color: var(--gold-deep); background: rgba(122, 90, 38, .3); }
 
 .feedback .feedback__privacy {
   margin: 14px 0 0;

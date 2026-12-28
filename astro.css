@@ -23,8 +23,8 @@ body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: .04em;
-  color: #fbf5e6;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, .65), 0 0 36px rgba(216, 177, 95, .22);
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 252, 245, .7), 0 10px 26px rgba(120, 90, 40, .2);
   word-break: keep-all;
 }
 .astro-points {
@@ -40,12 +40,12 @@ body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
 .astro-points li {
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(216, 177, 95, .32);
-  background: rgba(8, 13, 36, .58);
+  border: 1px solid rgba(34, 28, 18, .14);
+  background: rgba(251, 248, 241, .84);
   font-size: .74rem;
   font-weight: 700;
   letter-spacing: .01em;
-  color: rgba(251, 245, 230, .93);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
@@ -122,19 +122,19 @@ body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #ffd66e;
+  color: var(--red);
   font-size: 1.42rem;
   font-weight: 700;
   line-height: 1;
-  background: radial-gradient(circle at 34% 28%, #2a3f86 0%, #101b46 62%, #070d26 100%);
-  border: 1.6px solid rgba(216, 177, 95, .85);
-  box-shadow: 0 6px 14px -8px rgba(7, 13, 38, .9), inset 0 0 10px rgba(216, 177, 95, .18);
+  background: radial-gradient(circle at 34% 28%, #fbf5e8 0%, #ecdfc5 62%, #e2d3b4 100%);
+  border: 1.6px solid rgba(122, 90, 38, .6);
+  box-shadow: 0 6px 14px -10px rgba(60, 45, 20, .4), inset 0 0 10px rgba(138, 106, 52, .14);
   font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols2", var(--font-sans);
 }
-.astro-core__card--moon .astro-core__ico { color: #cfe3ff; }
-.astro-core__card--asc .astro-core__ico { font-family: var(--font-sans); font-size: .74rem; font-weight: 800; letter-spacing: .02em; color: #f0d48a; }
+.astro-core__card--moon .astro-core__ico { color: var(--jjok); }
+.astro-core__card--asc .astro-core__ico { font-family: var(--font-sans); font-size: .74rem; font-weight: 800; letter-spacing: .02em; color: var(--red); }
 .astro-core__card--asc.is-unknown { border-left-style: dashed; border-left-color: rgba(120, 95, 45, .45); background: rgba(240, 230, 205, .5); }
-.astro-core__card--asc.is-unknown .astro-core__ico { border-style: dashed; color: rgba(240, 212, 138, .7); }
+.astro-core__card--asc.is-unknown .astro-core__ico { border-style: dashed; color: var(--ink-3); }
 .astro-core__body { flex: 1; min-width: 0; }
 .astro-core__label { margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .05em; color: var(--red); }
 .astro-core__label span { margin-left: 3px; font-weight: 700; color: var(--ink-3); letter-spacing: 0; }
@@ -151,9 +151,9 @@ body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
   margin: 2px auto 6px;
   padding: 8px;
   border-radius: 22px;
-  border: 1.5px solid rgba(120, 95, 45, .4);
-  background: radial-gradient(120% 100% at 50% 0%, #1b2d66 0%, #0c1539 58%, #070d26 100%);
-  box-shadow: 0 18px 34px -18px rgba(7, 13, 38, .95), inset 0 1px 0 rgba(255, 240, 200, .14);
+  border: 1.5px solid rgba(138, 106, 52, .4);
+  background: radial-gradient(120% 100% at 50% 0%, #fcf9f2 0%, #f3ead9 58%, #e8dcc4 100%);
+  box-shadow: 0 16px 30px -22px rgba(60, 45, 20, .4), inset 0 1px 0 rgba(255, 252, 245, .5);
   box-sizing: border-box;
 }
 .astro-svg { display: block; width: 100%; height: auto; }
@@ -193,9 +193,9 @@ body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #2a3f86 0%, #101b46 62%, #070d26 100%);
-  border: 1.4px solid rgba(216, 177, 95, .8);
-  color: #e8c87e;
+  background: radial-gradient(circle at 34% 28%, #fbf5e8 0%, #ecdfc5 62%, #e2d3b4 100%);
+  border: 1.4px solid rgba(122, 90, 38, .55);
+  color: var(--red);
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1;
@@ -247,3 +247,36 @@ body.page-astro .topbar__links .topbar__link { padding: 8px 10px; }
 @media (prefers-reduced-motion: reduce) {
   .astro-form .btn, .astro-core__card { transition: none !important; }
 }
+
+
+/* ---------- 한지·수묵 낮 테마: 출생 차트 원(SVG) 색 보정 (마크업의 밤하늘 색을 CSS로 덮는다) ---------- */
+.astro-wheel #astroDisc stop:nth-child(1) { stop-color: #fcf9f2; }
+.astro-wheel #astroDisc stop:nth-child(2) { stop-color: #f3ead9; }
+.astro-wheel #astroDisc stop:nth-child(3) { stop-color: #e8dcc4; }
+.astro-wheel #astroGlow stop:nth-child(1) { stop-color: rgba(169, 58, 43, .16); }
+.astro-wheel #astroGlow stop:nth-child(2) { stop-color: rgba(169, 58, 43, 0); }
+.astro-wheel svg circle[fill="#f5eedc"] { opacity: 0; } /* 별밤 잔별 제거 */
+.astro-wheel svg [stroke^="rgba(216,177,95"] { stroke: rgba(122, 90, 38, .5); }
+.astro-wheel svg [stroke="#d8b15f"] { stroke: #7a5a26; }
+.astro-wheel svg [fill="rgba(8,13,38,.55)"] { fill: rgba(251, 248, 241, .78); }
+.astro-wheel svg [fill="#0b1434"] { fill: #fbf8f1; }
+.astro-wheel svg [stroke="#f0d48a"] { stroke: #a93a2b; }
+.astro-wheel svg rect[stroke="#f0d48a"] { stroke: #fbf8f1; }
+/* 행성·별자리 기호 색(밝은 파스텔)을 종이 위에서 읽히는 짙은 색으로 */
+.astro-wheel svg [fill="#ffd66e"], .astro-wheel svg [stroke="#ffd66e"] { fill: #8a5a12; stroke: #8a5a12; }
+.astro-wheel svg [fill="#cfe3ff"], .astro-wheel svg [stroke="#cfe3ff"] { fill: #3a5a8c; stroke: #3a5a8c; }
+.astro-wheel svg [fill="#b9e3c6"], .astro-wheel svg [stroke="#b9e3c6"] { fill: #2f6b52; stroke: #2f6b52; }
+.astro-wheel svg [fill="#f4b6c2"], .astro-wheel svg [stroke="#f4b6c2"] { fill: #9c3f63; stroke: #9c3f63; }
+.astro-wheel svg [fill="#ef8a6a"], .astro-wheel svg [stroke="#ef8a6a"] { fill: #a93a2b; stroke: #a93a2b; }
+.astro-wheel svg text[fill="#ff9a7a"] { fill: #a93a2b; }
+.astro-wheel svg text[fill="#e0b26e"] { fill: #7a5a26; }
+.astro-wheel svg text[fill="#9cc4dc"] { fill: #3a6a70; }
+.astro-wheel svg text[fill="#7f9bf0"] { fill: #3a5a8c; }
+.astro-wheel svg text[fill="#fbf5e6"] { fill: #fbf8f1; }
+/* 범례 점 색 */
+.astro-wheel__legend i:nth-child(1)::before { background: #8a5a12; }
+.astro-wheel__legend i:nth-child(2)::before { background: #3a5a8c; }
+.astro-wheel__legend i:nth-child(3)::before { background: #2f6b52; }
+.astro-wheel__legend i:nth-child(4)::before { background: #9c3f63; }
+.astro-wheel__legend i:nth-child(5)::before { background: #a93a2b; }
+.astro-wheel__legend i:nth-child(6)::before { background: #a93a2b; }

@@ -26,9 +26,9 @@
   min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1.5px solid rgba(216, 177, 95, .42);
-  background: rgba(8, 13, 36, .62);
-  color: rgba(245, 238, 220, .86);
+  border: 1.5px solid rgba(34, 28, 18, .16);
+  background: rgba(251, 248, 241, .88);
+  color: var(--ink-2);
   font-family: inherit;
   font-size: .82rem;
   font-weight: 800;
@@ -40,23 +40,23 @@
   transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
   scroll-snap-align: start;
 }
-.home-filter__tab:hover { border-color: rgba(216, 177, 95, .85); color: #fbf5e6; }
+.home-filter__tab:hover { border-color: var(--red); color: var(--ink); }
 .home-filter__tab.is-active,
 .home-filter__tab[aria-pressed="true"] {
-  color: #241a08;
-  background: linear-gradient(180deg, #f0d48a, #d8b15f);
-  border-color: #f0d48a;
-  box-shadow: 0 6px 16px -8px rgba(216, 177, 95, .7);
+  color: #fbf8f1;
+  background: linear-gradient(180deg, #3a3022, #221c12);
+  border-color: #221c12;
+  box-shadow: 0 6px 16px -8px rgba(60, 45, 20, .45);
 }
-.home-filter__tab:focus-visible { outline: 3px solid rgba(216, 177, 95, .85); outline-offset: 2px; }
+.home-filter__tab:focus-visible { outline: 3px solid rgba(169, 58, 43, .5); outline-offset: 2px; }
 
 /* 필터로 숨긴 카드·섹션 — 페이지 CSS의 display 값을 이기도록 */
 #main [hidden] { display: none !important; }
 
 /* 홈: 서양 출생 차트 카드 도장 색 (남색·금테) */
 .fmt-card--astro .fmt-card__seal {
-  background: linear-gradient(180deg, #26407f, #16264f);
-  box-shadow: inset 0 0 0 1.4px rgba(216, 177, 95, .6), 0 8px 16px -10px rgba(10, 20, 60, .9);
+  background: linear-gradient(180deg, #3e5f93, #2c4674);
+  box-shadow: inset 0 0 0 1.4px rgba(138, 106, 52, .6), 0 8px 16px -10px rgba(60, 45, 20, 0.25);
 }
 
 @media (max-width: 360px) {

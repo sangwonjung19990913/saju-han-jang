@@ -27,12 +27,12 @@ body.page-daeun.is-scrolled .scrim { opacity: 1; }
 .de-points li {
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(216, 177, 95, .32);
-  background: rgba(8, 13, 36, .58);
+  border: 1px solid rgba(34, 28, 18, .14);
+  background: rgba(251, 248, 241, .84);
   font-size: .74rem;
   font-weight: 700;
   letter-spacing: .01em;
-  color: rgba(251, 245, 230, .93);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
@@ -75,23 +75,24 @@ body.page-daeun.is-scrolled .scrim { opacity: 1; }
   margin: 0 0 10px;
   padding: 14px 15px 13px;
   border-radius: 16px;
-  color: var(--hanji);
-  background: linear-gradient(180deg, #1b2c5f, #111c44);
-  box-shadow: 0 14px 26px -16px rgba(10, 20, 60, .7), inset 0 0 0 1px rgba(216, 177, 95, .35);
+  color: var(--ink);
+  background: linear-gradient(180deg, #f8f1e2, #efe3cc);
+  border: 1.5px solid rgba(138, 106, 52, .35);
+  box-shadow: 0 14px 26px -20px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(138, 106, 52, .22);
 }
 .de-yun__main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .de-yun__label {
   padding: 2px 10px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #eed08a, #cfa050);
-  color: #1b1608;
+  background: var(--red);
+  color: #fbf8f1;
   font-size: .66rem;
   font-weight: 800;
   letter-spacing: .1em;
 }
-.de-yun__age { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 800; color: #fbf5e6; }
-.de-yun__when { font-size: .8rem; font-weight: 700; color: var(--gold-2); }
-.de-yun__after { margin: 8px 0 0; font-size: .86rem; line-height: 1.65; color: rgba(245, 238, 220, .92); word-break: keep-all; }
+.de-yun__age { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 800; color: var(--ink); }
+.de-yun__when { font-size: .8rem; font-weight: 700; color: var(--red); }
+.de-yun__after { margin: 8px 0 0; font-size: .86rem; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
 .de-yun__dir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 9px; }
 .de-yun__dirbadge {
   padding: 3px 12px;
@@ -104,9 +105,9 @@ body.page-daeun.is-scrolled .scrim { opacity: 1; }
 }
 .de-yun__dirbadge.is-forward { background: #2f9587; }
 .de-yun__dirbadge.is-reverse { background: #b93a2b; }
-.de-yun__rule { font-size: .78rem; font-weight: 700; color: var(--gold-2); }
-.de-yun__explain { margin: 7px 0 0; font-size: .8rem; line-height: 1.68; color: rgba(245, 238, 220, .84); word-break: keep-all; }
-.de-yun__pre { margin: 5px 0 0; font-size: .76rem; line-height: 1.6; color: rgba(245, 238, 220, .72); word-break: keep-all; }
+.de-yun__rule { font-size: .78rem; font-weight: 700; color: var(--red); }
+.de-yun__explain { margin: 7px 0 0; font-size: .8rem; line-height: 1.68; color: var(--ink-2); word-break: keep-all; }
+.de-yun__pre { margin: 5px 0 0; font-size: .76rem; line-height: 1.6; color: var(--ink-3); word-break: keep-all; }
 
 /* 일간·용신 밸런스 */
 .de-balance {
@@ -134,7 +135,7 @@ body.page-daeun.is-scrolled .scrim { opacity: 1; }
 .de-daeun.is-current {
   border-color: var(--gold-deep);
   background: linear-gradient(180deg, #fff6dd, #f4dfae);
-  box-shadow: 0 0 0 2px rgba(216, 177, 95, .55), 0 16px 28px -16px rgba(120, 80, 10, .6);
+  box-shadow: 0 0 0 2px rgba(138, 106, 52, .55), 0 16px 28px -16px rgba(60, 45, 20, 0.17);
 }
 .de-daeun__head {
   display: flex;
@@ -248,7 +249,7 @@ body.page-daeun.is-scrolled .scrim { opacity: 1; }
 .de-life__badge {
   padding: 2px 10px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #1d2f66, #111c44);
+  background: var(--red);
   color: var(--hanji);
   font-size: .68rem;
   font-weight: 800;

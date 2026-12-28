@@ -1,6 +1,6 @@
 /* 사주 한 장 — 조선풍 3D 히어로 씬 (Three.js r160, vendor/three.min.js 로컬 로드)
-   달 · 겹겹이 쌓인 산 · 한옥 기와 처마 · 천천히 도는 팔괘·오행 원반 · 꽃잎 입자
-   WebGL을 못 쓰면 CSS/SVG 폴백(.sky-fallback)을 그대로 둔다.                   */
+   한지 낮 풍경: 밝은 미색 하늘 · 수묵 담채 겹산 · 한옥 처마 실루엣 · 은은한 먹선 팔괘 원반 · 매화 꽃잎·안개
+   WebGL을 못 쓰면 CSS/SVG 폴백(.sky-fallback 한지 배경)을 그대로 둔다.          */
 (function () {
   'use strict';
 
@@ -15,7 +15,7 @@
   var renderer, scene, camera, moonLight, warmLight;
   var world = {
     moon: null, halo: null, disc: null, stars: null,
-    layers: [], petals: [], glows: [], lanterns: [],
+    layers: [], petals: [], glows: [], mists: [], lanterns: [],
     hanok: null, pavilion: null,
     moonBase: [1.2, 7.0, -14.2],
     time: 0
@@ -39,10 +39,10 @@
   function makeGlowTexture() {
     return canvasTex(256, 256, function (g, w, h) {
       var grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-      grad.addColorStop(0, 'rgba(255,242,205,0.95)');
-      grad.addColorStop(0.25, 'rgba(255,226,160,0.42)');
-      grad.addColorStop(0.6, 'rgba(255,210,130,0.12)');
-      grad.addColorStop(1, 'rgba(255,200,120,0)');
+      grad.addColorStop(0, 'rgba(255,250,238,0.55)');
+      grad.addColorStop(0.25, 'rgba(255,244,224,0.22)');
+      grad.addColorStop(0.6, 'rgba(255,240,215,0.06)');
+      grad.addColorStop(1, 'rgba(255,240,215,0)');
       g.fillStyle = grad;
       g.fillRect(0, 0, w, h);
     });
@@ -50,7 +50,7 @@
 
   function makeMoonTexture() {
     return canvasTex(512, 256, function (g, w, h) {
-      g.fillStyle = '#f3e6c4';
+      g.fillStyle = '#fbf3e0';
       g.fillRect(0, 0, w, h);
       var blobs = [
         [80, 90, 70, 0.24], [150, 140, 90, 0.18], [300, 80, 60, 0.16],
@@ -59,8 +59,8 @@
       ];
       blobs.forEach(function (b) {
         var grd = g.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
-        grd.addColorStop(0, 'rgba(188,166,118,' + b[3] + ')');
-        grd.addColorStop(1, 'rgba(188,166,118,0)');
+        grd.addColorStop(0, 'rgba(196,178,142,' + (b[3] * 0.8) + ')');
+        grd.addColorStop(1, 'rgba(196,178,142,0)');
         g.fillStyle = grd;
         g.beginPath();
         g.arc(b[0], b[1], b[2], 0, Math.PI * 2);
@@ -68,7 +68,7 @@
       });
       for (var i = 0; i < 700; i++) {
         var x = Math.random() * w, y = Math.random() * h, r = Math.random() * 1.6 + 0.3;
-        g.fillStyle = 'rgba(160,140,100,' + (Math.random() * 0.12) + ')';
+        g.fillStyle = 'rgba(170,150,112,' + (Math.random() * 0.1) + ')';
         g.beginPath();
         g.arc(x, y, r, 0, Math.PI * 2);
         g.fill();
@@ -79,14 +79,54 @@
   function makePetalTexture() {
     return canvasTex(64, 64, function (g) {
       var grad = g.createRadialGradient(32, 36, 2, 32, 36, 30);
-      grad.addColorStop(0, 'rgba(255,246,238,0.98)');
-      grad.addColorStop(0.55, 'rgba(250,214,208,0.9)');
-      grad.addColorStop(1, 'rgba(244,190,186,0)');
+      grad.addColorStop(0, 'rgba(255,248,244,0.96)');
+      grad.addColorStop(0.55, 'rgba(238,188,180,0.88)');
+      grad.addColorStop(1, 'rgba(226,166,158,0)');
       g.fillStyle = grad;
       g.beginPath();
       g.ellipse(32, 34, 15, 26, 0, 0, Math.PI * 2);
       g.fill();
     });
+  }
+
+  function makeSkyTexture() {
+    var c = document.createElement('canvas');
+    c.width = 4; c.height = 512;
+    var g = c.getContext('2d');
+    var grd = g.createLinearGradient(0, 0, 0, 512);
+    grd.addColorStop(0, '#fbf7ef');
+    grd.addColorStop(0.45, '#f5eddd');
+    grd.addColorStop(1, '#e9ddc7');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 4, 512);
+    var t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
+  /* 안개·구름 — 산 사이에 떠도는 밝은 수증기 (부드러운 흰 스프라이트) */
+  function buildMist() {
+    var mistTex = canvasTex(256, 128, function (g, w, h) {
+      var grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      grd.addColorStop(0, 'rgba(252,248,240,0.72)');
+      grd.addColorStop(0.55, 'rgba(250,245,235,0.3)');
+      grd.addColorStop(1, 'rgba(250,245,235,0)');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, w, h);
+    });
+    var n = isMobile ? 5 : 8;
+    for (var i = 0; i < n; i++) {
+      var mat = new THREE.SpriteMaterial({
+        map: mistTex, transparent: true, opacity: 0.32 + Math.random() * 0.18,
+        depthWrite: false, fog: false, color: 0xfdfaf3
+      });
+      var sp = new THREE.Sprite(mat);
+      var sw = 16 + Math.random() * 16;
+      sp.scale.set(sw, sw * 0.32, 1);
+      sp.position.set((Math.random() - 0.5) * 30, -5.5 + Math.random() * 4.2, -11 + Math.random() * 5);
+      scene.add(sp);
+      world.mists.push({ sp: sp, mat: mat, x0: sp.position.x, phase: Math.random() * 6.28, speed: 0.12 + Math.random() * 0.16, base: mat.opacity });
+    }
   }
 
   function makeStarTexture() {
@@ -103,11 +143,11 @@
   function makeLatticeTexture() {
     return canvasTex(128, 160, function (g, w, h) {
       var bg = g.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#ffdc92');
-      bg.addColorStop(1, '#f0a548');
+      bg.addColorStop(0, '#fbf1d8');
+      bg.addColorStop(1, '#ecd9b6');
       g.fillStyle = bg;
       g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#2a1708';
+      g.strokeStyle = '#54452f';
       g.lineWidth = 7;
       g.strokeRect(3.5, 3.5, w - 7, h - 7);
       g.lineWidth = 4;
@@ -148,9 +188,8 @@
     var moonTex = makeMoonTexture();
 
     // 보름달
-    var moonMat = new THREE.MeshStandardMaterial({
-      map: moonTex, color: 0xfff3d1, emissive: 0xffdf9e, emissiveMap: moonTex,
-      emissiveIntensity: 0.78, roughness: 1, metalness: 0, fog: false
+    var moonMat = new THREE.MeshBasicMaterial({
+      map: moonTex, color: 0xfffaf0, fog: false, transparent: true, opacity: 0.92
     });
     var moon = new THREE.Mesh(new THREE.SphereGeometry(1.5, 48, 32), moonMat);
     scene.add(moon);
@@ -158,8 +197,8 @@
 
     // 달빛 후광
     var haloMat = new THREE.SpriteMaterial({
-      map: glowTex, color: 0xffe3a8, transparent: true, opacity: 0.72,
-      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      map: glowTex, color: 0xfff3df, transparent: true, opacity: 0.4,
+      depthWrite: false, blending: THREE.NormalBlending, fog: false
     });
     var halo = new THREE.Sprite(haloMat);
     halo.scale.set(15, 15, 1);
@@ -169,9 +208,9 @@
 
     // 팔괘 · 오행 원반
     var disc = new THREE.Group();
-    var goldMat = new THREE.MeshStandardMaterial({
-      color: 0xd9b15f, emissive: 0x8a6a2a, emissiveIntensity: 0.7,
-      metalness: 0.7, roughness: 0.3, fog: false
+    // 은은한 먹·놋쇠 선 (발광 없음)
+    var goldMat = new THREE.MeshBasicMaterial({
+      color: 0x8a6a34, transparent: true, opacity: 0.28, fog: false
     });
 
     var outer = new THREE.Mesh(new THREE.TorusGeometry(5.15, 0.035, 8, 140), goldMat);
@@ -179,18 +218,17 @@
     var outer2 = new THREE.Mesh(new THREE.TorusGeometry(5.48, 0.014, 6, 140), goldMat);
     outer2.material = goldMat.clone();
     outer2.material.transparent = true;
-    outer2.material.opacity = 0.55;
+    outer2.material.opacity = 0.24;
     disc.add(outer2);
     var inner = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.028, 8, 110), goldMat);
     disc.add(inner);
 
     // 오행 호(弧) 5개: 목(청록) 화(주홍) 토(황토) 금(금·백) 수(쪽)
-    var wxColors = [0x38b09e, 0xe2543a, 0xd39a45, 0xece5d2, 0x4a72d4];
+    var wxColors = [0x3a6e66, 0xa93a2b, 0x8a6a34, 0x676259, 0x3a5a8c];
     var arcLen = Math.PI * 2 / 5 - 0.2;
     for (var a = 0; a < 5; a++) {
-      var mat = new THREE.MeshStandardMaterial({
-        color: wxColors[a], emissive: wxColors[a], emissiveIntensity: 0.62,
-        metalness: 0.35, roughness: 0.4, fog: false
+      var mat = new THREE.MeshBasicMaterial({
+        color: wxColors[a], transparent: true, opacity: 0.3, fog: false
       });
       var arc = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.075, 10, 28, arcLen), mat);
       arc.rotation.z = a * (Math.PI * 2 / 5) + 0.1;
@@ -248,14 +286,15 @@
   }
 
   function buildMountains() {
+    // 수묵 담채 겹산 — 멀수록 종이빛에 녹아드는 먹빛
     var cfg = [
-      { z: -13.2, color: 0x2c3f7a, base: -0.5, amp: 3.9, seed: 0.6 },
-      { z: -10.6, color: 0x1d2d60, base: -1.4, amp: 3.3, seed: 2.3 },
-      { z: -8.0, color: 0x121c48, base: -2.5, amp: 2.65, seed: 4.0 },
-      { z: -5.8, color: 0x0a1233, base: -4.1, amp: 2.0, seed: 5.7 }
+      { z: -13.2, color: 0xe6ded0, base: -0.5, amp: 3.9, seed: 0.6 },
+      { z: -10.6, color: 0xd8ccb9, base: -1.4, amp: 3.3, seed: 2.3 },
+      { z: -8.0, color: 0xc4b6a0, base: -2.5, amp: 2.65, seed: 4.0 },
+      { z: -5.8, color: 0xa8987f, base: -4.1, amp: 2.0, seed: 5.7 }
     ];
     cfg.forEach(function (c, i) {
-      var mat = new THREE.MeshBasicMaterial({ color: c.color, fog: true });
+      var mat = new THREE.MeshBasicMaterial({ color: c.color, fog: true, transparent: true, opacity: 0.94, toneMapped: false });
       var mesh = new THREE.Mesh(ridgeGeometry(c.seed, c.base, c.amp), mat);
       mesh.position.z = c.z;
       scene.add(mesh);
@@ -265,8 +304,9 @@
 
   function makeHanok(latticeTex, glowTex, scale) {
     var g = new THREE.Group();
-    var dark = new THREE.MeshBasicMaterial({ color: 0x070c22, fog: false });
-    var dark2 = new THREE.MeshBasicMaterial({ color: 0x0c1431, fog: false });
+    // 처마·기둥 실루엣을 따뜻한 먹빛으로
+    var dark = new THREE.MeshBasicMaterial({ color: 0x5c4e3a, fog: false, toneMapped: false });
+    var dark2 = new THREE.MeshBasicMaterial({ color: 0x6b5b44, fog: false, toneMapped: false });
 
     // 기와지붕 실루엣 (처마 끝이 살짝 들린 곡선)
     var roof = new THREE.Shape();
@@ -297,7 +337,7 @@
     ];
     var rim = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(rimPts),
-      new THREE.LineBasicMaterial({ color: 0x6278b8, transparent: true, opacity: 0.55, fog: false })
+      new THREE.LineBasicMaterial({ color: 0x9a8a6e, transparent: true, opacity: 0.55, fog: false })
     );
     g.add(rim);
 
@@ -312,7 +352,7 @@
     });
 
     // 창호(한지 창) — 따뜻한 불빛
-    var winMat = new THREE.MeshBasicMaterial({ map: latticeTex, fog: false });
+    var winMat = new THREE.MeshBasicMaterial({ map: latticeTex, fog: false, transparent: true, opacity: 0.94 });
     var w1 = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.85), winMat);
     w1.position.set(0.15, -1.72, 0.16);
     g.add(w1);
@@ -322,19 +362,19 @@
 
     // 창문 빛 번짐
     var glowMat = new THREE.SpriteMaterial({
-      map: glowTex, color: 0xffb765, transparent: true, opacity: 0.5,
-      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      map: glowTex, color: 0xfff0d4, transparent: true, opacity: 0.22,
+      depthWrite: false, blending: THREE.NormalBlending, fog: false
     });
     var glow = new THREE.Sprite(glowMat);
     glow.position.set(0.1, -1.75, 0.34);
     glow.scale.set(4.2, 3.6, 1);
     g.add(glow);
-    world.glows.push({ mat: glowMat, base: 0.5, phase: Math.random() * 6.28 });
+    world.glows.push({ mat: glowMat, base: 0.22, phase: Math.random() * 6.28 });
 
     // 처마 끝 매다는 등롱
     var lantern = new THREE.Mesh(
       new THREE.SphereGeometry(0.17, 14, 12),
-      new THREE.MeshBasicMaterial({ color: 0xffb85c, fog: false })
+      new THREE.MeshBasicMaterial({ color: 0xa93a2b, fog: false, transparent: true, opacity: 0.86 })
     );
     lantern.position.set(-3.7, -0.98, 0.35);
     g.add(lantern);
@@ -342,18 +382,18 @@
       new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(-3.7, -0.42, 0.35), new THREE.Vector3(-3.7, -0.83, 0.35)
       ]),
-      new THREE.LineBasicMaterial({ color: 0x070c22, fog: false })
+      new THREE.LineBasicMaterial({ color: 0x5c4e3a, fog: false })
     );
     g.add(cord);
     var lMat = new THREE.SpriteMaterial({
-      map: glowTex, color: 0xffb765, transparent: true, opacity: 0.55,
-      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      map: glowTex, color: 0xd9705c, transparent: true, opacity: 0.18,
+      depthWrite: false, blending: THREE.NormalBlending, fog: false
     });
     var lGlow = new THREE.Sprite(lMat);
     lGlow.position.set(-3.7, -0.98, 0.4);
     lGlow.scale.set(2.2, 2.2, 1);
     g.add(lGlow);
-    world.glows.push({ mat: lMat, base: 0.55, phase: Math.random() * 6.28 });
+    world.glows.push({ mat: lMat, base: 0.18, phase: Math.random() * 6.28 });
 
     g.scale.setScalar(scale);
     return g;
@@ -373,9 +413,9 @@
     var spanX = isMobile ? 6.5 : 15;
     for (var i = 0; i < count; i++) {
       var mat = new THREE.SpriteMaterial({
-        map: tex, transparent: true, opacity: 0.34 + Math.random() * 0.3,
+        map: tex, transparent: true, opacity: 0.5 + Math.random() * 0.3,
         depthWrite: false, fog: false,
-        color: Math.random() > 0.35 ? 0xffffff : 0xffe0d6
+        color: Math.random() > 0.4 ? 0xf6d6cf : 0xfdf4ee
       });
       var sp = new THREE.Sprite(mat);
       var s = 0.12 + Math.random() * 0.2;
@@ -459,7 +499,7 @@
     if (world.moon) world.moon.position.y = mb[1] + bob * 0.5;
     if (world.halo) {
       world.halo.position.y = mb[1] + bob * 0.5;
-      world.haloMat.opacity = 0.66 + 0.08 * Math.sin(t * 0.8);
+      world.haloMat.opacity = 0.36 + 0.05 * Math.sin(t * 0.8);
     }
     if (world.disc) {
       world.disc.position.y = mb[1] + bob;
@@ -488,6 +528,10 @@
     });
     world.glows.forEach(function (g) {
       g.mat.opacity = g.base + 0.05 * Math.sin(t * 2.3 + g.phase);
+    });
+    world.mists.forEach(function (m) {
+      m.sp.position.x = m.x0 + Math.sin(t * m.speed + m.phase) * 4.5;
+      m.mat.opacity = m.base * (0.85 + 0.15 * Math.sin(t * 0.5 + m.phase));
     });
   }
 
@@ -530,26 +574,27 @@
     }
     if (!renderer || !renderer.getContext()) { renderer = null; return; }
 
-    renderer.setClearColor(0x070c22, 1);
+    renderer.setClearColor(0xf6f1e7, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.0;
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0b1436, 0.0155);
+    scene.background = makeSkyTexture();
+    scene.fog = new THREE.FogExp2(0xf3ead9, 0.0155);
     camera = new THREE.PerspectiveCamera(45, 1, 0.1, 220);
 
-    scene.add(new THREE.AmbientLight(0x6d7fbf, 1.35));
-    moonLight = new THREE.DirectionalLight(0xffe6b0, 2.2);
+    scene.add(new THREE.AmbientLight(0xfff8ec, 1.5));
+    moonLight = new THREE.DirectionalLight(0xfff4e0, 1.4);
     moonLight.position.set(2, 9, 5);
     scene.add(moonLight);
-    warmLight = new THREE.PointLight(0xffb266, 45, 22, 2);
+    warmLight = new THREE.PointLight(0xffe2bd, 10, 22, 2);
     warmLight.position.set(2.2, -3.0, -3.2);
     scene.add(warmLight);
 
-    buildStars();
     buildMoonAndDisc();
     buildMountains();
+    buildMist();
     buildHanoks();
     buildPetals();
 

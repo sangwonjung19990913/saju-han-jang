@@ -16,12 +16,12 @@
   padding: 16px 14px 14px;
   border-radius: 18px;
   text-align: center;
-  color: var(--hanji, #f5eedc);
+  color: var(--ink);
   background:
-    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .22), rgba(216, 177, 95, 0) 58%),
-    linear-gradient(150deg, #1b2d66 0%, #0c1539 62%, #1c2148 100%);
-  border: 1.5px solid rgba(216, 177, 95, .6);
-  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .95);
+    radial-gradient(110% 90% at 88% 0%, rgba(169, 58, 43, .10), rgba(169, 58, 43, 0) 58%),
+    linear-gradient(180deg, #fbf8f1 0%, #f3ecdd 100%);
+  border: 1.5px solid rgba(34, 28, 18, .14);
+  box-shadow: 0 14px 28px -22px rgba(60, 45, 20, .36);
   box-sizing: border-box;
 }
 .fun-next-saju__kicker {
@@ -30,7 +30,7 @@
   font-weight: 800;
   letter-spacing: .12em;
   line-height: 1.5;
-  color: var(--gold-2, #e8c87e);
+  color: var(--red);
   word-break: keep-all;
 }
 .fun-next-saju__copy {
@@ -39,7 +39,7 @@
   font-size: 1.04rem;
   font-weight: 800;
   line-height: 1.5;
-  color: #fbf5e6;
+  color: var(--ink);
   word-break: keep-all;
 }
 .fun-next-saju__cta {
@@ -65,10 +65,10 @@
   border-radius: 13px;
   text-decoration: none;
   text-align: left;
-  color: var(--hanji, #f5eedc);
-  background: linear-gradient(135deg, #1b2c62 0%, #0e173a 56%, #1d2148 100%);
-  border: 1.5px solid rgba(216, 177, 95, .42);
-  box-shadow: 0 12px 24px -18px rgba(0, 0, 0, .95);
+  color: var(--ink);
+  background: linear-gradient(180deg, #fbf8f1 0%, #f3ecdd 100%);
+  border: 1.5px solid rgba(34, 28, 18, .14);
+  box-shadow: 0 10px 22px -18px rgba(60, 45, 20, .32);
   transition: transform .18s ease, border-color .2s ease;
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
@@ -80,27 +80,27 @@
   font-weight: 800;
   line-height: 1.35;
   word-break: keep-all;
-  color: #fbf5e6;
+  color: var(--ink);
 }
 .fun-next-saju .fun-cross__card span {
   font-size: .63rem;
   line-height: 1.5;
-  color: rgba(245, 238, 220, .78);
+  color: var(--ink-2);
   word-break: keep-all;
 }
-.fun-next-saju .fun-cross__card:hover { transform: translateY(-2px); border-color: rgba(216, 177, 95, .85); }
-.fun-next-saju .fun-cross__card:focus-visible { outline: 3px solid var(--gold, #d8b15f); outline-offset: 2px; }
+.fun-next-saju .fun-cross__card:hover { transform: translateY(-2px); border-color: rgba(169, 58, 43, .5); }
+.fun-next-saju .fun-cross__card:focus-visible { outline: 3px solid var(--gold-deep, #7a5a26); outline-offset: 2px; }
 
 /* 대표 추천 카드(첫 카드) — 금테 강조. 정적 fun-cross 에서도 같은 클래스를 쓴다 */
 .fun-cross__card--main,
 .fun-next-saju .fun-cross__card--main {
-  border-color: rgba(216, 177, 95, .82);
+  border-color: rgba(169, 58, 43, .42);
   background:
-    radial-gradient(110% 90% at 88% 0%, rgba(216, 177, 95, .26), rgba(216, 177, 95, 0) 60%),
-    linear-gradient(135deg, #24397a 0%, #101c46 58%, #22214a 100%);
+    radial-gradient(110% 90% at 88% 0%, rgba(169, 58, 43, .10), rgba(169, 58, 43, 0) 60%),
+    linear-gradient(180deg, #fbf5e9 0%, #f2e4c9 100%);
 }
 .fun-cross__card--main b,
-.fun-next-saju .fun-cross__card--main b { color: var(--gold-2, #e8c87e); }
+.fun-next-saju .fun-cross__card--main b { color: var(--red); }
 
 /* more.html 의 결과 바로 아래 마운트 */
 .fun-next-saju-mount { width: 100%; display: block; }

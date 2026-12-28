@@ -67,7 +67,7 @@
   margin: 0 0 5px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(216, 177, 95, .28);
+  background: rgba(138, 106, 52, .28);
   color: #6e4f1a;
   font-size: .62rem;
   font-weight: 800;
@@ -94,14 +94,14 @@
   gap: 4px;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(216, 177, 95, .6);
-  background: linear-gradient(180deg, #1b2c62, #131f4a);
-  color: #f7f0dc !important;
+  border: 1px solid rgba(34, 28, 18, .15);
+  background: linear-gradient(180deg, #b44333, #8e2e22);
+  color: #fbf8f1 !important;
   font-size: .78rem;
   font-weight: 800;
   letter-spacing: .02em;
   text-decoration: none;
-  box-shadow: 0 6px 14px -8px rgba(10, 20, 60, .8);
+  box-shadow: 0 6px 14px -8px rgba(142, 46, 34, .4);
   -webkit-tap-highlight-color: transparent;
   transition: filter .18s ease, transform .18s ease;
 }
