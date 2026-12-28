@@ -1,0 +1,535 @@
+/* ============================================================
+   사주 한 장 — 18쪽 심층 사주 리포트 PDF 미리보기 (#pdf-preview)
+   + 홈(index.html) 한 줄 미리보기 배너 .pdf-teaser
+   따뜻한 한지·수묵·인주 테마 토큰(styles.css :root)만 사용한다.
+   ============================================================ */
+
+/* ---------- 홈: 한 줄 미리보기 배너 ---------- */
+.pdf-teaser { width: 100%; max-width: 560px; }
+.pdf-teaser__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--hanji);
+  background-image: var(--paper-tex), linear-gradient(180deg, #fbf8f1 0%, #f3ecdd 100%);
+  border: 1.5px solid rgba(138, 106, 52, .34);
+  box-shadow: 0 14px 28px -22px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(138, 106, 52, .12);
+  transition: transform .18s ease, border-color .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pdf-teaser__link::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--red);
+  opacity: .85;
+}
+.pdf-teaser__link:hover { transform: translateY(-1px); border-color: rgba(169, 58, 43, .5); }
+.pdf-teaser__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pdf-teaser__seal {
+  flex: none;
+  width: 44px; height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--red-2), var(--red));
+  color: var(--hanji);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1.5px rgba(245, 238, 220, .5), 0 8px 16px -8px rgba(169, 58, 43, .75);
+  transform: rotate(-2deg);
+}
+.pdf-teaser__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pdf-teaser__eyebrow { font-size: .64rem; font-weight: 800; letter-spacing: .12em; color: var(--red); }
+.pdf-teaser__title {
+  font-family: var(--font-serif);
+  font-size: .96rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.pdf-teaser__sub {
+  font-size: .72rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pdf-teaser__arrow {
+  flex: none;
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+/* ---------- newyear.html: #pdf-preview 섹션 ---------- */
+.pdfp {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 24px 16px 20px;
+  border-radius: 22px;
+  color: var(--ink);
+  background-color: var(--hanji);
+  background-image: var(--paper-tex), linear-gradient(180deg, #fbf7ee 0%, #f1e8d5 100%);
+  border: 1.5px solid rgba(138, 106, 52, .42);
+  box-shadow: 0 24px 46px -28px rgba(60, 45, 20, .42), inset 0 0 0 1px rgba(138, 106, 52, .14);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--topbar-h, 70px) + 14px);
+}
+.pdfp::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--red-2) 0 25%, var(--gold) 25% 50%, var(--cheong) 50% 75%, var(--jjok) 75% 100%);
+  opacity: .88;
+}
+.pdfp > * { position: relative; z-index: 1; }
+
+.pdfp__head { text-align: center; }
+.pdfp__eyebrow {
+  margin: 0 0 6px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  color: var(--red);
+}
+.pdfp__title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 5vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.pdfp__sub {
+  margin: 0 auto;
+  max-width: 430px;
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ink-2);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.pdfp__sub-meta {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 8px 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 58, 43, .3);
+  background: rgba(169, 58, 43, .07);
+  color: var(--red);
+  font-size: .7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* 구성 칩 */
+.pdfp__chips {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.pdfp__chips li {
+  padding: 4px 10px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 106, 52, .3);
+  background: rgba(251, 248, 241, .82);
+  color: var(--ink-2);
+  font-size: .71rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  word-break: keep-all;
+}
+.pdfp__chips li::before {
+  content: "◆";
+  margin-right: 4px;
+  font-size: .44rem;
+  color: var(--red);
+  vertical-align: 2px;
+}
+
+/* 갤러리 — 모바일: 가로 스와이프 / 600px 이상: 2×2 */
+.pdfp__gallery {
+  display: flex;
+  gap: 10px;
+  margin: 16px -2px 0;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pdfp__gallery::-webkit-scrollbar { display: none; }
+.pdfp__thumb {
+  flex: 0 0 76%;
+  max-width: 268px;
+  scroll-snap-align: center;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(138, 106, 52, .4);
+  border-radius: 14px;
+  background: #fbf8f1;
+  box-shadow: 0 16px 28px -20px rgba(60, 45, 20, .5), inset 0 0 0 1px rgba(251, 248, 241, .6);
+  overflow: hidden;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.pdfp__thumb:hover { transform: translateY(-2px); border-color: rgba(169, 58, 43, .55); }
+.pdfp__thumb:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pdfp__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 909 / 1287;
+  object-fit: cover;
+  background: #f8f3e8;
+}
+.pdfp__cap {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 9px 4px;
+  border-radius: 999px;
+  background: rgba(34, 28, 18, .78);
+  color: #fbf8f1;
+  font-size: .66rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.pdfp__cap b { margin-right: 3px; color: #ecd9b0; font-family: var(--font-serif); font-weight: 800; }
+.pdfp__zoom {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(251, 248, 241, .9);
+  border: 1px solid rgba(138, 106, 52, .45);
+  color: var(--ink);
+  font-size: .86rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.pdfp__hint {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: .7rem;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+}
+.pdfp__hint-swipe { display: inline; }
+
+/* 가격 3단 안내 */
+.pdfp__prices {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pdfp__tier {
+  position: relative;
+  padding: 12px 13px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(138, 106, 52, .28);
+  background: rgba(251, 248, 241, .72);
+  text-align: left;
+}
+.pdfp__tier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pdfp__tier-label {
+  display: inline-block;
+  margin: 0;
+  padding: 1px 8px 2px;
+  border-radius: 999px;
+  background: rgba(58, 110, 102, .1);
+  border: 1px solid rgba(58, 110, 102, .28);
+  color: var(--cheong);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.pdfp__tier-name {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.pdfp__tier-desc {
+  margin: 3px 0 0;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+.pdfp__tier-price {
+  margin: 7px 0 0;
+  font-size: .78rem;
+  color: var(--ink-2);
+}
+.pdfp__tier-price b {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.pdfp__tier--pick {
+  border: 1.5px solid rgba(169, 58, 43, .55);
+  background: linear-gradient(180deg, #fffaf0 0%, #f7ecda 100%);
+  box-shadow: 0 14px 26px -20px rgba(169, 58, 43, .55), inset 0 0 0 1px rgba(169, 58, 43, .12);
+}
+.pdfp__tier--pick .pdfp__tier-label {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.pdfp__tier--pick .pdfp__tier-price b { color: var(--red); }
+.pdfp__tier--soon { opacity: .86; border-style: dashed; }
+.pdfp__tier--soon .pdfp__tier-label {
+  background: rgba(122, 90, 38, .08);
+  border-color: rgba(122, 90, 38, .3);
+  color: var(--gold-deep);
+}
+.pdfp__tier--soon .pdfp__tier-price b { color: var(--ink-2); }
+.pdfp__tier-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px 1px;
+  border-radius: 999px;
+  background: rgba(122, 90, 38, .12);
+  color: var(--gold-deep);
+  font-size: .62rem;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+/* 안내·CTA */
+.pdfp__note {
+  margin: 13px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(138, 106, 52, .45);
+  background: rgba(120, 95, 45, .06);
+  font-size: .75rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  word-break: keep-all;
+  text-align: center;
+}
+.pdfp__actions {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pdfp__actions .btn { width: 100%; text-decoration: none; }
+.pdfp__actions .btn--ghost {
+  color: var(--ink);
+  background: rgba(255, 253, 246, .7);
+  border-color: rgba(34, 28, 18, .24);
+}
+.pdfp__fine {
+  margin: 10px 0 0;
+  font-size: .68rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ---------- 라이트박스 모달 ---------- */
+.pdfp-modal[hidden] { display: none !important; }
+.pdfp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.pdfp-modal__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 18, 10, .8);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.pdfp-modal__fig {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.pdfp-modal__imgwrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(246, 241, 231, .4);
+  background: #fbf8f1;
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .65);
+}
+.pdfp-modal__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 150px);
+  object-fit: contain;
+}
+.pdfp-modal__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(138, 106, 52, .5);
+  background: rgba(251, 248, 241, .92);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .5);
+  -webkit-tap-highlight-color: transparent;
+}
+.pdfp-modal__nav:hover { border-color: var(--red); color: var(--red); }
+.pdfp-modal__nav:focus-visible,
+.pdfp-modal__close:focus-visible { outline: 3px solid #ecd9b0; outline-offset: 2px; }
+.pdfp-modal__nav--prev { left: 8px; }
+.pdfp-modal__nav--next { right: 8px; }
+.pdfp-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(138, 106, 52, .5);
+  background: rgba(251, 248, 241, .94);
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .55);
+  -webkit-tap-highlight-color: transparent;
+}
+.pdfp-modal__close:hover { border-color: var(--red); color: var(--red); }
+.pdfp-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.pdfp-modal__cap {
+  margin: 0;
+  color: #f6f1e7;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+.pdfp-modal__count {
+  padding: 1px 8px 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 241, 231, .35);
+  color: #f6f1e7;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+body.pdfp-modal-open { overflow: hidden; }
+
+/* ---------- 화면 크기 ---------- */
+@media (min-width: 600px) {
+  .pdfp { padding: 26px 20px 22px; }
+  .pdfp__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .pdfp__thumb { flex: none; max-width: none; width: 100%; }
+  .pdfp__hint-swipe { display: none; }
+  .pdfp-modal__img { max-height: calc(100svh - 140px); }
+}
+@media (max-width: 360px) {
+  .pdfp { padding: 20px 12px 16px; }
+  .pdfp__thumb { flex-basis: 82%; }
+  .pdfp__title { font-size: 1.08rem; }
+  .pdfp__cap { font-size: .62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdf-teaser__link, .pdfp__thumb { transition: none; }
+  .pdfp__thumb:hover, .pdf-teaser__link:hover { transform: none; }
+}

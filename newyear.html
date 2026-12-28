@@ -30,10 +30,12 @@
 <link rel="stylesheet" href="i18n.css?v=20261228-hanji1">
 <link rel="stylesheet" href="funnel.css?v=20261228-hanji1">
 <link rel="stylesheet" href="auth.css?v=20261228-hanji1">
+<link rel="stylesheet" href="pdf-preview.css?v=20261228-pdf1">
 <!-- 방문 통계: Google Analytics 4 — analytics.js 가 gtag.js 를 불러오며, 주소에서 입력값(쿼리스트링·해시)을 뗀 페이지 경로만 보냄 -->
 <script async src="analytics.js?v=20261221-2"></script>
 <script src="i18n.js?v=20261227-i18n7" defer></script>
 <script src="i18n-newyear.js?v=20261227-ny2" defer></script>
+<script src="i18n-pdf.js?v=20261228-pdf1" defer></script>
 </head>
 <body class="page-newyear">
 <a class="skip-link" href="#newyear-main" data-i18n="ny.skip">신년사주 본문으로 건너뛰기</a>
@@ -119,6 +121,76 @@
       <button class="btn btn--gold btn--big" type="button" id="ny-start" data-i18n="ny.ctabox.btn">내 신년운세 확인하기</button>
       <p class="ny-cta-box__note" data-i18n="ny.ctabox.note">무료 · 필수 로그인 없음 · 결과는 오락·참고용</p>
     </section>
+  </section>
+
+  <!-- ================= 18쪽 심층 사주 리포트 PDF 미리보기 ================= -->
+  <section id="pdf-preview" class="pdfp" aria-labelledby="pdfp-title">
+    <header class="pdfp__head">
+      <p class="pdfp__eyebrow" data-i18n="pdf.eyebrow">사주 한 장 · 심층 리포트 예시</p>
+      <h2 class="pdfp__title" id="pdfp-title" data-i18n="pdf.title">18쪽 심층 사주 리포트 PDF 미리보기</h2>
+      <p class="pdfp__sub"><span data-i18n="pdf.sub">결제 확인 후 1시간 이내, A4 PDF 파일로 받아 보실 수 있어요</span> <span class="pdfp__sub-meta" data-i18n="pdf.submeta">소장 · 인쇄 가능</span></p>
+    </header>
+
+    <ul class="pdfp__chips" aria-label="리포트 구성" data-i18n-aria-label="pdf.chips.aria">
+      <li data-i18n="pdf.chip1">원국표 · 오행 차트</li>
+      <li data-i18n="pdf.chip2">10년 대운 타임라인</li>
+      <li data-i18n="pdf.chip3">2027 총운 · 재물 · 연애</li>
+      <li data-i18n="pdf.chip4">1~12월 상세 가이드</li>
+      <li data-i18n="pdf.chip5">개운 30일 체크리스트</li>
+    </ul>
+
+    <div class="pdfp__gallery" id="pdfp-gallery" role="group" aria-label="PDF 페이지 미리보기 — 탭하면 크게 볼 수 있어요" data-i18n-aria-label="pdf.gallery.aria">
+      <button class="pdfp__thumb" type="button" data-pdfp-full="img/pdf-preview/preview-p1-cover.webp" aria-label="표지 확대 보기" data-i18n-aria-label="pdf.open1">
+        <img src="img/pdf-preview/preview-p1-cover.webp" width="909" height="1287" loading="lazy" decoding="async" alt="18쪽 심층 사주 리포트 표지 미리보기 — 2027 정미년 심층 사주 리포트 (가상 예시 서연)" data-i18n-alt="pdf.alt1">
+        <span class="pdfp__cap"><b>01</b> <span data-i18n="pdf.cap1">표지 — 18쪽 · A4</span></span>
+        <span class="pdfp__zoom" aria-hidden="true">＋</span>
+      </button>
+      <button class="pdfp__thumb" type="button" data-pdfp-full="img/pdf-preview/preview-p3-pillars.webp" aria-label="원국표 페이지 확대 보기" data-i18n-aria-label="pdf.open2">
+        <img src="img/pdf-preview/preview-p3-pillars.webp" width="909" height="1287" loading="lazy" decoding="async" alt="사주 원국표 미리보기 — 표 레이아웃까지 선명하고 아래 상세 해석은 모자이크 처리" data-i18n-alt="pdf.alt2">
+        <span class="pdfp__cap"><b>02</b> <span data-i18n="pdf.cap2">원국표 — 한눈에 보는 사주</span></span>
+        <span class="pdfp__zoom" aria-hidden="true">＋</span>
+      </button>
+      <button class="pdfp__thumb" type="button" data-pdfp-full="img/pdf-preview/preview-p4-elements.webp" aria-label="오행 차트 페이지 확대 보기" data-i18n-aria-label="pdf.open3">
+        <img src="img/pdf-preview/preview-p4-elements.webp" width="909" height="1287" loading="lazy" decoding="async" alt="오행 균형 분석 차트 미리보기 — 막대·도넛 차트는 선명하고 아래 해설 표와 조언은 모자이크 처리" data-i18n-alt="pdf.alt3">
+        <span class="pdfp__cap"><b>03</b> <span data-i18n="pdf.cap3">오행 차트 — 균형 분석</span></span>
+        <span class="pdfp__zoom" aria-hidden="true">＋</span>
+      </button>
+      <button class="pdfp__thumb" type="button" data-pdfp-full="img/pdf-preview/preview-p10-monthly.webp" aria-label="1·2월 월별 흐름 페이지 확대 보기" data-i18n-aria-label="pdf.open4">
+        <img src="img/pdf-preview/preview-p10-monthly.webp" width="909" height="1287" loading="lazy" decoding="async" alt="2027년 1월·2월 월별 흐름 미리보기 — 1월 辛丑·2월 壬寅 헤더와 점수는 보이고 상세 풀이는 모자이크 처리" data-i18n-alt="pdf.alt4">
+        <span class="pdfp__cap"><b>04</b> <span data-i18n="pdf.cap4">1·2월 월별 흐름</span></span>
+        <span class="pdfp__zoom" aria-hidden="true">＋</span>
+      </button>
+    </div>
+    <p class="pdfp__hint"><span class="pdfp__hint-swipe" data-i18n="pdf.hint.swipe">옆으로 넘겨 보세요 · </span><span data-i18n="pdf.hint.tap">탭하면 크게 볼 수 있어요</span></p>
+
+    <div class="pdfp__prices" role="list" aria-label="가격 안내" data-i18n-aria-label="pdf.prices.aria">
+      <div class="pdfp__tier" role="listitem">
+        <p class="pdfp__tier-label" data-i18n="pdf.t1.label">입문</p>
+        <h3 class="pdfp__tier-name" data-i18n="pdf.t1.name">2027 신년사주 웹</h3>
+        <p class="pdfp__tier-desc" data-i18n="pdf.t1.desc">2027 정미년 흐름과 고민 풀이를 웹에서 펼쳐 보기</p>
+        <p class="pdfp__tier-price"><b data-i18n="pdf.t1.price">3,900원</b></p>
+      </div>
+      <div class="pdfp__tier pdfp__tier--pick" role="listitem">
+        <p class="pdfp__tier-label" data-i18n="pdf.t2.label">주력 · 추천</p>
+        <h3 class="pdfp__tier-name" data-i18n="pdf.t2.name">18쪽 심층 사주 리포트 PDF</h3>
+        <p class="pdfp__tier-desc" data-i18n="pdf.t2.desc">원국표·오행·10년 대운·2027 총운·1~12월 가이드·개운 30일까지 A4 PDF 한 부로</p>
+        <p class="pdfp__tier-price"><b data-i18n="pdf.t2.price">19,900원</b></p>
+      </div>
+      <div class="pdfp__tier pdfp__tier--soon" role="listitem">
+        <p class="pdfp__tier-label" data-i18n="pdf.t3.label">완전 풀이</p>
+        <h3 class="pdfp__tier-name" data-i18n="pdf.t3.name">50쪽+ 올인원 PDF</h3>
+        <p class="pdfp__tier-desc" data-i18n="pdf.t3.desc">평생 대운·직업·재물·관계·개운까지 담는 확장판</p>
+        <p class="pdfp__tier-price"><b data-i18n="pdf.t3.price">59,000~89,000원</b><span class="pdfp__tier-badge" data-i18n="pdf.t3.badge">준비 중</span></p>
+      </div>
+    </div>
+
+    <p class="pdfp__note" data-i18n="pdf.note">지금은 결제(PG) 오픈 준비 중이에요. 실제 결제는 아직 열리지 않았어요. 오픈되면 이 자리와 신년사주 결과 화면에서 바로 안내해 드릴게요.</p>
+
+    <div class="pdfp__actions">
+      <a class="btn btn--gold btn--sm" href="feedback.html" data-i18n="pdf.cta.feedback">오픈되면 알려 주세요 → 의견 남기기</a>
+      <button class="btn btn--ghost btn--sm" type="button" data-pdfp-paywall data-i18n="pdf.cta.paywall">3,900원 신년사주 결제 준비 안내</button>
+    </div>
+    <p class="pdfp__fine" data-i18n="pdf.fine">위 미리보기는 가상 인물 ‘서연’으로 만든 예시예요. 모자이크 처리한 부분은 실제 리포트에서는 선명하게 펼쳐져요.</p>
   </section>
 
   <!-- ================= 선택형 질문 플로우 ================= -->
@@ -225,6 +297,23 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- 심층 리포트 PDF 미리보기 라이트박스 -->
+<div class="pdfp-modal" id="pdfp-modal" hidden>
+  <div class="pdfp-modal__dim" data-pdfp-close></div>
+  <figure class="pdfp-modal__fig" role="dialog" aria-modal="true" aria-labelledby="pdfp-modal-title">
+    <button class="pdfp-modal__close" type="button" data-pdfp-close aria-label="미리보기 닫기" data-i18n-aria-label="pdf.modal.close">✕</button>
+    <div class="pdfp-modal__imgwrap">
+      <button class="pdfp-modal__nav pdfp-modal__nav--prev" type="button" data-pdfp-prev aria-label="이전 페이지" data-i18n-aria-label="pdf.modal.prev">‹</button>
+      <img class="pdfp-modal__img" src="img/pdf-preview/preview-p1-cover.webp" width="909" height="1287" alt="">
+      <button class="pdfp-modal__nav pdfp-modal__nav--next" type="button" data-pdfp-next aria-label="다음 페이지" data-i18n-aria-label="pdf.modal.next">›</button>
+    </div>
+    <figcaption class="pdfp-modal__bar">
+      <p class="pdfp-modal__cap" id="pdfp-modal-title">표지</p>
+      <span class="pdfp-modal__count" aria-live="polite">1 / 4</span>
+    </figcaption>
+  </figure>
+</div>
+
 <!-- 4~12월 전체 풀이: 결제 전 안내 모달 (실제 결제 없음) -->
 <div class="ny-modal" id="ny-paywall-modal" hidden>
   <div class="ny-modal__dim" data-paywall-dismiss></div>
@@ -252,5 +341,6 @@
 <script src="auth.js?v=20261224-auth1" defer></script>
 <script src="funnel.js?v=20261223-2" defer></script>
 <script src="newyear.js?v=20261224-auth1" defer></script>
+<script src="pdf-preview.js?v=20261228-pdf1" defer></script>
 </body>
 </html>
