@@ -20,11 +20,25 @@
   var LS_KEY = 'saju_lang';
   var OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN' };
 
-  /* 공유 미리보기 언어 신호(og:locale)를 지금 언어에 맞춰 갱신 */
+  /* 공유 미리보기 언어 신호(og:locale)를 지금 언어에 맞춰 갱신.
+     og:locale:alternate 는 '다른' 언어만 남긴다 — ?lang=en 일 때 en_US 가 alternate 에도
+     들어가 있던 자기참조를 빼고, 나머지 세 언어(ko 포함)로 다시 채운다. */
   function syncOgLocale(code) {
     try {
+      var cur = OG_LOCALE[code] || 'ko_KR';
       var m = document.querySelector('meta[property="og:locale"]');
-      if (m) m.setAttribute('content', OG_LOCALE[code] || 'ko_KR');
+      if (m) m.setAttribute('content', cur);
+      var alts = document.querySelectorAll('meta[property="og:locale:alternate"]');
+      if (!alts.length) return;
+      var others = [];
+      for (var i = 0; i < LANGS.length; i++) {
+        if (LANGS[i] !== code && OG_LOCALE[LANGS[i]]) others.push(OG_LOCALE[LANGS[i]]);
+      }
+      for (var j = 0; j < alts.length; j++) {
+        var v = others[j];
+        if (v === undefined) v = others[others.length - 1] || '';
+        if (alts[j].getAttribute('content') !== v) alts[j].setAttribute('content', v);
+      }
     } catch (e) {}
   }
 
