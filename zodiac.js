@@ -552,7 +552,7 @@
     }
   }
 
-  var HERO_LINE = '오늘 밤하늘엔 당신의 별이 떠 있소. 태어난 달을 알려주시면, 오늘의 기운을 읽어 드리겠소.';
+  var HERO_LINE = '오늘 밤하늘엔 당신의 별이 떠 있어요. 태어난 달을 알려주시면, 오늘의 기운을 읽어 드릴게요.';
 
   function renderGrid() {
     var grid = document.getElementById('zod-grid');
@@ -590,19 +590,19 @@
         ev.preventDefault();
         var p = F.parseDateStr(input && input.value);
         if (!p || !(p.y >= 1900 && p.y <= 2100)) {
-          if (help) { help.textContent = '양력 생일을 먼저 골라 주시오.'; help.classList.add('is-error'); }
-          F.toast('태어난 날(양력)을 골라주시오.');
+          if (help) { help.textContent = '양력 생일을 먼저 골라 주세요.'; help.classList.add('is-error'); }
+          F.toast('태어난 날(양력)을 골라 주세요.');
           try { if (input) input.focus(); } catch (e) {}
           return;
         }
         var dim = new Date(p.y, p.m, 0).getDate();
         if (p.m < 1 || p.m > 12 || p.d < 1 || p.d > dim) {
-          if (help) { help.textContent = '달력에 없는 날짜요. 다시 확인해 주시오.'; help.classList.add('is-error'); }
+          if (help) { help.textContent = '달력에 없는 날짜예요. 다시 확인해 주세요.'; help.classList.add('is-error'); }
           return;
         }
         var s = signOfDate(p.m, p.d);
         if (!s) return;
-        if (help) { help.textContent = p.y + '년 ' + p.m + '월 ' + p.d + '일은 ' + s.ko + '(' + s.en + ')요. 오늘의 운세를 펼쳐 드리겠소.'; help.classList.remove('is-error'); }
+        if (help) { help.textContent = p.y + '년 ' + p.m + '월 ' + p.d + '일은 ' + s.ko + '(' + s.en + ')예요. 오늘의 운세를 펼쳐 드릴게요.'; help.classList.remove('is-error'); }
         try { history.pushState(null, '', location.pathname + '?s=' + s.id); } catch (e) {}
         if (F.Bgm) F.Bgm.pluck([523.25, 659.25, 783.99]);
         showResult(s, { scroll: true });

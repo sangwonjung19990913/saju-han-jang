@@ -645,7 +645,7 @@
     sec.setAttribute('aria-label', tr('home.aria', '내 결과 보관함'));
     sec.innerHTML =
       '<p class="hj-home-card__eyebrow">' + esc(tr('home.eyebrow', '내 결과 보관함')) + '</p>' +
-      '<p class="hj-home-card__title">' + esc(tr('home.title', '본 사주를 저장해 두고, 어느 기기에서나 다시 보시오')) + '</p>' +
+      '<p class="hj-home-card__title">' + esc(tr('home.title', '본 사주를 저장해 두고, 어느 기기에서나 다시 볼 수 있어요')) + '</p>' +
       '<p class="hj-home-card__sub" id="hj-home-card-sub"></p>' +
       '<div class="hj-home-card__actions">' +
         '<button class="btn btn--gold btn--sm" id="hj-home-card-btn" type="button"></button>' +
@@ -677,7 +677,7 @@
       var eyebrow = sec.querySelector('.hj-home-card__eyebrow');
       var title = sec.querySelector('.hj-home-card__title');
       if (eyebrow) eyebrow.textContent = tr('home.eyebrow', '내 결과 보관함');
-      if (title) title.textContent = tr('home.title', '본 사주를 저장해 두고, 어느 기기에서나 다시 보시오');
+      if (title) title.textContent = tr('home.title', '본 사주를 저장해 두고, 어느 기기에서나 다시 볼 수 있어요');
       sec.setAttribute('aria-label', tr('home.aria', '내 결과 보관함'));
       rec.textContent = tr('records.records_btn', '내 기록 보기');
     }

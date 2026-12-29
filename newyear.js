@@ -46,7 +46,7 @@
   var FONT_SERIF = '"Noto Serif KR", "Apple SD Gothic Neo", "NanumMyeongjo", "Nanum Myeongjo", serif';
   var FONT_SANS = '"Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
   var SITE_HOST = 'sangwonjung19990913.github.io/saju-han-jang';
-  var HERO_LINE = '새해가 오시오. 2027년의 바람은 어느 쪽에서 부는지, 내가 당신의 여덟 글자로 읽어 드리겠소.';
+  var HERO_LINE = '새해가 왔어요. 2027년의 바람은 어느 쪽에서 부는지, 내가 당신의 여덟 글자로 읽어 드릴게요.';
 
   /* ============================================================
      작은 도우미
@@ -388,11 +388,11 @@
 
   // 궁금한 것 5가지 (질문 문구는 플랜에 정한 그대로)
   var WORRIES = [
-    { id: 'money', label: '돈이 모이는 때가 궁금하오', short: '돈', title: '2027년, 돈은 어디서 모이는가' },
-    { id: 'love', label: '새로운 인연이 찾아올지 궁금하오', short: '인연', title: '2027년, 인연은 어디서 오는가' },
-    { id: 'work', label: '일에서 기회를 잡고 싶소', short: '일', title: '2027년, 일의 기회는 어느 때인가' },
-    { id: 'study', label: '공부와 시험을 잘 준비하고 싶소', short: '공부', title: '2027년, 공부와 시험은 어떻게 흐르는가' },
-    { id: 'year', label: '열두 달의 흐름이 궁금하오', short: '열두 달', title: '2027년, 열두 달의 큰 흐름' }
+    { id: 'money', label: '돈이 모이는 때가 궁금해요', short: '돈', title: '2027년, 돈은 어디서 모이는가' },
+    { id: 'love', label: '새로운 인연이 찾아올지 궁금해요', short: '인연', title: '2027년, 인연은 어디서 오는가' },
+    { id: 'work', label: '일에서 기회를 잡고 싶어요', short: '일', title: '2027년, 일의 기회는 어느 때인가' },
+    { id: 'study', label: '공부와 시험을 잘 준비하고 싶어요', short: '공부', title: '2027년, 공부와 시험은 어떻게 흐르는가' },
+    { id: 'year', label: '열두 달의 흐름이 궁금해요', short: '열두 달', title: '2027년, 열두 달의 큰 흐름' }
   ];
 
   var RELATIONS = [
@@ -567,31 +567,31 @@
 
   function validateInput(o) {
     if (o.calendar === 'solar') {
-      if (!(o.y >= 1900 && o.y <= 2100)) return T('ny.err.date.range', '태어난 날을 1900년부터 2100년 사이로 골라주시오.');
+      if (!(o.y >= 1900 && o.y <= 2100)) return T('ny.err.date.range', '태어난 날을 1900년부터 2100년 사이로 골라 주세요.');
       var dim = new Date(o.y, o.m, 0).getDate();
-      if (!(o.m >= 1 && o.m <= 12) || !(o.d >= 1 && o.d <= dim)) return T('ny.err.date.invalid', '달력에 없는 날짜요. 태어난 날을 다시 확인해 주시오.');
+      if (!(o.m >= 1 && o.m <= 12) || !(o.d >= 1 && o.d <= dim)) return T('ny.err.date.invalid', '달력에 없는 날짜예요. 태어난 날을 다시 확인해 주세요.');
     } else {
-      if (!(o.y >= 1900 && o.y <= 2100)) return T('ny.err.lunar.range', '음력은 1900년부터 2100년 사이로 골라주시오.');
-      if (!(o.m >= 1 && o.m <= 12)) return T('ny.err.lunar.month', '음력 달을 다시 골라주시오.');
+      if (!(o.y >= 1900 && o.y <= 2100)) return T('ny.err.lunar.range', '음력은 1900년부터 2100년 사이로 골라 주세요.');
+      if (!(o.m >= 1 && o.m <= 12)) return T('ny.err.lunar.month', '음력 달을 다시 골라 주세요.');
       try {
         var ly = LunarYear.fromYear(o.y);
         var lm = ly.getMonth(o.leap ? -o.m : o.m);
         if (!lm) {
           if (o.leap) {
             var leapM = ly.getLeapMonth();
-            if (leapM === 0) return T('ny.err.lunar.noleap', o.y + '년은 윤달이 없는 해요. ‘윤달이오’ 체크를 풀어주시오.', { y: o.y });
-            return T('ny.err.lunar.leapmonth', o.y + '년의 윤달은 윤' + leapM + '월이오. 달을 다시 골라주시오.', { y: o.y, lm: leapM });
+            if (leapM === 0) return T('ny.err.lunar.noleap', o.y + '년은 윤달이 없는 해예요. ‘윤달이에요’ 체크를 풀어 주세요.', { y: o.y });
+            return T('ny.err.lunar.leapmonth', o.y + '년의 윤달은 윤' + leapM + '월이에요. 달을 다시 골라 주세요.', { y: o.y, lm: leapM });
           }
-          return T('ny.err.lunar.missing', '음력 ' + o.y + '년에는 ' + o.m + '월이 없소. 달을 다시 골라주시오.', { y: o.y, m: o.m });
+          return T('ny.err.lunar.missing', '음력 ' + o.y + '년에는 ' + o.m + '월이 없어요. 달을 다시 골라 주세요.', { y: o.y, m: o.m });
         }
         var days = lm.getDayCount();
-        if (o.d < 1) return T('ny.err.lunar.day', '음력 날짜를 다시 골라주시오.');
-        if (o.d > days) return T('ny.err.lunar.dayrange', '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월은 ' + days + '일까지요. 날짜를 다시 골라주시오.', { y: o.y, l: o.leap ? (L() === 'ko' ? '윤' : T('ny.res.leapchar', '윤')) : '', m: o.m, days: days });
+        if (o.d < 1) return T('ny.err.lunar.day', '음력 날짜를 다시 골라 주세요.');
+        if (o.d > days) return T('ny.err.lunar.dayrange', '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월은 ' + days + '일까지예요. 날짜를 다시 골라 주세요.', { y: o.y, l: o.leap ? (L() === 'ko' ? '윤' : T('ny.res.leapchar', '윤')) : '', m: o.m, days: days });
       } catch (e) {
-        return T('ny.err.lunar.unknown', '음력 날짜를 확인하지 못했소. 날짜를 다시 골라주시오.');
+        return T('ny.err.lunar.unknown', '음력 날짜를 확인하지 못했어요. 날짜를 다시 골라 주세요.');
       }
     }
-    if (o.hour !== null && o.hour !== undefined && !(o.hour >= 0 && o.hour <= 23)) return T('ny.err.hour', '태어난 시각을 다시 골라주시오.');
+    if (o.hour !== null && o.hour !== undefined && !(o.hour >= 0 && o.hour <= 23)) return T('ny.err.hour', '태어난 시각을 다시 골라 주세요.');
     return null;
   }
 
@@ -825,7 +825,7 @@
     var teaser = T('ny.month.' + mo.m + '.teaser', mo.info.teaser || '');
     var opp = T('ny.ss.' + mo.ssGroup + '.opp', st.opp);
     var cau = T('ny.ss.' + mo.ssGroup + '.cau', st.cau);
-    var aria = T('ny.res.teaser.aria', mo.m + '월 ' + kw + ' — 본문은 잠겨 있소', { m: mo.m, mn: monthName(mo.m), kw: kw });
+    var aria = T('ny.res.teaser.aria', mo.m + '월 ' + kw + ' — 본문은 잠겨 있어요', { m: mo.m, mn: monthName(mo.m), kw: kw });
     return '<div class="ny-teaser ny-teaser--locked reveal" style="--i:9" aria-label="' + esc(aria) + '">' +
       '<div class="ny-teaser__head">' +
         '<span class="ny-teaser__gz">' + mo.gz + '</span>' +
@@ -949,11 +949,11 @@
         '<p class="ny-qa reveal" style="--i:9"><b>' + esc(T('ny.res.qa.question', '고른 질문')) + '</b> ' + esc(worryLabel) + ' <span aria-hidden="true">·</span> <b>' + esc(T('ny.res.qa.saeun', '세운')) + '</b> ' + esc(sePlain) + '</p>' +
 
         '<h3 class="sec-title reveal" style="--i:9">' + esc(T('ny.res.sec.m123', '첫 세 달(1~3월) 무료 흐름')) + '<small>' + esc(T('ny.res.sec.m123.small', '절기 기준')) + '</small></h3>' +
-        '<p class="ny-note reveal" style="--i:9">' + esc(T('ny.res.m123.note', '2027년 1월부터 3월까지, 절기(節氣)로 나눈 달마다의 간지와 기회·주의를 풀어 두었소. 달의 간지는 그 달의 절기가 시작되는 때에 바뀌오.')) + '</p>' +
+        '<p class="ny-note reveal" style="--i:9">' + esc(T('ny.res.m123.note', '2027년 1월부터 3월까지, 절기(節氣)로 나눈 달마다의 간지와 기회·주의를 풀어 두었어요. 달의 간지는 그 달의 절기가 시작되는 때에 바뀌어요.')) + '</p>' +
         '<div class="ny-months">' + m123 + '</div>' +
 
         '<h3 class="sec-title reveal" style="--i:9">' + esc(T('ny.res.sec.m412', '4~12월 흐름')) + '<small>' + esc(T('ny.res.sec.m412.small', '4~12월 전체 풀이')) + '</small></h3>' +
-        '<p class="ny-note reveal" style="--i:9">' + esc(T('ny.res.m412.note', '4월부터 12월까지, 절기로 나눈 달마다의 간지와 한 줄 제목만 먼저 보여 드리오. 본문 풀이는 흐리게 가려 두었소.')) + '</p>' +
+        '<p class="ny-note reveal" style="--i:9">' + esc(T('ny.res.m412.note', '4월부터 12월까지, 절기로 나눈 달마다의 간지와 한 줄 제목만 먼저 보여 드려요. 본문 풀이는 흐리게 가려 두었어요.')) + '</p>' +
         '<div class="ny-paywall reveal" style="--i:9">' +
           '<div class="ny-teasers ny-teasers--locked">' + m412 + '</div>' +
           '<div class="ny-lock" role="group" aria-label="' + esc(T('ny.res.lock.aria', '2027 정미년 4~12월 전체 풀이 잠금 안내')) + '">' +
@@ -962,8 +962,8 @@
             '<p class="ny-lock__sub">' + esc(T('ny.res.lock.sub', '돈·일·인연 들어오는 달 · 조심할 달 · 내 고민 행동 타이밍')) + '</p>' +
             '<p class="ny-lock__price"><s>' + esc(T('ny.res.lock.price.orig', '정가 9,900원')) + '</s> <span aria-hidden="true">→</span> <b>' + esc(T('ny.res.lock.price.now', '런칭 예정 3,900원')) + '</b></p>' +
             '<button class="btn btn--gold btn--sm ny-lock__cta" type="button" id="ny-paywall-cta">' + esc(T('ny.res.lock.cta', '3,900원으로 전체 열기')) + '</button>' +
-            '<p class="ny-lock__note">' + esc(T('ny.res.lock.note', '아직 결제 전이오. 버튼을 누르면 준비 중 안내를 보여 드리오.')) + '</p>' +
-            '<p class="ny-lock__auth">' + esc(T('ny.res.lock.auth', '결제가 열리면 Google 로그인 후 구매해 어느 기기에서나 「내 기록」에서 다시 열람할 수 있소.')) + '</p>' +
+            '<p class="ny-lock__note">' + esc(T('ny.res.lock.note', '아직 결제 전이에요. 버튼을 누르면 준비 중 안내를 보여 드려요.')) + '</p>' +
+            '<p class="ny-lock__auth">' + esc(T('ny.res.lock.auth', '결제가 열리면 Google 로그인 후 구매해 어느 기기에서나 「내 기록」에서 다시 열람할 수 있어요.')) + '</p>' +
           '</div>' +
         '</div>' +
 
@@ -984,7 +984,7 @@
           '<a class="btn btn--ghost btn--sm" href="index.html">' + esc(T('ny.res.btn.home', '홈으로')) + '</a>' +
         '</div>' +
         (window.SajuFunnel ? window.SajuFunnel.html('newyear') : '') +
-        '<p class="ny-disclaimer reveal" style="--i:9">' + esc(T('ny.res.disclaimer', '이 풀이는 오락·참고용이오. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.')) + '</p>' +
+        '<p class="ny-disclaimer reveal" style="--i:9">' + esc(T('ny.res.disclaimer', '이 풀이는 오락·참고용이에요. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마세요.')) + '</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
@@ -1392,16 +1392,16 @@
   var flow = { worry: null, relation: null, job: null, jobText: '', step: 1 };
 
   var STEP_Q = {
-    1: '2027년, 제일 궁금한 건 무엇이오?',
-    2: '인연의 흐름을 읽기 전에, 지금 어떤 관계에 있소?',
-    3: '일의 흐름을 읽기 전에, 지금 어떤 일을 하고 계시오?',
-    4: '성함이 어찌 되시오? 이름은 밝혀야 하오.'
+    1: '2027년, 제일 궁금한 건 무엇인가요?',
+    2: '인연의 흐름을 읽기 전에, 지금 어떤 관계에 있나요?',
+    3: '일의 흐름을 읽기 전에, 지금 어떤 일을 하고 계세요?',
+    4: '성함이 어떻게 되세요? 이름은 꼭 알려주셔야 해요.'
   };
   var STEP_SUB = {
-    1: '가장 마음에 걸리는 하나를 고르시오. 거기에 맞춰 풀이를 펴 드리겠소.',
-    2: '고른 관계에 따라 인연의 풀이가 달라지오. 지금 몸에 맞는 하나를 고르시오.',
-    3: '고른 일에 따라 2027년의 기회를 다르게 짚어 드리오.',
-    4: '태어난 날과 시각을 아는 만큼만 적어 주시오. 시간을 몰라도 괜찮소.'
+    1: '가장 마음에 걸리는 하나를 골라 주세요. 거기에 맞춰 풀이를 펴 드릴게요.',
+    2: '고른 관계에 따라 인연의 풀이가 달라져요. 지금 몸에 맞는 하나를 골라 주세요.',
+    3: '고른 일에 따라 2027년의 기회를 다르게 짚어 드려요.',
+    4: '태어난 날과 시각을 아는 만큼만 적어 주세요. 시간을 몰라도 괜찮아요.'
   };
   var STEP_CHIME = {
     1: [523.25, 659.25],
@@ -1572,7 +1572,7 @@
     var o = { calendar: cal, gender: gender, name: name, hour: hour, leap: false, y: 0, m: 0, d: 0 };
     if (cal === 'solar') {
       var p = parseDateStr($('ny-birth-solar').value);
-      if (!p) return { error: T('ny.err.solar.required', '태어난 날(양력)을 골라주시오.') };
+      if (!p) return { error: T('ny.err.solar.required', '태어난 날(양력)을 골라 주세요.') };
       o.y = p.y; o.m = p.m; o.d = p.d;
     } else {
       o.y = parseInt($('ny-lunar-y').value, 10);
@@ -1709,7 +1709,7 @@
     resultEl.classList.remove('is-open');
     void resultEl.offsetWidth;
     resultEl.classList.add('is-open');
-    markTalk(T('ny.talk.result', '여덟 글자, 모두 펼쳐 보았소. 2027년의 문을 여는 한 줄이 있었으면 좋겠구려.'));
+    markTalk(T('ny.talk.result', '여덟 글자, 모두 펼쳐 보았어요. 2027년의 문을 여는 한 줄이 있었으면 좋겠어요.'));
 
     var btnCopy = $('ny-btn-copy'), btnCard = $('ny-btn-card'), btnAgain = $('ny-btn-again');
     if (btnCopy) btnCopy.addEventListener('click', function () {
@@ -1780,7 +1780,7 @@
       if (flow.job === 'custom') {
         var t = ($('ny-job-custom').value || '').trim().slice(0, 40);
         if (!t) {
-          toast(T('ny.err.job.custom', '어떤 일을 하고 계신지 한 줄 적어주시오.'));
+          toast(T('ny.err.job.custom', '어떤 일을 하고 계신지 한 줄 적어 주세요.'));
           try { $('ny-job-custom').focus(); } catch (e) {}
           return;
         }
@@ -1808,7 +1808,7 @@
       var o = readForm();
       if (o.error) { showErr(o.error); return; }
       if (!o.name) {
-        showErr(T('ny.flow.name.help', '성함이 어찌 되시오? 이름은 밝혀야 하오.'));
+        showErr(T('ny.flow.name.help', '성함이 어떻게 되세요? 이름은 꼭 알려주셔야 해요.'));
         try { $('ny-name').focus(); } catch (e) {}
         return;
       }

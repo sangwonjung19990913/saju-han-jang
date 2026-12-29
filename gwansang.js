@@ -549,7 +549,7 @@
         '<a class="btn btn--primary btn--sm gs-pdf__btn" href="assets/gwansang_sample_report.pdf" target="_blank" rel="noopener" id="gs-pdf-sample">' + esc(T('pdf.sample', '샘플 PDF 미리보기')) + '</a>' +
         '<button class="btn btn--gold btn--sm gs-pdf__btn" type="button" id="gs-pdf-cta">' + esc(T('pdf.cta', '4,900원으로 신청하기')) + '</button>' +
       '</div>' +
-      '<p class="gs-pdf__langnote">' + esc(T('pdf.langnote', '※ 상세 감정서 PDF 본문은 현재 한국어로만 제공되오.')) + '</p>' +
+      '<p class="gs-pdf__langnote">' + esc(T('pdf.langnote', '※ 상세 감정서 PDF 본문은 현재 한국어로만 제공돼요.')) + '</p>' +
       '<p class="gs-pdf__note">' + esc(T('pdf.note', '※ 분석용 사진은 리포트 발송 후 즉시 영구 파기됩니다. (전통 관상학 기반 오락·참고용)')) + '</p>' +
     '</div>';
   }
@@ -592,11 +592,11 @@
       : '<span class="gs-source">' + esc(T('badge.photo', '사진 분석 · 기기 안에서만 처리')) + '</span>';
     var sourceLine = res.demo
       ? T('srcline.demo', '사진을 올리지 않고 기본 비율로 맛본 예시요')
-      : T('srcline.photo', '얼굴 특징점 {n}개를 브라우저 안에서만 헤아렸소', { n: res.detectCount || 478 });
+      : T('srcline.photo', '얼굴 특징점 {n}개를 브라우저 안에서만 셌어요', { n: res.detectCount || 478 });
 
     var demoBanner = res.demo
-      ? '<p class="gs-demo-note reveal" style="--i:1">' + esc(T('demo.banner', '이 풀이는 사진 없이 기본 비율로 맛보는 예시요. 실제 사진을 올리시면 그 얼굴의 비율로 다시 풀어 드리오.')) + '</p>' +
-        '<p class="gs-ov-hint reveal" style="--i:1">' + esc(T('demo.hint', '실제 사진을 올리시면 사진 위에 금빛 삼정·오관 기준선을 그려 보여 드리오.')) + '</p>'
+      ? '<p class="gs-demo-note reveal" style="--i:1">' + esc(T('demo.banner', '이 풀이는 사진 없이 기본 비율로 맛보는 예시예요. 실제 사진을 올리시면 그 얼굴의 비율로 다시 풀어 드려요.')) + '</p>' +
+        '<p class="gs-ov-hint reveal" style="--i:1">' + esc(T('demo.hint', '실제 사진을 올리시면 사진 위에 금빛 삼정·오관 기준선을 그려 보여 드려요.')) + '</p>'
       : '';
 
     /* 사용자 사진 위 금빛 삼정·오관 선 오버레이 카드 (실제 사진 분석일 때만) */
@@ -607,7 +607,7 @@
           '<button class="gs-ov__toggle" type="button" id="gs-ov-toggle" aria-pressed="true">' + esc(T('ov.toggleOn', '선 끄기')) + '</button>' +
         '</div>' +
         '<div class="gs-ov__stage"><canvas id="gs-ov-canvas" class="gs-ov__canvas" role="img" aria-label="' + esc(T('ov.aria', '내 사진 위에 그린 삼정·오관 기준선')) + '"></canvas></div>' +
-        '<p class="gs-ov__privacy"><span aria-hidden="true">🔒</span> ' + esc(T('ov.privacy', '사진은 이 기기 밖으로 나가지 않소 · 서버 전송 없음')) + '</p>' +
+        '<p class="gs-ov__privacy"><span aria-hidden="true">🔒</span> ' + esc(T('ov.privacy', '사진은 이 기기 밖으로 나가지 않아요 · 서버 전송 없음')) + '</p>' +
       '</div>';
 
     var barAria = T('sam.bararia', '삼정 비율: 상정 {u}%, 중정 {m}%, 하정 {l}%', { u: sam.upper, m: sam.middle, l: sam.lower });
@@ -680,7 +680,7 @@
 
         '<div class="gs-photo-opt reveal" style="--i:8">' +
           '<label><input type="checkbox" id="gs-with-photo"><span>' + T('photoopt.label', '카드에 내 사진도 함께 넣기 <small>(기본은 사진 없는 일러스트 카드)</small>') + '</span></label>' +
-          '<p>' + esc(T('photoopt.desc', '사진을 넣어도 카드 그림은 이 기기 안에서만 만들어지고 어디에도 보내지 않소. 체크하지 않으면 얼굴 비율로 그린 일러스트 카드로 저장되오.')) + '</p>' +
+          '<p>' + esc(T('photoopt.desc', '사진을 넣어도 카드 그림은 이 기기 안에서만 만들어지고 어디에도 보내지 않아요. 체크하지 않으면 얼굴 비율로 그린 일러스트 카드로 저장돼요.')) + '</p>' +
           lineCheck +
         '</div>' +
 
@@ -694,7 +694,7 @@
         '</div>' +
         pdfCardHtml() +
         (window.SajuFunnel ? window.SajuFunnel.html('gwansang') : '') +
-        '<p class="ny-disclaimer reveal" style="--i:8">' + esc(T('disclaimer', '이 관상은 오락·참고용이오. 사진의 얼굴 비율로 재미 삼아 풀어 드리는 글이며, 외모를 평가하거나 점수를 매기는 글이 아니오. 미래를 단정하지 않으니 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.')) + '</p>' +
+        '<p class="ny-disclaimer reveal" style="--i:8">' + esc(T('disclaimer', '이 관상은 오락·참고용이에요. 사진의 얼굴 비율로 재미 삼아 풀어 드리는 글이며, 외모를 평가하거나 점수를 매기는 글이 아니에요. 미래를 단정하지 않으니 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마세요.')) + '</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
@@ -1243,20 +1243,20 @@
     if (busy) return;
     if (!file) return;
     if (file.type && file.type.indexOf('image/') !== 0) {
-      setStatus(T('status.filetype', '사진 파일(JPG·PNG 등)만 올릴 수 있소.'), true);
+      setStatus(T('status.filetype', '사진 파일(JPG·PNG 등)만 올릴 수 있어요.'), true);
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setStatus(T('status.toobig', '사진이 너무 크오. 30MB 이하의 사진으로 다시 시도해 주시오.'), true);
+      setStatus(T('status.toobig', '사진이 너무 커요. 30MB 이하의 사진으로 다시 시도해 주세요.'), true);
       return;
     }
     setBusy(true);
-    setStatus(T('status.reading', '사진을 살피는 중… 사진은 이 기기 밖으로 나가지 않소.'));
+    setStatus(T('status.reading', '사진을 살피는 중… 사진은 이 기기 밖으로 나가지 않아요.'));
 
     var loaded = null;
     loadImageFile(file).then(function (o) {
       loaded = o;
-      setStatus(T('status.waking', '관상 보는 눈을 뜨는 중… 처음 한 번만 조금 걸리오.'));
+      setStatus(T('status.waking', '관상 보는 눈을 뜨는 중… 처음 한 번만 조금 걸려요.'));
       return ensureLandmarker();
     }).then(function (lm) {
       setStatus(T('status.measuring', '얼굴의 결을 헤아리는 중…'));
@@ -1273,7 +1273,7 @@
     }).then(function (r) {
       var faces = (r.out && r.out.faceLandmarks) || [];
       if (!faces.length || !faces[0] || faces[0].length < 468) {
-        setStatus(T('status.noface', '사진에서 얼굴을 찾지 못했소. 정면을 바라보고, 밝은 곳에서, 마스크·선글라스·모자를 벗은 사진으로 다시 찍어 보시오.'), true);
+        setStatus(T('status.noface', '사진에서 얼굴을 찾지 못했어요. 정면을 바라보고, 밝은 곳에서, 마스크·선글라스·모자를 벗은 사진으로 다시 찍어 보세요.'), true);
         try { URL.revokeObjectURL(loaded.url); } catch (e) {}
         setBusy(false);
         return;
@@ -1283,7 +1283,7 @@
       try {
         metrics = computeMetrics(L, r.cv.width, r.cv.height);
       } catch (e) {
-        setStatus(T('status.badmetrics', '얼굴 비율을 재지 못했소. 정면 사진으로 다시 시도해 주시오.'), true);
+        setStatus(T('status.badmetrics', '얼굴 비율을 재지 못했어요. 정면 사진으로 다시 시도해 주세요.'), true);
         try { URL.revokeObjectURL(loaded.url); } catch (e2) {}
         setBusy(false);
         return;
@@ -1302,8 +1302,8 @@
       setStatus('');
       setBusy(false);
     }).catch(function (err) {
-      var msg = T('status.modelfail', '관상 보는 눈(분석 모델)을 불러오지 못했소. 인터넷 연결을 확인하고 다시 시도해 주시오. 올린 사진은 어디에도 보내지 않았소.');
-      if (err && /image load failed/.test(err.message)) msg = T('status.imgfail', '이 사진은 브라우저에서 열 수 없소. JPG·PNG 사진으로 다시 시도해 보시오.');
+      var msg = T('status.modelfail', '관상 보는 눈(분석 모델)을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 올린 사진은 어디에도 보내지 않았어요.');
+      if (err && /image load failed/.test(err.message)) msg = T('status.imgfail', '이 사진은 브라우저에서 열 수 없어요. JPG·PNG 사진으로 다시 시도해 보세요.');
       setStatus(msg, true);
       if (loaded) { try { URL.revokeObjectURL(loaded.url); } catch (e) {} }
       setBusy(false);
@@ -1428,7 +1428,7 @@
     if (lb && lb.textContent !== lbl) lb.textContent = lbl;
     if (btn.getAttribute('aria-label') !== lbl) btn.setAttribute('aria-label', lbl);
     var hint = btn.querySelector('.bgm-btn__hint');
-    var htxt = TC('common.bgm.hint', '탭하면 풍악이 흐르오');
+    var htxt = TC('common.bgm.hint', '탭하면 풍악이 흘러요');
     if (hint && hint.textContent !== htxt) hint.textContent = htxt;
   }
   function onLangChange() {

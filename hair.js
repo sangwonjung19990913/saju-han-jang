@@ -371,7 +371,7 @@
       '<p class="hr-ba__cap"><span class="hr-ba__tag hr-ba__tag--b">' + esc(T('ba.before', '전')) + '</span>' + esc(b) + '</p>' +
       '<p class="hr-ba__cap"><span class="hr-ba__tag hr-ba__tag--a">' + esc(T('ba.after', '후')) + '</span>' + esc(a) + '</p>' +
       '<p class="hr-ba__line">' + esc(line) + '</p>' +
-      '<p class="hr-ba__foot">' + esc(T('ba.foot', '※ 위 사진은 AI로 만든 가상 인물 예시이며, 실제 사진 분석 결과가 아니오. 같은 얼굴형이라도 얼굴 비율·머리숱에 따라 어울리는 머리는 달라질 수 있소.')) + '</p>' +
+      '<p class="hr-ba__foot">' + esc(T('ba.foot', '※ 위 사진은 AI로 만든 가상 인물 예시이며, 실제 사진 분석 결과가 아니에요. 같은 얼굴형이라도 얼굴 비율·머리숱에 따라 어울리는 머리는 달라질 수 있어요.')) + '</p>' +
     '</div>';
   }
 
@@ -388,11 +388,11 @@
       ? '<span class="hr-source hr-source--demo">' + esc(T('badge.demo', '예시 수치 미리보기 · 실제 사진 측정 아님')) + '</span>'
       : '<span class="hr-source">' + esc(T('badge.photo', '사진 측정 · 기기 안에서만 처리')) + '</span>';
     var sourceLine = res.demo
-      ? T('srcline.demo', '사진 없이 예시 얼굴형·예시 수치로 맛본 머리 추천이오')
-      : T('srcline.photo', '얼굴 특징점 {n}개를 브라우저 안에서만 헤아렸소', { n: res.detectCount || 478 });
+      ? T('srcline.demo', '사진 없이 예시 얼굴형·예시 수치로 맛본 머리 추천이에요')
+      : T('srcline.photo', '얼굴 특징점 {n}개를 브라우저 안에서만 셌어요', { n: res.detectCount || 478 });
 
     var demoBanner = res.demo
-      ? '<p class="hr-demo-note reveal" style="--i:1">' + esc(T('demo.banner', '이 결과는 사진 없이 예시 얼굴형과 예시 수치(계란형 1.33/0.74 · 둥근형 1.18/0.80 · 각진형 1.30/0.86 · 긴형 1.62/0.75)로 맛보는 예시요. 실제 사진을 올리시면 그 얼굴의 비율로 다시 일러 드리오.')) + '</p>'
+      ? '<p class="hr-demo-note reveal" style="--i:1">' + esc(T('demo.banner', '이 결과는 사진 없이 예시 얼굴형과 예시 수치(계란형 1.33/0.74 · 둥근형 1.18/0.80 · 각진형 1.30/0.86 · 긴형 1.62/0.75)로 맛보는 예시예요. 실제 사진을 올리시면 그 얼굴의 비율로 다시 알려 드려요.')) + '</p>'
       : '';
 
     var recsHtml = res.recs.map(function (r, i) {
@@ -404,7 +404,7 @@
         '</div></li>';
     }).join('');
 
-    var methodBody = T('method.body', 'MediaPipe Face Landmarker 478개 얼굴 랜드마크의 좌표 거리 비율로 계산 · 브라우저 안에서만 · 서버 전송 0건. 측정값은 사진 속 얼굴 비율을 잰 실제 수치이며, 머리 추천은 그 수치를 바탕으로 한 스타일 참고 가이드요. 특정 연구 결과를 인용한 주장이 아니오.');
+    var methodBody = T('method.body', 'MediaPipe Face Landmarker 478개 얼굴 랜드마크의 좌표 거리 비율로 계산 · 브라우저 안에서만 · 서버 전송 0건. 측정값은 사진 속 얼굴 비율을 잰 실제 수치이며, 머리 추천은 그 수치를 바탕으로 한 스타일 참고 가이드예요. 특정 연구 결과를 인용한 주장이 아니에요.');
 
     return '<div class="scroll">' +
       '<div class="scroll__cord" aria-hidden="true"><span></span></div>' +
@@ -467,7 +467,7 @@
           '<a class="btn btn--ghost btn--sm" href="index.html#themes">' + esc(T('btn.themes', '테마 사주 보기')) + '</a>' +
         '</div>' +
         (window.SajuFunnel ? window.SajuFunnel.html('hair') : '') +
-        '<p class="ny-disclaimer reveal" style="--i:8">' + esc(T('disclaimer', '이 머리 추천은 오락·참고용이오. 사진의 얼굴 비율로 잰 얼굴형에 맞춰 보여 드리는 스타일 안내이며, 외모를 평가하거나 점수를 매기는 글이 아니오. 의료·미용 시술의 근거로 삼지 마시오.')) + '</p>' +
+        '<p class="ny-disclaimer reveal" style="--i:8">' + esc(T('disclaimer', '이 머리 추천은 오락·참고용이에요. 사진의 얼굴 비율로 잰 얼굴형에 맞춰 보여 드리는 스타일 안내이며, 외모를 평가하거나 점수를 매기는 글이 아니에요. 의료·미용 시술의 근거로 삼지 마세요.')) + '</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
@@ -754,20 +754,20 @@
     if (busy) return;
     if (!file) return;
     if (file.type && file.type.indexOf('image/') !== 0) {
-      setStatus(T('status.filetype', '사진 파일(JPG·PNG 등)만 올릴 수 있소.'), true);
+      setStatus(T('status.filetype', '사진 파일(JPG·PNG 등)만 올릴 수 있어요.'), true);
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setStatus(T('status.toobig', '사진이 너무 크오. 30MB 이하의 사진으로 다시 시도해 주시오.'), true);
+      setStatus(T('status.toobig', '사진이 너무 커요. 30MB 이하의 사진으로 다시 시도해 주세요.'), true);
       return;
     }
     setBusy(true);
-    setStatus(T('status.reading', '사진을 살피는 중… 사진은 이 기기 밖으로 나가지 않소.'));
+    setStatus(T('status.reading', '사진을 살피는 중… 사진은 이 기기 밖으로 나가지 않아요.'));
 
     var loaded = null;
     loadImageFile(file).then(function (o) {
       loaded = o;
-      setStatus(T('status.waking', '얼굴형 보는 눈을 뜨는 중… 처음 한 번만 조금 걸리오.'));
+      setStatus(T('status.waking', '얼굴형 보는 눈을 뜨는 중… 처음 한 번만 조금 걸려요.'));
       return ensureLandmarker();
     }).then(function (lm) {
       setStatus(T('status.measuring', '얼굴 비율을 재는 중…'));
@@ -780,7 +780,7 @@
     }).then(function (r) {
       var faces = (r.out && r.out.faceLandmarks) || [];
       if (!faces.length || !faces[0] || faces[0].length < 468) {
-        setStatus(T('status.noface', '사진에서 얼굴을 찾지 못했소. 정면을 바라보고, 밝은 곳에서, 마스크·선글라스·모자를 벗은 사진으로 다시 찍어 보시오.'), true);
+        setStatus(T('status.noface', '사진에서 얼굴을 찾지 못했어요. 정면을 바라보고, 밝은 곳에서, 마스크·선글라스·모자를 벗은 사진으로 다시 찍어 보세요.'), true);
         try { URL.revokeObjectURL(loaded.url); } catch (e) {}
         setBusy(false);
         return;
@@ -788,7 +788,7 @@
       /* 얼굴이 둘 이상이면 어느 얼굴을 잴지 정할 수 없어 안내한다 */
       var valid = faces.filter(function (f) { return f && f.length >= 468; });
       if (valid.length > 1) {
-        setStatus(T('status.manyfaces', '사진에 얼굴이 둘 이상 보이오. 한 사람 얼굴만 나온 사진으로 다시 시도해 주시오.'), true);
+        setStatus(T('status.manyfaces', '사진에 얼굴이 둘 이상 보여요. 한 사람 얼굴만 나온 사진으로 다시 시도해 주세요.'), true);
         try { URL.revokeObjectURL(loaded.url); } catch (e) {}
         setBusy(false);
         return;
@@ -797,7 +797,7 @@
       /* 고개가 크게 기울면 비율이 흔들리므로 정면 사진을 안내한다 */
       var tilt = eyeTiltDeg(L, r.cv.width, r.cv.height);
       if (tilt > 22) {
-        setStatus(T('status.tilted', '사진의 고개가 많이 기울어져 있소. 정면을 바라본 사진으로 다시 시도해 주시오.'), true);
+        setStatus(T('status.tilted', '사진의 고개가 많이 기울어져 있어요. 정면을 바라본 사진으로 다시 시도해 주세요.'), true);
         try { URL.revokeObjectURL(loaded.url); } catch (e) {}
         setBusy(false);
         return;
@@ -806,7 +806,7 @@
       try {
         metrics = computeMetrics(L, r.cv.width, r.cv.height);
       } catch (e) {
-        setStatus(T('status.badmetrics', '얼굴 비율을 재지 못했소. 정면 사진으로 다시 시도해 주시오.'), true);
+        setStatus(T('status.badmetrics', '얼굴 비율을 재지 못했어요. 정면 사진으로 다시 시도해 주세요.'), true);
         try { URL.revokeObjectURL(loaded.url); } catch (e2) {}
         setBusy(false);
         return;
@@ -821,8 +821,8 @@
       setStatus('');
       setBusy(false);
     }).catch(function (err) {
-      var msg = T('status.modelfail', '얼굴형 보는 눈(분석 모델)을 불러오지 못했소. 인터넷 연결을 확인하고 다시 시도해 주시오. 올린 사진은 어디에도 보내지 않았소.');
-      if (err && /image load failed/.test(err.message)) msg = T('status.imgfail', '이 사진은 브라우저에서 열 수 없소. JPG·PNG 사진으로 다시 시도해 보시오.');
+      var msg = T('status.modelfail', '얼굴형 보는 눈(분석 모델)을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 올린 사진은 어디에도 보내지 않았어요.');
+      if (err && /image load failed/.test(err.message)) msg = T('status.imgfail', '이 사진은 브라우저에서 열 수 없어요. JPG·PNG 사진으로 다시 시도해 보세요.');
       setStatus(msg, true);
       if (loaded) { try { URL.revokeObjectURL(loaded.url); } catch (e) {} }
       setBusy(false);
@@ -920,7 +920,7 @@
     var lb = btn.querySelector('.bgm-btn__label');
     if (lb && lb.textContent !== lbl) lb.textContent = lbl;
     var hint = btn.querySelector('.bgm-btn__hint');
-    if (hint) hint.textContent = TC('common.bgm.hint', '탭하면 풍악이 흐르오');
+    if (hint) hint.textContent = TC('common.bgm.hint', '탭하면 풍악이 흘러요');
     btn.setAttribute('aria-label', lbl);
   }
   function onLangChange() {

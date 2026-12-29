@@ -737,12 +737,12 @@
       if (F.toast) F.toast(msg);
     }
     var dt = parseDateStr(dateEl && dateEl.value);
-    if (!dt || dt.y < 1900 || dt.y > 2100) { err('양력 생년월일을 먼저 골라 주시오.'); return null; }
+    if (!dt || dt.y < 1900 || dt.y > 2100) { err('양력 생년월일을 먼저 골라 주세요.'); return null; }
     var known = !(unkEl && unkEl.checked);
     var tm = { hour: 12, minute: 0 };
     if (known) {
       tm = parseTimeStr(timeEl && timeEl.value);
-      if (!tm) { err('태어난 시각을 골라 주시오. 모르면 ‘시간을 몰라요’를 눌러 주시오.'); return null; }
+      if (!tm) { err('태어난 시각을 골라 주세요. 모르면 ‘시간을 몰라요’를 눌러 주세요.'); return null; }
     }
     var city = cityById(cityEl && cityEl.value) || cityById('daegu');
     var tz = tzEl ? parseFloat(tzEl.value) : city.tz;

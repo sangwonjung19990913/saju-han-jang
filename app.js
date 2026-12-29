@@ -891,11 +891,11 @@
     var chat = { step: 0, started: false, timers: [], allowScroll: false };
 
     var CHAT_ASK = {
-      start: '오늘의 운세를 한번 보시겠소?',
-      name: '성함이 어찌 되시오? 이름은 밝혀야 하오.',
-      birth: '태어난 날을 알려주시오.',
-      hour: '몇 시에 태어났는지 알면 더 정확하게 알 수 있소. 모르거든 모른다고 하시오.',
-      reveal: '좋소. 여덟 글자를 펼쳐 보이겠소.'
+      start: '오늘의 운세를 한번 볼까요?',
+      name: '성함이 어떻게 되세요? 이름은 꼭 알려주셔야 해요.',
+      birth: '태어난 날을 알려주세요.',
+      hour: '몇 시에 태어났는지 알면 더 정확하게 알 수 있어요. 모르면 모른다고 하셔도 돼요.',
+      reveal: '좋아요. 여덟 글자를 펼쳐 볼게요.'
     };
     var CHAT_CHIME = {
       start: [523.25, 659.25],
@@ -977,7 +977,7 @@
       return '양력 ' + o.y + '년 ' + o.m + '월 ' + o.d + '일';
     }
     function hourText(h) {
-      if (h === null || h === undefined) return '모르겠소';
+      if (h === null || h === undefined) return '모르겠어요';
       var z = ZHI_ORDER[Math.floor(((h + 1) % 24) / 2)];
       return h + '시 (' + ZHI_KO[z] + '시)';
     }
@@ -1001,7 +1001,7 @@
       if (!form) return;
       if (action === 'start') {
         clearChatTimers();
-        appendMsg('user', '보겠소', false);
+        appendMsg('user', '볼게요', false);
         appendMsg('bot', CHAT_ASK.name, true, 'name');
         showStep(1);
         return;
@@ -1012,13 +1012,13 @@
         return;
       }
       if (action === 'skip' && chat.step === 1) {
-        showFormError('이름을 밝혀야 사주를 펼쳐 보이겠소.');
+        showFormError('성함을 알려주셔야 사주를 펼쳐 볼 수 있어요.');
         return;
       }
       if (chat.step === 1) {
         var name = ($('name').value || '').trim().slice(0, 16);
         if (!name) {
-          showFormError('이름을 밝혀야 사주를 펼쳐 보이겠소.');
+          showFormError('성함을 알려주셔야 사주를 펼쳐 볼 수 있어요.');
           var nEl = $('name');
           if (nEl) { try { nEl.focus(); } catch (e) {} }
           return;
@@ -1519,10 +1519,10 @@
     var textEl = $('mascot-text');
     function mascotLines() {
       return [
-        tr('home.mascot.0', '오늘의 운세를 한번 보시겠소?'),
-        tr('home.mascot.1', '태어난 날을 알려주시면 여덟 글자를 펼쳐 보이겠소.'),
-        tr('home.mascot.2', '어떤 사주가 궁금하시오? 건물주도, 코인도 있소.'),
-        tr('home.mascot.3', '마음에 드는 사주를 골라 보시오.')
+        tr('home.mascot.0', '오늘의 운세를 한번 볼까요?'),
+        tr('home.mascot.1', '태어난 날을 알려주시면 여덟 글자를 펼쳐 볼게요.'),
+        tr('home.mascot.2', '어떤 사주가 궁금하세요? 여기 재미난 운세가 많아요.'),
+        tr('home.mascot.3', '마음에 드는 사주를 골라 보세요.')
       ];
     }
     var lines = mascotLines();

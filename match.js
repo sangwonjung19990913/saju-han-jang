@@ -380,35 +380,35 @@
      ============================================================ */
   function validatePerson(o) {
     if (o.calendar === 'solar') {
-      if (!(o.y >= 1900 && o.y <= 2100)) return '태어난 날을 1900년부터 2100년 사이로 골라주시오.';
+      if (!(o.y >= 1900 && o.y <= 2100)) return '태어난 날을 1900년부터 2100년 사이로 골라 주세요.';
       var dim = new Date(o.y, o.m, 0).getDate();
-      if (!(o.m >= 1 && o.m <= 12) || !(o.d >= 1 && o.d <= dim)) return '달력에 없는 날짜요. 태어난 날을 다시 확인해 주시오.';
+      if (!(o.m >= 1 && o.m <= 12) || !(o.d >= 1 && o.d <= dim)) return '달력에 없는 날짜예요. 태어난 날을 다시 확인해 주세요.';
     } else {
-      if (!(o.y >= 1900 && o.y <= 2100)) return '음력은 1900년부터 2100년 사이로 골라주시오.';
-      if (!(o.m >= 1 && o.m <= 12)) return '음력 달을 다시 골라주시오.';
+      if (!(o.y >= 1900 && o.y <= 2100)) return '음력은 1900년부터 2100년 사이로 골라 주세요.';
+      if (!(o.m >= 1 && o.m <= 12)) return '음력 달을 다시 골라 주세요.';
       try {
         var ly = LunarYear.fromYear(o.y);
         var lm = ly.getMonth(o.leap ? -o.m : o.m);
         if (!lm) {
           if (o.leap) {
             var leapM = ly.getLeapMonth();
-            if (leapM === 0) return o.y + '년은 윤달이 없는 해요. ‘윤달이오’ 체크를 풀어주시오.';
-            return o.y + '년의 윤달은 윤' + leapM + '월이오. 달을 다시 골라주시오.';
+            if (leapM === 0) return o.y + '년은 윤달이 없는 해예요. ‘윤달이에요’ 체크를 풀어 주세요.';
+            return o.y + '년의 윤달은 윤' + leapM + '월이에요. 달을 다시 골라 주세요.';
           }
-          return '음력 ' + o.y + '년에는 ' + o.m + '월이 없소. 달을 다시 골라주시오.';
+          return '음력 ' + o.y + '년에는 ' + o.m + '월이 없어요. 달을 다시 골라 주세요.';
         }
         var days = lm.getDayCount();
-        if (o.d < 1) return '음력 날짜를 다시 골라주시오.';
-        if (o.d > days) return '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월은 ' + days + '일까지요. 날짜를 다시 골라주시오.';
+        if (o.d < 1) return '음력 날짜를 다시 골라 주세요.';
+        if (o.d > days) return '음력 ' + o.y + '년 ' + (o.leap ? '윤' : '') + o.m + '월은 ' + days + '일까지예요. 날짜를 다시 골라 주세요.';
       } catch (e) {
-        return '음력 날짜를 확인하지 못했소. 날짜를 다시 골라주시오.';
+        return '음력 날짜를 확인하지 못했어요. 날짜를 다시 골라 주세요.';
       }
     }
-    if (o.hour !== null && o.hour !== undefined && !(o.hour >= 0 && o.hour <= 23)) return '태어난 시각을 다시 골라주시오.';
+    if (o.hour !== null && o.hour !== undefined && !(o.hour >= 0 && o.hour <= 23)) return '태어난 시각을 다시 골라 주세요.';
     return null;
   }
   function validateInput(o) {
-    if (!o || !o.a || !o.b) return '두 사람의 생년월일을 모두 알려주시오.';
+    if (!o || !o.a || !o.b) return '두 사람의 생년월일을 모두 알려주세요.';
     var ea = validatePerson(o.a);
     if (ea) return '나: ' + ea;
     var eb = validatePerson(o.b);
@@ -873,7 +873,7 @@
      화면 동작
      ============================================================ */
   var state = { res: null, o: null, shareUrl: '' };
-  var HERO_LINE = '두 사람의 생년월일을 알려주시오. 연인·부부·우정·형제·남매·자매, 여섯 관계의 궁합을 일주와 오행, 합과 충으로 한 장에 읽어 드리겠소.';
+  var HERO_LINE = '두 사람의 생년월일을 알려주세요. 연인·부부·우정·형제·남매·자매, 여섯 관계의 궁합을 일주와 오행, 합과 충으로 한 장에 읽어 드릴게요.';
 
   function setRelUI(rel) {
     var k = normRel(rel);
@@ -922,7 +922,7 @@
     var o = { calendar: cal, name: name, gender: gender, hour: hour, leap: false, y: 0, m: 0, d: 0 };
     if (cal === 'solar') {
       var p = F.parseDateStr(document.getElementById('mt-' + pre + '-birth-solar').value);
-      if (!p) return { error: label + ': 태어난 날(양력)을 골라주시오.' };
+      if (!p) return { error: label + ': 태어난 날(양력)을 골라 주세요.' };
       o.y = p.y; o.m = p.m; o.d = p.d;
     } else {
       o.y = parseInt(document.getElementById('mt-' + pre + '-lunar-y').value, 10);

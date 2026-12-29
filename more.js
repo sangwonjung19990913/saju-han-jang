@@ -447,7 +447,7 @@
   }
 
   /* ============================================================
-     5) 꿈해몽 사전 (110가지)
+     5) 꿈해몽 사전
         c: 갈래(길몽·재물·동물·사람·자연·상황), g: 길흉 배지(길몽·흉몽·주의)
      ============================================================ */
   var DREAMS = [
@@ -657,11 +657,11 @@
      ============================================================ */
   var TAB_IDS = ['zodiac-animal', 'samjae', 'draw', 'blood', 'dream'];
   var TAB_LINES = {
-    'zodiac-animal': '열두 띠의 오늘 기운을 뽑아 보았소. 내 띠를 골라 보시오.',
-    'samjae': '삼재는 삼합으로 세 해를 헤아리오. 내 띠의 올해와 내년을 짚어 드리겠소.',
-    'draw': '복주머니를 흔들어 오늘의 한 장을 뽑아 보시오. 마음이 가는 대로요.',
-    'blood': '피에 얽힌 재미난 놀이요. A·B·O·AB 중 하나를 골라 보시오.',
-    'dream': '꿈에 나온 낱말을 적어 보시오. 옛사람들의 상징으로 풀어 드리겠소.'
+    'zodiac-animal': '열두 띠의 오늘 기운을 뽑아 보았어요. 내 띠를 골라 보세요.',
+    'samjae': '삼재는 삼합으로 세 해를 헤아려요. 내 띠의 올해와 내년을 짚어 드릴게요.',
+    'draw': '복주머니를 흔들어 오늘의 한 장을 뽑아 보세요. 마음이 가는 대로요.',
+    'blood': '피에 얽힌 재미난 놀이예요. A·B·O·AB 중 하나를 골라 보세요.',
+    'dream': '꿈에 나온 낱말을 적어 보세요. 옛사람들의 상징으로 풀어 드릴게요.'
   };
   var state = { tab: 'zodiac-animal', animal: null, samjae: null, draw: { last: -1, busy: false, count: 0, current: null }, blood: null, dream: { query: '', cat: '전체', activeId: null }, lastFocus: null };
 
@@ -775,7 +775,7 @@
       '<ul class="hm-years">' + yearList + '</ul>' +
       '<h4 class="hm-h3">행운</h4>' +
       luckyHtml(res.luckyColor, res.luckyNumber) +
-      '<p class="hm-note">띠는 해의 지지로 간단히 셈했소. 설날(음력 1월 1일) 전에 태어났다면 한 해 전 띠일 수 있으니 참고하시오. 같은 날 같은 띠는 늘 같은 풀이요.</p>' +
+      '<p class="hm-note">띠는 해의 지지로 간단히 셈했어요. 설날(음력 1월 1일) 전에 태어났다면 한 해 전 띠일 수 있으니 참고하세요. 같은 날 같은 띠는 늘 같은 풀이예요.</p>' +
       affHtml('animal-' + (ZHI_EL[z.zhi] || '목')) +
     '</article>';
     el.hidden = false;
@@ -814,13 +814,13 @@
       var yv = String(input && input.value || '').trim();
       var y = parseInt(yv, 10);
       if (!/^\d{4}$/.test(yv) || !(y >= 1900 && y <= 2100)) {
-        if (help) { help.textContent = '출생 연도를 네 자리 숫자로 적어 주시오. (예: 1999)'; help.classList.add('is-error'); }
-        F.toast('출생 연도를 네 자리로 적어주시오.');
+        if (help) { help.textContent = '출생 연도를 네 자리 숫자로 적어 주세요. (예: 1999)'; help.classList.add('is-error'); }
+        F.toast('출생 연도를 네 자리로 적어 주세요.');
         try { if (input) input.focus(); } catch (e) {}
         return;
       }
       var z = zodiacOfYear(y);
-      if (help) { help.textContent = y + '년생은 ' + z.ko + '띠(' + z.hanja + ')요. 오늘의 운세를 펼쳐 드리겠소.'; help.classList.remove('is-error'); }
+      if (help) { help.textContent = y + '년생은 ' + z.ko + '띠(' + z.hanja + ')예요. 오늘의 운세를 펼쳐 드릴게요.'; help.classList.remove('is-error'); }
       if (F.Bgm) F.Bgm.pluck([523.25, 659.25, 783.99]);
       showAnimal(z.id);
     });
@@ -889,7 +889,7 @@
         '<p><b>조심할 점</b> ' + esc(focusInfo.warn) + '</p>' +
         '<p><b>마음가짐</b> ' + esc(focusInfo.mind) + '</p>' +
       '</div>' +
-      '<p class="hm-note">삼재는 열두 지지를 삼합(申子辰·寅午戌·巳酉丑·亥卯未)으로 묶어, 그 기운을 누르는 세 해를 순서대로 들삼재·눌삼재·날삼재로 헤아리는 전통 풀이요. 실제의 길흉은 사람마다 다르니 오락·참고로만 보시오.</p>' +
+      '<p class="hm-note">삼재는 열두 지지를 삼합(申子辰·寅午戌·巳酉丑·亥卯未)으로 묶어, 그 기운을 누르는 세 해를 순서대로 들삼재·눌삼재·날삼재로 헤아리는 전통 풀이예요. 실제의 길흉은 사람마다 다르니 오락·참고로만 봐 주세요.</p>' +
       affHtml('samjae-' + String(g.el).replace(/\(.*/, '')) +
     '</article>';
     el.hidden = false;
@@ -954,13 +954,13 @@
       var yv = String(input && input.value || '').trim();
       var y = parseInt(yv, 10);
       if (!/^\d{4}$/.test(yv) || !(y >= 1900 && y <= 2100)) {
-        if (help) { help.textContent = '출생 연도를 네 자리 숫자로 적어 주시오. (예: 1999)'; help.classList.add('is-error'); }
-        F.toast('출생 연도를 네 자리로 적어주시오.');
+        if (help) { help.textContent = '출생 연도를 네 자리 숫자로 적어 주세요. (예: 1999)'; help.classList.add('is-error'); }
+        F.toast('출생 연도를 네 자리로 적어 주세요.');
         try { if (input) input.focus(); } catch (e) {}
         return;
       }
       var z = zodiacOfYear(y);
-      if (help) { help.textContent = y + '년생은 ' + z.ko + '띠(' + z.hanja + ')요. 삼재운을 펼쳐 드리겠소.'; help.classList.remove('is-error'); }
+      if (help) { help.textContent = y + '년생은 ' + z.ko + '띠(' + z.hanja + ')예요. 삼재운을 펼쳐 드릴게요.'; help.classList.remove('is-error'); }
       if (F.Bgm) F.Bgm.pluck([523.25, 659.25, 783.99]);
       showSamjae(z.id);
     });
@@ -991,7 +991,7 @@
       ladyHtml(s.mascot, 0) +
       '<div class="hm-slip__action"><span>추천 행동</span><p>' + esc(s.action) + '</p></div>' +
       '<button class="btn btn--gold btn--sm hm-draw-again" type="button" id="hm-draw-again">다시 한 장 뽑기</button>' +
-      '<p class="hm-note">뽑기는 무작위 놀이요. 오늘의 부적으로 삼아 마음을 다잡는 데만 쓰시오.</p>' +
+      '<p class="hm-note">뽑기는 무작위 놀이예요. 오늘의 부적으로 삼아 마음을 다잡는 데만 써 주세요.</p>' +
       affHtml('draw-' + s.tone) +
     '</article>';
     el.hidden = false;
@@ -1007,15 +1007,15 @@
     var btn = document.getElementById('hm-draw-btn');
     var hint = document.getElementById('hm-draw-hint');
     state.draw.busy = true;
-    if (btn) { btn.disabled = true; btn.textContent = '운세를 뽑는 중이오…'; }
-    if (hint) hint.textContent = '복주머니가 흔들리오… 오늘의 한 장을 꺼내는 중이오.';
+    if (btn) { btn.disabled = true; btn.textContent = '운세를 뽑는 중이에요…'; }
+    if (hint) hint.textContent = '복주머니가 흔들려요… 오늘의 한 장을 꺼내는 중이에요.';
     if (pouch) {
       pouch.classList.remove('is-shaking');
       void pouch.offsetWidth;
       pouch.classList.add('is-shaking');
     }
     if (F.Bgm) F.Bgm.pluck([392, 523.25]);
-    if (F.markTalk) F.markTalk('이리 오시오. 오늘의 한 장을 꺼내 드리겠소.');
+    if (F.markTalk) F.markTalk('이리 오세요. 오늘의 한 장을 꺼내 드릴게요.');
     var wait = F.reduceMotion() ? 120 : 760;
     setTimeout(function () {
       if (pouch) pouch.classList.remove('is-shaking');
@@ -1023,7 +1023,7 @@
       state.draw.current = picked;
       state.draw.busy = false;
       if (btn) { btn.disabled = false; btn.textContent = '다시 한 장 뽑기'; }
-      if (hint) hint.textContent = '오늘의 한 장이 나왔소. 마음에 걸리면 다시 흔들어도 좋으시오.';
+      if (hint) hint.textContent = '오늘의 한 장이 나왔어요. 마음에 걸리면 다시 흔들어도 좋아요.';
       renderDrawResult(picked);
       if (F.Bgm) F.Bgm.pluck([523.25, 659.25, 783.99]);
       var el = document.getElementById('hm-draw-result');
@@ -1076,7 +1076,7 @@
       '<div class="hm-cats">' + catsHtml + '</div>' +
       '<h4 class="hm-h3">행운</h4>' +
       luckyHtml(res.luckyColor, res.luckyNumber) +
-      '<p class="hm-note">혈액형 성격설은 과학적 근거가 없는 오락용 상징이오. 같은 날 같은 혈액형은 늘 같은 풀이이며, 재미와 참고로만 보시오.</p>' +
+      '<p class="hm-note">혈액형 성격설은 과학적 근거가 없는 오락용 상징이에요. 같은 날 같은 혈액형은 늘 같은 풀이이며, 재미와 참고로만 봐 주세요.</p>' +
       affHtml('blood-' + t.id) +
     '</article>';
     el.hidden = false;
@@ -1141,14 +1141,14 @@
     if (count) {
       count.textContent = qTrim
         ? '‘' + qTrim + '’ 검색 결과 ' + res.length + '가지'
-        : (cat === '전체' ? '꿈해몽 ' + DREAMS.length + '가지' : cat + ' ' + res.length + '가지');
+        : (cat === '전체' ? '꿈해몽' : cat + ' ' + res.length + '가지');
     }
     if (!res.length) {
       list.innerHTML = '';
       list.hidden = true;
       if (empty) {
         empty.hidden = false;
-        empty.innerHTML = '<p><b>‘' + esc(qTrim) + '’</b>에 맞는 꿈을 찾지 못했소. 낱말을 짧게 줄이거나 다른 낱말로 찾아보시오.</p>' +
+        empty.innerHTML = '<p><b>‘' + esc(qTrim) + '’</b>에 맞는 꿈을 찾지 못했어요. 낱말을 짧게 줄이거나 다른 낱말로 찾아보세요.</p>' +
           '<p class="hm-dream-empty__hint">예: 돼지 · 이빨 · 뱀 · 시험 · 돈 · 물</p>' +
           '<button type="button" class="btn btn--ghost btn--sm" id="hm-dream-reset">검색어 지우기</button>';
         var reset = document.getElementById('hm-dream-reset');
@@ -1193,7 +1193,7 @@
       '<p class="hm-modal__text">' + markText(d.m, q) + '</p>' +
       '<h4 class="hm-h3">현실 조언</h4>' +
       '<p class="hm-modal__text">' + markText(d.a, q) + '</p>' +
-      '<p class="hm-note">꿈해몽은 오래 전해 내려온 상징 풀이요. 오락·참고로만 보시오.</p>';
+      '<p class="hm-note">꿈해몽은 오래 전해 내려온 상징 풀이예요. 오락·참고로만 봐 주세요.</p>';
     state.lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add('has-modal');
@@ -1269,7 +1269,7 @@
     initDraw();
     initBlood();
     initDream();
-    F.markTalk('오늘의 띠도, 삼재도, 뽑기 한 장도, 피에 얽힌 이야기도, 꿈속의 뜻도 — 다섯 가지를 한곳에 모았소.');
+    F.markTalk('오늘의 띠도, 삼재도, 뽑기 한 장도, 피에 얽힌 이야기도, 꿈속의 뜻도 — 다섯 가지를 한곳에 모았어요.');
   }
 
   window.SajuMore = {

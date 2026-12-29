@@ -461,7 +461,7 @@
 
   function validate(o) {
     if (!o) return '카드를 찾지 못했소.';
-    if (!CAT_BY_ID[o.cat]) return '질문 갈래를 다시 골라주시오.';
+    if (!CAT_BY_ID[o.cat]) return '질문 갈래를 다시 골라 주세요.';
     if (!(o.no >= 0 && o.no <= 21) || Math.floor(o.no) !== o.no) return '카드 번호가 바르지 않소.';
     return null;
   }
@@ -565,7 +565,7 @@
           '<a class="btn btn--ghost btn--sm" href="index.html#fun">재미 운세 전체</a>' +
         '</div>' +
         (window.SajuFunnel ? window.SajuFunnel.html('tarot') : '') +
-        '<p class="ny-disclaimer reveal" style="--i:6">이 타로는 오락·참고용이오. 조선풍 카드 스물두 장과 풀이 문장은 메이저 아르카나의 뜻을 본떠 창작한 오락용이며, 미래를 단정하지 않소. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
+        '<p class="ny-disclaimer reveal" style="--i:6">이 타로는 오락·참고용이에요. 조선풍 카드 스물두 장과 풀이 문장은 메이저 아르카나의 뜻을 본떠 창작한 오락용이며, 미래를 단정하지 않소. 의료·법률·투자 같은 중요한 결정의 근거로 삼지 마시오.</p>' +
       '</article>' +
       '<div class="scroll__rod scroll__rod--bottom" aria-hidden="true"></div>' +
       '<div class="scroll__knob" aria-hidden="true"></div>' +
@@ -692,7 +692,7 @@
      화면 동작
      ============================================================ */
   var state = { cat: 'today', drawIdx: 0, deck: [], picked: -1, res: null, o: null, shareUrl: '' };
-  var HERO_LINE = '마음에 걸린 갈래를 하나 고르시오. 뒤집힌 세 장 중 한 장을 누르면, 오늘의 기운을 펼쳐 드리겠소.';
+  var HERO_LINE = '마음에 걸린 갈래를 하나 골라 주세요. 뒤집힌 세 장 중 한 장을 누르면, 오늘의 기운을 펼쳐 드릴게요.';
 
   function setHint(text) {
     var el = document.getElementById('tt-hint');
@@ -721,7 +721,7 @@
     if (!cardsEl) return;
     cardsEl.classList.remove('is-picked');
     cardsEl.innerHTML = state.deck.map(function (d, i) { return cardHtml(CARDS[d.no], d.rev, i); }).join('');
-    setHint('세 장 중 한 장을 눌러 뒤집으시오.');
+    setHint('세 장 중 한 장을 눌러 뒤집어 보세요.');
   }
   function hideResult() {
     var resultEl = document.getElementById('tt-result');
@@ -789,7 +789,7 @@
       btn.setAttribute('aria-label', '뒤집힌 카드: ' + CARDS[d.no].name + (d.rev ? ' 역방향' : ' 정방향'));
     }
     cardsEl.classList.add('is-picked');
-    setHint('카드를 뒤집었소. 아래에서 풀이를 읽어 보시오.');
+    setHint('카드를 뒤집었어요. 아래에서 풀이를 읽어 보세요.');
     if (F.Bgm) F.Bgm.pluck([523.25, 659.25, 783.99]);
     var o = { cat: state.cat, no: d.no, rev: d.rev };
     var res = calc(o);
