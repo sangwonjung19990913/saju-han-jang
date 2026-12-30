@@ -1670,7 +1670,7 @@ body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
 }
 
 /* 테마 페이지(saju.html) 390×844 첫 화면: 히어로 여백·첫 인사 아가씨 키를 조금 줄여
-   「보겠소」 버튼(bottom 934px)이 폴드 아래로 34px 벗어나던 것을 한 화면 안(bottom ≈825px)에 넣는다.
+   「볼게요」 버튼(bottom 934px)이 폴드 아래로 34px 벗어나던 것을 한 화면 안(bottom ≈816px)에 넣는다.
    시각 요소(씰·제목·훅·질문 3개·인사 말풍선·아가씨)는 그대로 두고 여백만 다듬는다. */
 @media (max-width: 600px) {
   .theme-hero { padding: 76px 20px 16px; }
@@ -1682,6 +1682,24 @@ body.layout-wide .mascot--home { right: 6%; bottom: 34px; }
   .theme-hero__q { gap: 6px; }
   body.page-saju main { padding-top: 4px; }
   body.page-saju .panel { padding-top: 20px; }
+  body.page-saju .chat-log { margin-bottom: 10px; }
+  body.page-saju .msg--intro { padding: 0; gap: 8px; }
+  body.page-saju .mascot--intro { --mh: clamp(176px, 21vh, 236px); }
+}
+
+/* 테마 페이지(saju.html) 데스크톱 첫 화면: 1280×900에서 「볼게요」 버튼(bottom 962px)이
+   폴드 아래로 62px 벗어나던 것을 모바일과 같은 방식(여백·첫 인사 아가씨 키만 축소)으로
+   한 화면 안(bottom ≈846px)에 넣는다. 문구·요소·질문 3개는 그대로. */
+@media (min-width: 601px) {
+  .theme-hero { padding: 72px 20px 20px; }
+  .theme-hero__seal { margin-bottom: 10px; }
+  .theme-hero__eyebrow { margin-bottom: 6px; }
+  .theme-hero__title { margin-bottom: 6px; }
+  .theme-hero__hook { margin-bottom: 6px; }
+  .theme-hero__sub { margin-bottom: 14px; }
+  .theme-hero__q { gap: 6px; }
+  body.page-saju main { padding-top: 4px; }
+  body.page-saju .panel { padding-top: 22px; }
   body.page-saju .chat-log { margin-bottom: 10px; }
   body.page-saju .msg--intro { padding: 0; gap: 8px; }
   body.page-saju .mascot--intro { --mh: clamp(176px, 21vh, 236px); }

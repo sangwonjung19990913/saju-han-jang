@@ -20,7 +20,7 @@
   border-radius: 999px;
   border: 1px solid rgba(169, 127, 52, .4);
   background: rgba(255, 255, 255, .55);
-  font-size: .6rem;
+  font-size: .66rem;
   font-weight: 800;
   letter-spacing: .08em;
   color: var(--gold-deep);
@@ -69,7 +69,7 @@
   border-radius: 999px;
   background: rgba(138, 106, 52, .28);
   color: #6e4f1a;
-  font-size: .62rem;
+  font-size: .68rem;
   font-weight: 800;
   line-height: 1.5;
   letter-spacing: .02em;
@@ -92,15 +92,17 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 7px 14px;
+  min-height: 44px;
+  padding: 11px 18px;
   border-radius: 999px;
   border: 1px solid rgba(34, 28, 18, .15);
   background: linear-gradient(180deg, #b44333, #8e2e22);
   color: #fbf8f1 !important;
-  font-size: .78rem;
+  font-size: .84rem;
   font-weight: 800;
   letter-spacing: .02em;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: 0 6px 14px -8px rgba(142, 46, 34, .4);
   -webkit-tap-highlight-color: transparent;
   transition: filter .18s ease, transform .18s ease;
@@ -110,7 +112,7 @@
 
 .hair-items__note {
   margin: 9px 0 0;
-  font-size: .67rem;
+  font-size: .72rem;
   line-height: 1.55;
   color: var(--ink-3);
   word-break: keep-all;
@@ -119,7 +121,7 @@
   margin: 6px 0 0;
   padding-top: 7px;
   border-top: 1px dashed rgba(120, 95, 45, .32);
-  font-size: .65rem;
+  font-size: .72rem;
   line-height: 1.55;
   color: var(--ink-3);
   word-break: keep-all;
@@ -127,6 +129,7 @@
 
 @media (max-width: 360px) {
   .hair-item__name { font-size: .82rem; }
+  .hair-item__btn { padding: 10px 12px; font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

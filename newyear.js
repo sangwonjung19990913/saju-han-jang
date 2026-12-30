@@ -1438,6 +1438,14 @@
     var y = el.getBoundingClientRect().top + window.scrollY - topOffset();
     try { window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' }); } catch (e) {}
   }
+  /* 공유 링크(newyear.html?w=…&b=…)로 바로 들어오면 결과 섹션이 #pdf-preview(약 1365px) 아래
+     y≈1515px에 있어 첫 화면에 심층 리포트 PDF 미리보기만 보인다. 결과로 곧장 이동시켜 준다. */
+  function jumpToResult() {
+    var el = $('ny-result-section');
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.scrollY - topOffset();
+    try { window.scrollTo(0, Math.max(0, y)); } catch (e) {}
+  }
 
   function showLanding() {
     $('ny-flow').hidden = true;
@@ -1845,6 +1853,8 @@
           var res0 = calc(q);
           flow.worry = q.worry; flow.relation = q.relation; flow.job = q.job; flow.jobText = q.jobText || '';
           showResult(res0, q, false);
+          jumpToResult();
+          setTimeout(jumpToResult, 120);
           return;
         } catch (e) {}
       }
