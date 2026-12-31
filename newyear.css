@@ -66,6 +66,11 @@ body.page-newyear.is-scrolled .scrim { opacity: 1; }
 
 /* ---------- 신년사주 페이지 공통 ---------- */
 .ny-main { padding-top: 70px; padding-bottom: 18px; }
+/* 결과 상태: 결과 두루마리를 문서 맨 위에 두고, 심층 리포트 PDF 미리보기(18쪽·가격 안내)는
+   결과 뒤로 내려 보낸다. 결과에서 위로 스크롤했을 때 결과가 아니라 PDF 판매 안내가 먼저
+   보이던 것을 막는다. (main 은 flex column 이라 order 값만 바꾼다) */
+body.has-result .ny-main #ny-result-section { order: 1; }
+body.has-result .ny-main #pdf-preview { order: 2; }
 .ny-landing, .ny-flow, .ny-result-section { width: 100%; max-width: 560px; }
 .ny-landing { display: flex; flex-direction: column; align-items: center; gap: 30px; }
 .ny-eyebrow {

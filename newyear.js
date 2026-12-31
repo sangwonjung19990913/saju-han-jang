@@ -1455,6 +1455,20 @@
     markTalk(T('ny.hero.line', HERO_LINE));
   }
 
+  /* 주소에 결과 값(?w=…&b=…)이 있으면 그 결과를 바로 복원한다. 없거나 잘못된 값이면 false. */
+  function showFromQuery(q) {
+    if (!q) return false;
+    if (validateInput(q)) return false;
+    try {
+      var res = calc(q);
+      flow.worry = q.worry; flow.relation = q.relation; flow.job = q.job; flow.jobText = q.jobText || '';
+      showResult(res, q, false);
+      jumpToResult();
+      setTimeout(jumpToResult, 120);
+      return true;
+    } catch (e) { return false; }
+  }
+
   function renderChoices(container, items, selectedId, onPick, prefix) {
     container.innerHTML = items.map(function (it) {
       var sel = selectedId === it.id;
@@ -1845,22 +1859,18 @@
     upd();
 
     // 첫 화면: 링크로 들어오면 결과를 바로 재현, 아니면 랜딩
-    var q = readQuery();
-    if (q) {
-      var err0 = validateInput(q);
-      if (!err0) {
-        try {
-          var res0 = calc(q);
-          flow.worry = q.worry; flow.relation = q.relation; flow.job = q.job; flow.jobText = q.jobText || '';
-          showResult(res0, q, false);
-          jumpToResult();
-          setTimeout(jumpToResult, 120);
-          return;
-        } catch (e) {}
-      }
-    }
+    if (showFromQuery(readQuery())) return;
     showLanding();
     markTalk(T('ny.hero.line', HERO_LINE));
+
+    /* 브라우저 뒤로/앞으로 가기(popstate): 제출 때 pushState로 바뀐 주소에 맞춰 화면을 되돌린다.
+       주소에 결과 값이 있으면 결과를, 없으면 랜딩을 보여 준다. (없으면 뒤로 가기를 눌러도
+       주소만 newyear.html 로 바뀌고 결과 화면이 그대로 남아 있었다.) */
+    window.addEventListener('popstate', function () {
+      if (showFromQuery(readQuery())) return;
+      /* 랜딩으로 돌아갈 때 스크롤은 브라우저 기본 복원(그 화면에서 떠난 위치)에 맡긴다. */
+      showLanding();
+    });
   }
 
   window.SajuNewyear = {
