@@ -473,7 +473,7 @@
       var main = sp > 0 ? tName.slice(0, sp) : tName;
       var tail = sp > 0 ? tName.slice(sp) : '';
       return '<a class="tcard" href="saju.html?t=' + encodeURIComponent(t.id) + '" style="--accent:' + t.accent + '" aria-label="' + esc(tName + ' — ' + tHook + ' (' + badge + ')') + '">' +
-        '<img class="tcard__img" src="' + esc(t.img) + '" alt="' + esc(t.imgAlt) + '" width="720" height="960" loading="lazy" decoding="async">' +
+        '<img class="tcard__img" src="' + esc(t.img) + '" alt="' + esc(tr('home.theme.' + t.id + '.alt', t.imgAlt)) + '" width="720" height="960" loading="lazy" decoding="async">' +
         '<span class="tcard__shade" aria-hidden="true"></span>' +
         '<span class="tcard__top"><span class="tcard__badge">' + esc(badge) + '</span><span class="tcard__seal" aria-hidden="true">' + t.seal + '</span></span>' +
         '<span class="tcard__body">' +

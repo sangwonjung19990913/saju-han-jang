@@ -683,7 +683,7 @@ body.has-result .ny-main #pdf-preview { order: 2; }
 }
 .ny-lock__eyebrow {
   margin: 0 0 3px;
-  font-size: .62rem;
+  font-size: .68rem;
   font-weight: 800;
   letter-spacing: .16em;
   text-indent: .16em;
@@ -712,14 +712,14 @@ body.has-result .ny-main #pdf-preview { order: 2; }
 .ny-lock__cta { width: 100%; }
 .ny-lock__note {
   margin: 7px 0 0;
-  font-size: .62rem;
+  font-size: .72rem;
   line-height: 1.5;
   color: var(--ink-3);
   word-break: keep-all;
 }
 .ny-lock__auth {
   margin: 4px 0 0;
-  font-size: .66rem;
+  font-size: .68rem;
   line-height: 1.5;
   color: rgba(122, 90, 38, .86);
   word-break: keep-all;

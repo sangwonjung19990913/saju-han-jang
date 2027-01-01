@@ -3,7 +3,7 @@
    *   - 두 사람의 만세력 사주(일간·일지, 월간·월지, 년간·년지, 아는 경우 시지)를 뽑아
    *     천간 합(天干合)/충(沖)/상생·상극, 지지 육합(六合)/삼합(三合)/충(沖)/형(刑)/파(破)/해(害)를 판별한다.
    *   - ① 연인 총점·한 줄 별칭 ② 겉궁합(천간) vs 속궁합(지지) ③ 결혼운·장기 인연
-   *     ④ 권태기·위기 타이밍(다가오는 해의 세운·절기 월운을 lunar.js로 실제 계산) ⑤ 싸울 때 패턴·화해법
+   *     ④ 권태기·위기 타이밍(올해 세운·절기 월운을 lunar.js로 실제 계산 — 12월에는 다가오는 내년 세운을 미리) ⑤ 싸울 때 패턴·화해법
    *     ⑥ 연애 케미 4지표 ⑦ 데이트·기념일 추천·달이 한마디.
    *   - 점수는 두 사람 일주(천간·지지)의 결정론적 씨앗에서 나오며, 순서(A↔B)를 바꾸거나 연애 상태를 바꿔도 같다.
    * 서버 전송·쿠키·추적 없음. 입력값은 주소 쿼리에만 담긴다(analytics.js가 쿼리를 떼고 보냄).
@@ -331,6 +331,12 @@
     var ec = Solar.fromYmdHms(year, 6, 15, 12, 0, 0).getLunar().getEightChar();
     var g = ec.getYearGan(), z = ec.getYearZhi();
     return { gan: g, zhi: z, gz: g + z };
+  }
+  /* 세운 기준 연도 — 12월에는 다가오는 내년을 미리 보여 주고, 그 밖의 달에는 지금 해(올해)를 보여 준다.
+     (전에는 늘 kstToday().y + 1 이라 2027-01-01에는 2028 戊申년이 나왔다 — 2027-01-01 수정) */
+  function seunYear(today) {
+    var d = today || F.kstToday();
+    return (d.m === 12) ? d.y + 1 : d.y;
   }
   function yearMonths(year) {
     var ck = String(year);
@@ -873,7 +879,7 @@
 
     /* --- ④ 권태기·위기 타이밍 --- */
     var aLabel = A.name || '나', bLabel = B.name || '상대';
-    var tyear = (o && o.year) ? o.year : (F.kstToday().y + 1);
+    var tyear = (o && o.year) ? o.year : seunYear();
     var yp = yearPillar(tyear);
     var timing = buildWarnings(tyear, A, B, aLabel, bLabel);
     timing.yearGz = yp.gz;
@@ -1558,7 +1564,7 @@
     stemRel: stemRel, stemCore: stemCore, branchRelationsAll: branchRelationsAll,
     branchMain: branchMain, branchRaw: branchRaw, elRelation: elRelation,
     pillarsOf: pillarsOf, gradeOf: gradeOf, marriageGradeOf: marriageGradeOf,
-    yearMonths: yearMonths, yearPillar: yearPillar, monthRisk: monthRisk,
+    yearMonths: yearMonths, yearPillar: yearPillar, seunYear: seunYear, monthRisk: monthRisk,
     STATUS: STATUS, METRIC_DEFS: METRIC_DEFS, JIE_NAMES: JIE_NAMES,
     getState: function () { return state; }
   };
