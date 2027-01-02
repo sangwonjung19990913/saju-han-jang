@@ -639,6 +639,14 @@
       '</div>' +
     '</div>';
   }
+  /* 결과 카드를 펼칩니다 — .is-open을 붙여 안의 .reveal(달이 한마디·삼재 안내)이 보이게 합니다. */
+  function openResult(el) {
+    if (!el) return;
+    el.hidden = false;
+    el.classList.remove('is-open');
+    void el.offsetWidth;
+    el.classList.add('is-open');
+  }
   function attachMascots(root) {
     if (!window.SajuMascot || !root) return;
     var ms = root.querySelectorAll('.mascot');
@@ -778,7 +786,7 @@
       '<p class="hm-note">띠는 해의 지지로 간단히 셈했어요. 설날(음력 1월 1일) 전에 태어났다면 한 해 전 띠일 수 있으니 참고하세요. 같은 날 같은 띠는 늘 같은 풀이예요.</p>' +
       affHtml('animal-' + (ZHI_EL[z.zhi] || '목')) +
     '</article>';
-    el.hidden = false;
+    openResult(el);
     attachMascots(el);
     F.markTalk(res.mascotLine);
     mountNext('hm-next-animal');
@@ -892,7 +900,7 @@
       '<p class="hm-note">삼재는 열두 지지를 삼합(申子辰·寅午戌·巳酉丑·亥卯未)으로 묶어, 그 기운을 누르는 세 해를 순서대로 들삼재·눌삼재·날삼재로 헤아리는 전통 풀이예요. 실제의 길흉은 사람마다 다르니 오락·참고로만 봐 주세요.</p>' +
       affHtml('samjae-' + String(g.el).replace(/\(.*/, '')) +
     '</article>';
-    el.hidden = false;
+    openResult(el);
     F.markTalk(focusInfo.mind);
     mountNext('hm-next-samjae');
   }
@@ -994,7 +1002,7 @@
       '<p class="hm-note">뽑기는 무작위 놀이예요. 오늘의 부적으로 삼아 마음을 다잡는 데만 써 주세요.</p>' +
       affHtml('draw-' + s.tone) +
     '</article>';
-    el.hidden = false;
+    openResult(el);
     attachMascots(el);
     F.markTalk(s.mascot);
     mountNext('hm-next-draw');
@@ -1079,7 +1087,7 @@
       '<p class="hm-note">혈액형 성격설은 과학적 근거가 없는 오락용 상징이에요. 같은 날 같은 혈액형은 늘 같은 풀이이며, 재미와 참고로만 봐 주세요.</p>' +
       affHtml('blood-' + t.id) +
     '</article>';
-    el.hidden = false;
+    openResult(el);
     attachMascots(el);
     F.markTalk(res.mascotLine);
     mountNext('hm-next-blood');

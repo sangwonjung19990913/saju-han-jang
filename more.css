@@ -237,6 +237,11 @@ body.page-more.is-scrolled .scrim { opacity: 1; }
 
 /* ---------- 결과 카드 공통 ---------- */
 .hm-result { width: 100%; scroll-margin-top: 120px; }
+/* 결과가 열릴 때 .reveal(달이 한마디·삼재 안내)이 드러나도록 — styles.css의 rise와 같은 동작 */
+.hm-result.is-open .reveal {
+  animation: rise .65s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(.38s + var(--i, 0) * 80ms);
+}
 .hm-rescard { animation: hmRise .32s ease both; }
 @keyframes hmRise {
   from { opacity: 0; transform: translateY(10px); }

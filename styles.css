@@ -1300,6 +1300,7 @@ main {
 .policy p, .policy li { font-size: .88rem; line-height: 1.85; color: #2b2317; word-break: keep-all; }
 .policy p { margin: 0 0 8px; }
 .policy ul { margin: 0 0 8px; padding-left: 1.1em; }
+.policy code { overflow-wrap: anywhere; }
 .policy .result__actions { margin-top: 18px; }
 .policy a:not(.btn) { color: #2b2317; font-weight: 700; text-decoration-color: var(--gold-deep); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 
